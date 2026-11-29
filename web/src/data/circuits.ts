@@ -123,6 +123,18 @@ export interface Circuit {
   conseils?: CircuitInfo[];
 }
 
+/** Section « Ce qui est inclus », commune à tous les circuits. */
+const circuitInclusCommun: string[] = [
+  'Les vols',
+  'Les hébergements',
+  'La location du véhicule',
+  'Les activités prévues au programme',
+  'L’itinéraire détaillé et une eSim',
+  'Une assistance 24 h/24 pendant ton voyage',
+  'Des options d’annulation flexibles et la protection de tes fonds',
+  'Un voyage ajusté à tes dates et à tes options',
+];
+
 export const circuits: Circuit[] = [
   {
     slug: 'parcs-nationaux-us',
@@ -651,7 +663,7 @@ export const circuits: Circuit[] = [
     pourquoi:
       'Six jours pour cocher les incontournables de New York sans passer à côté de la ville des New-Yorkais : lever de soleil sur le Brooklyn Bridge, friperies de Williamsburg, ferry au coucher du soleil, jazz club et match NBA. Cet itinéraire, je l’ai fait moi-même. C’est celui que je referais les yeux fermés.',
     enBref: [
-      { label: 'Durée', valeur: '6 jours / 5 nuits' },
+      { label: 'Durée', valeur: '6 jours' },
       {
         label: 'Rythme',
         valeur: 'Soutenu : on marche beaucoup, prévois de bonnes baskets',
@@ -874,6 +886,10 @@ export const circuits: Circuit[] = [
         valeur: 'L’ESTA est obligatoire.',
       },
     ],
+    // Liste commune, sans la location de véhicule (pas de voiture à New York).
+    inclus: circuitInclusCommun.filter(
+      (item) => item !== 'La location du véhicule'
+    ),
     options: [
       {
         label: 'Hôtel',
@@ -927,17 +943,7 @@ export const circuits: Circuit[] = [
   },
 ];
 
-/** Section « Ce qui est inclus », commune à tous les circuits. */
-export const circuitInclus: string[] = [
-  'Les vols',
-  'Les hébergements',
-  'La location du véhicule',
-  'Les activités prévues au programme',
-  'L’itinéraire détaillé et une eSim',
-  'Une assistance 24 h/24 pendant ton voyage',
-  'Des options d’annulation flexibles et la protection de tes fonds',
-  'Un voyage ajusté à tes dates et à tes options',
-];
+export const circuitInclus = circuitInclusCommun;
 
 export const circuitInclusNote =
   'Les prestations exactes sont confirmées dans ton devis, selon ta destination, la saison et tes envies.';

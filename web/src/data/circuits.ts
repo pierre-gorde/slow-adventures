@@ -255,7 +255,7 @@ export const circuits: Circuit[] = [
       {
         label: 'Réseau',
         valeur:
-          'Il capte rarement dans les parcs\u00a0: télécharge tes cartes hors ligne et fais le plein dès que tu peux.',
+          'Il capte rarement dans les parcs\u00a0: télécharge tes cartes hors ligne, par exemple avec l’application officielle des parcs nationaux (NPS), et fais le plein dès que tu peux.',
       },
       {
         label: 'Pourboire',
@@ -582,7 +582,7 @@ export const circuits: Circuit[] = [
       {
         label: 'Réseau',
         valeur:
-          'Il capte rarement dans les parcs et au Nevada\u00a0: télécharge tes cartes hors ligne et fais le plein dès que tu peux.',
+          'Il capte rarement dans les parcs et au Nevada\u00a0: télécharge tes cartes hors ligne, par exemple avec l’application officielle des parcs nationaux (NPS), et fais le plein dès que tu peux.',
       },
       {
         label: 'Pourboire',

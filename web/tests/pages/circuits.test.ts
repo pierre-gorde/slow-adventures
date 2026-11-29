@@ -269,6 +269,9 @@ describe('Bon à savoir on the road trips', () => {
       );
       expect(tips).toContain("label: 'Formalités'");
       expect(tips).toContain('ESTA est obligatoire');
+      expect(tips).toContain(
+        'application officielle des parcs nationaux (NPS)'
+      );
       expect((tips.match(/label: '/g) ?? []).length).toBeLessThanOrEqual(5);
     });
   }

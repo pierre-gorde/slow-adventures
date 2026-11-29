@@ -15,7 +15,6 @@ import FaqSection from '../components/FaqSection.astro';
 import HomepageCarousel from '../components/HomepageCarousel.astro';
 import CircuitCarousel from '../components/CircuitCarousel.astro';
 import ConceptQuote from '../components/ConceptQuote.astro';
-import conceptPhoto from '../assets/images/destinations/gallery/west-coast/wc-3.webp';
 import heroPoster from '../assets/images/hero-poster.webp';
 import heroLogo from '../assets/images/logo-white.webp';
 import elenaPhoto from '../assets/images/elena.webp';
@@ -83,6 +82,7 @@ const carouselSlides = [
       logoSrc={heroLogo}
       title="Slow Adventures"
       subtitle="Des circuits conçus par Elena pour mieux voyager aux États-Unis. Tu choisis, on s’occupe du reste."
+      fadeTo="brun"
     />
   </header>
   <main id="main">
@@ -102,9 +102,7 @@ const carouselSlides = [
       )
     }
     <ConceptQuote
-      imageSrc={conceptPhoto}
-      imageAlt="Les cheminées de fées orange de Bryce Canyon sous un ciel nuageux"
-      imagePosition="center 70%"
+      fond="brun"
       quote="Ici, le silence et l’immensité valent tous les itinéraires du monde."
       ctaText="C’est quoi le slow travel ?"
       ctaHref="/philosophie/"

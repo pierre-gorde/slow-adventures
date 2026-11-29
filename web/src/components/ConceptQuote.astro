@@ -135,13 +135,19 @@ const avecPhoto = fond === 'photo' && imageSrc;
     border-color: rgba(255, 255, 255, 0.9);
   }
 
+  /* Fond brun : bouton plein terracotta, comme les boutons principaux. */
   .concept--brun .concept__cta {
     color: #fff;
-    border-color: rgba(255, 255, 255, 0.9);
+    background: var(--color-terracotta);
+    border-color: var(--color-terracotta);
   }
 
-  .concept--photo .concept__cta:hover,
   .concept--brun .concept__cta:hover {
+    background: var(--color-terracotta-dark);
+    border-color: var(--color-terracotta-dark);
+  }
+
+  .concept--photo .concept__cta:hover {
     background: #fff;
     color: var(--color-warm-black);
   }

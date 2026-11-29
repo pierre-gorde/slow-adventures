@@ -224,4 +224,33 @@ describe('build output validation', () => {
       }
     });
   });
+
+  describe('New York and philosophy wording', () => {
+    it('New York lists no rental car and says 6 jours', () => {
+      const html = readFileSync(
+        resolve(distDir, 'circuits/new-york-essentials/index.html'),
+        'utf-8'
+      );
+      expect(html).not.toContain('La location du véhicule');
+      expect(html).not.toContain('5 nuits');
+      expect(html).toContain('Les vols');
+    });
+
+    it('road trips still include the rental car', () => {
+      const html = readFileSync(
+        resolve(distDir, 'circuits/parcs-nationaux-us/index.html'),
+        'utf-8'
+      );
+      expect(html).toContain('La location du véhicule');
+    });
+
+    it('philosophy page no longer says sur mesure', () => {
+      const html = readFileSync(
+        resolve(distDir, 'philosophie/index.html'),
+        'utf-8'
+      );
+      expect(html).not.toMatch(/sur.mesure/i);
+      expect(html).toContain('que tu peux ajuster à tes dates et à');
+    });
+  });
 });

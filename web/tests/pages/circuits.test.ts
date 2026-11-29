@@ -253,6 +253,27 @@ describe('La grande traversée de l’Ouest', () => {
   });
 });
 
+describe('Bon à savoir on the road trips', () => {
+  for (const [slug, next] of [
+    ['parcs-nationaux-us', 'rocheuses-canadiennes'],
+    ['grande-traversee-ouest', 'new-york-essentials'],
+  ]) {
+    it(`${slug} has a short "Bon à savoir" with the ESTA`, () => {
+      const block = circuitsData.slice(
+        circuitsData.indexOf(`slug: '${slug}'`),
+        circuitsData.indexOf(`slug: '${next}'`)
+      );
+      const tips = block.slice(
+        block.indexOf('conseils:'),
+        block.indexOf('options:')
+      );
+      expect(tips).toContain("label: 'Formalités'");
+      expect(tips).toContain('ESTA est obligatoire');
+      expect((tips.match(/label: '/g) ?? []).length).toBeLessThanOrEqual(5);
+    });
+  }
+});
+
 describe('contact links', () => {
   it('uses the 15-minute Calendly event', () => {
     expect(contact).toContain(

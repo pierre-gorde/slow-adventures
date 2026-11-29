@@ -237,6 +237,31 @@ export const circuits: Circuit[] = [
       texte:
         'Prolonge ton voyage d’une semaine\u00a0: Sequoia, Yosemite et San Francisco, avec retour depuis San Francisco.',
     },
+    conseils: [
+      {
+        label: 'Formalités',
+        valeur: 'L’ESTA est obligatoire.',
+      },
+      {
+        label: 'Parcs nationaux',
+        valeur:
+          'Un pass annuel donne accès à tous les parcs nationaux\u00a0: avec autant de parcs sur la route, il est vite rentabilisé.',
+      },
+      {
+        label: 'Chaleur',
+        valeur:
+          'Garde toujours beaucoup d’eau dans le véhicule, surtout à Death Valley et dans les déserts de l’Arizona.',
+      },
+      {
+        label: 'Réseau',
+        valeur:
+          'Il capte rarement dans les parcs\u00a0: télécharge tes cartes hors ligne et fais le plein dès que tu peux.',
+      },
+      {
+        label: 'Pourboire',
+        valeur: 'Environ 18 à 20\u00a0% au restaurant, c’est la norme là-bas.',
+      },
+    ],
     options: [
       {
         label: 'Hébergement',
@@ -538,6 +563,32 @@ export const circuits: Circuit[] = [
       texte:
         'Ajoute une nuit à Lake Tahoe pour couper la route du jour 15\u00a0: le temps de vraiment profiter du lac, puis Travertine Hot Springs et Mono Lake le lendemain.',
     },
+    conseils: [
+      {
+        label: 'Formalités',
+        valeur:
+          'L’ESTA est obligatoire pour les États-Unis, et une AVE (autorisation de voyage électronique) pour l’arrivée à Calgary.',
+      },
+      {
+        label: 'Faune',
+        valeur:
+          'Garde tes distances\u00a0: au moins 25 mètres avec les bisons et 100 mètres avec les ours. Pour randonner à Glacier, Yellowstone et Grand Teton, un spray anti-ours est vivement conseillé.',
+      },
+      {
+        label: 'Météo',
+        valeur:
+          'Même en été, les matinées et les soirées sont fraîches à Glacier, Yellowstone et Grand Teton\u00a0: prévois une polaire.',
+      },
+      {
+        label: 'Réseau',
+        valeur:
+          'Il capte rarement dans les parcs et au Nevada\u00a0: télécharge tes cartes hors ligne et fais le plein dès que tu peux.',
+      },
+      {
+        label: 'Pourboire',
+        valeur: 'Environ 18 à 20\u00a0% au restaurant, c’est la norme là-bas.',
+      },
+    ],
     options: [
       {
         label: 'Hébergement',

@@ -37,6 +37,7 @@ const { posterSrc, videoSrc, logoSrc, title, subtitle } = Astro.props;
     </video>
   </div>
   <div class="hero__overlay"></div>
+  <div class="hero__fade" aria-hidden="true"></div>
   <div class="hero__content">
     {
       logoSrc && (
@@ -94,6 +95,24 @@ const { posterSrc, videoSrc, logoSrc, title, subtitle } = Astro.props;
 
   .hero__video.is-playing {
     opacity: 1;
+  }
+
+  /* Fondu vers le brun du site en bas de la vidéo, pour enchaîner en douceur
+     avec la section suivante (photo de la citation). */
+  .hero__fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    height: 35vh;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(44, 40, 37, 0) 0%,
+      rgba(44, 40, 37, 0.55) 60%,
+      rgb(44, 40, 37) 100%
+    );
   }
 
   .hero__overlay {

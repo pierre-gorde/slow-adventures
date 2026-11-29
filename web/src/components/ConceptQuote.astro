@@ -83,8 +83,11 @@ const {
 
   /* Voile sombre, plus marqué au centre derrière le texte, pour que la
      phrase reste lisible même sur une photo très claire. */
+  /* Le haut part du même brun que le bas de la vidéo d'accueil : pas de
+     coupure nette entre les deux images. */
   .concept__overlay {
     background:
+      linear-gradient(to bottom, rgb(44, 40, 37) 0%, rgba(44, 40, 37, 0) 30%),
       radial-gradient(
         ellipse 70% 55% at 50% 50%,
         rgba(44, 40, 37, 0.55) 0%,

@@ -8,9 +8,18 @@ interface Props {
   logoSrc?: ImageMetadata;
   title: string;
   subtitle: string;
+  /** Couleur vers laquelle le bas de la vidéo se fond (section suivante). */
+  fadeTo?: 'brun' | 'creme';
 }
 
-const { posterSrc, videoSrc, logoSrc, title, subtitle } = Astro.props;
+const {
+  posterSrc,
+  videoSrc,
+  logoSrc,
+  title,
+  subtitle,
+  fadeTo = 'brun',
+} = Astro.props;
 ---
 
 <section class="hero" aria-label="Section d'accueil — introduction visuelle">
@@ -37,7 +46,7 @@ const { posterSrc, videoSrc, logoSrc, title, subtitle } = Astro.props;
     </video>
   </div>
   <div class="hero__overlay"></div>
-  <div class="hero__fade" aria-hidden="true"></div>
+  <div class={`hero__fade hero__fade--${fadeTo}`} aria-hidden="true"></div>
   <div class="hero__content">
     {
       logoSrc && (
@@ -112,6 +121,15 @@ const { posterSrc, videoSrc, logoSrc, title, subtitle } = Astro.props;
       rgba(44, 40, 37, 0) 0%,
       rgba(44, 40, 37, 0.55) 60%,
       rgb(44, 40, 37) 100%
+    );
+  }
+
+  .hero__fade--creme {
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 249, 243, 0) 0%,
+      rgba(255, 249, 243, 0.6) 60%,
+      rgb(255, 249, 243) 100%
     );
   }
 

@@ -242,6 +242,12 @@ describe('La grande traversée de l’Ouest', () => {
     expect(gt).not.toMatch(/jeep/i);
   });
 
+  it('offers an extra night at Lake Tahoe as "Le petit plus"', () => {
+    expect(gt).toContain('Le petit plus');
+    expect(gt).toContain('une nuit au bord du lac Tahoe');
+    expect(gt).toContain("extra: 'Ajouter une nuit à Lake Tahoe'");
+  });
+
   it('says when to go (June to September)', () => {
     expect(gt).toContain('De juin à septembre');
   });

@@ -533,6 +533,11 @@ export const circuits: Circuit[] = [
           'Trois jours pour profiter de la ville et du Golden Gate, restitution du véhicule et vol retour.',
       },
     ],
+    petitPlus: {
+      titre: 'Le petit plus\u00a0: une nuit au bord du lac Tahoe',
+      texte:
+        'Ajoute une nuit à Lake Tahoe pour couper la route du jour 15\u00a0: le temps de vraiment profiter du lac, puis Travertine Hot Springs et Mono Lake le lendemain.',
+    },
     options: [
       {
         label: 'Hébergement',
@@ -552,6 +557,7 @@ export const circuits: Circuit[] = [
         'Un mélange',
       ],
       vehicules: ['SUV', 'Van aménagé', 'Tente de toit', 'Camping-car'],
+      extra: 'Ajouter une nuit à Lake Tahoe',
     },
     hero: gt1,
     heroAlt: 'PHOTO_A_DEFINIR',

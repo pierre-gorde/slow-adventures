@@ -48,8 +48,11 @@ describe('circuit content', () => {
   });
 
   it('offers "Un mélange" as an accommodation choice on both circuits', () => {
-    const matches = circuitsData.match(/'Hôtels supérieurs',\s*'Un mélange',/g);
-    expect(matches).toHaveLength(2);
+    const roadTrips = circuitsData.match(/'Hôtels supérieurs',\s*\],/g) ?? [];
+    const withMix =
+      circuitsData.match(/'Hôtels supérieurs',\s*'Un mélange',/g) ?? [];
+    expect(roadTrips).toHaveLength(0);
+    expect(withMix.length).toBeGreaterThanOrEqual(2);
   });
 
   it('offers WhatsApp under the Calendly link on circuit pages', () => {
@@ -167,7 +170,7 @@ describe('New York Essentials', () => {
 describe('En bref on every circuit', () => {
   it('gives each circuit the same six key facts', () => {
     const blocks = circuitsData.split(/slug: '/).slice(1);
-    expect(blocks).toHaveLength(3);
+    expect(blocks.length).toBeGreaterThanOrEqual(4);
     for (const block of blocks) {
       const enBref = block.slice(
         block.indexOf('enBref:'),
@@ -215,6 +218,32 @@ describe('hidden circuits', () => {
       expect(src).toContain('circuitsVisibles');
       expect(src).not.toMatch(/\bcircuits\.map\(/);
     }
+  });
+});
+
+describe('La grande traversée de l’Ouest', () => {
+  const gt = circuitsData.slice(
+    circuitsData.indexOf("slug: 'grande-traversee-ouest'"),
+    circuitsData.indexOf("slug: 'new-york-essentials'")
+  );
+
+  it('is a 3-week road trip from Calgary to San Francisco', () => {
+    expect(gt).toContain("nom: 'La grande traversée de l’Ouest'");
+    expect(gt).toContain("duree: '3 semaines'");
+    expect(gt).toContain("trajet: 'Calgary → San Francisco'");
+    expect(gt).toContain('carte: gtCarte');
+    expect(gt).not.toMatch(/masque: true/);
+  });
+
+  it('keeps Arches as a suggestion on day 13 and never says Jeep', () => {
+    expect(gt).toMatch(
+      /Retour à Salt Lake City[\s\S]*?conseil:[\s\S]*?Arches au lever du soleil/
+    );
+    expect(gt).not.toMatch(/jeep/i);
+  });
+
+  it('says when to go (June to September)', () => {
+    expect(gt).toContain('De juin à septembre');
   });
 });
 

@@ -8,8 +8,10 @@ import type { ImageMetadata } from 'astro';
 import SectionReveal from './SectionReveal.astro';
 
 interface Props {
-  imageSrc: ImageMetadata;
-  imageAlt: string;
+  /** Fond de la section : une photo, ou un fond uni brun ou crème. */
+  fond?: 'photo' | 'brun' | 'creme';
+  imageSrc?: ImageMetadata;
+  imageAlt?: string;
   quote: string;
   ctaText: string;
   ctaHref: string;
@@ -18,6 +20,7 @@ interface Props {
 }
 
 const {
+  fond = 'photo',
   imageSrc,
   imageAlt,
   quote,
@@ -25,38 +28,49 @@ const {
   ctaHref,
   imagePosition = 'center',
 } = Astro.props;
+
+const avecPhoto = fond === 'photo' && imageSrc;
 ---
 
 <section
   id="concept"
   aria-labelledby="heading-concept"
-  class="concept relative overflow-hidden flex items-center justify-center"
+  class:list={[
+    'concept relative overflow-hidden flex items-center justify-center',
+    `concept--${fond}`,
+  ]}
 >
-  <Image
-    src={imageSrc}
-    alt={imageAlt}
-    widths={[768, 1440, 1920]}
-    sizes="100vw"
-    loading="lazy"
-    decoding="async"
-    class="absolute inset-0 w-full h-full object-cover"
-    style={`object-position: ${imagePosition}`}
-  />
-  <div class="concept__overlay absolute inset-0" aria-hidden="true"></div>
+  {
+    avecPhoto && (
+      <>
+        <Image
+          src={imageSrc}
+          alt={imageAlt ?? ''}
+          widths={[768, 1440, 1920]}
+          sizes="100vw"
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 w-full h-full object-cover"
+          style={`object-position: ${imagePosition}`}
+        />
+        <div class="concept__overlay absolute inset-0" aria-hidden="true" />
+      </>
+    )
+  }
 
   <div class="relative z-10 max-w-3xl mx-auto px-6 py-24 text-center">
     <SectionReveal animation="fade-up">
       <h2 id="heading-concept" class="sr-only">Notre façon de voyager</h2>
       <blockquote>
         <p
-          class="concept__quote font-serif italic text-white text-2xl md:text-4xl lg:text-[2.75rem] leading-snug"
+          class="concept__quote font-serif italic text-2xl md:text-4xl lg:text-[2.75rem] leading-snug"
         >
           « {quote} »
         </p>
       </blockquote>
       <a
         href={ctaHref}
-        class="inline-flex items-center gap-3 mt-10 font-sans text-base font-medium text-white bg-warm-black/30 backdrop-blur-sm border-2 border-white/90 hover:bg-white hover:text-warm-black px-6 py-3 rounded-full transition-colors duration-200 group"
+        class="concept__cta inline-flex items-center gap-3 mt-10 font-sans text-base font-medium border-2 px-6 py-3 rounded-full transition-colors duration-200 group"
       >
         {ctaText}
         <svg
@@ -83,8 +97,11 @@ const {
 
   /* Voile sombre, plus marqué au centre derrière le texte, pour que la
      phrase reste lisible même sur une photo très claire. */
+  /* Le haut part du même brun que le bas de la vidéo d'accueil : pas de
+     coupure nette entre les deux images. */
   .concept__overlay {
     background:
+      linear-gradient(to bottom, rgb(44, 40, 37) 0%, rgba(44, 40, 37, 0) 30%),
       radial-gradient(
         ellipse 70% 55% at 50% 50%,
         rgba(44, 40, 37, 0.55) 0%,
@@ -97,8 +114,66 @@ const {
       );
   }
 
-  .concept__quote {
+  /* Couleurs selon le fond */
+  .concept--photo .concept__quote,
+  .concept--brun .concept__quote {
+    color: #fff;
+  }
+
+  .concept--photo .concept__quote {
     text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+  }
+
+  .concept--creme .concept__quote {
+    color: var(--color-warm-black);
+  }
+
+  .concept--photo .concept__cta {
+    color: #fff;
+    background: color-mix(in srgb, var(--color-warm-black) 30%, transparent);
+    backdrop-filter: blur(4px);
+    border-color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* Fond brun : bouton plein terracotta, comme les boutons principaux. */
+  .concept--brun .concept__cta {
+    color: #fff;
+    background: var(--color-terracotta);
+    border-color: var(--color-terracotta);
+  }
+
+  .concept--brun .concept__cta:hover {
+    background: var(--color-terracotta-dark);
+    border-color: var(--color-terracotta-dark);
+  }
+
+  .concept--photo .concept__cta:hover {
+    background: #fff;
+    color: var(--color-warm-black);
+  }
+
+  .concept--creme .concept__cta {
+    color: var(--color-terracotta);
+    border-color: var(--color-terracotta);
+  }
+
+  .concept--creme .concept__cta:hover {
+    background: var(--color-terracotta);
+    color: #fff;
+  }
+
+  .concept--brun {
+    background: var(--color-warm-black);
+    min-height: 55vh;
+  }
+
+  .concept--creme {
+    background: var(--color-creme);
+    min-height: 55vh;
+  }
+
+  .concept__quote {
+    /* (l'ombre n'est utile que sur la photo, voir plus bas) */
     /* Lignes de longueur équilibrée : évite un mot seul en fin de phrase. */
     text-wrap: balance;
   }

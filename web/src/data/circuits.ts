@@ -27,12 +27,12 @@ import ca5 from '../assets/images/destinations/gallery/canada/05.webp';
 import ca6 from '../assets/images/destinations/gallery/canada/06.webp';
 
 import gtCarte from '../assets/images/circuits/carte-grande-traversee-ouest.webp';
-import gt1 from '../assets/images/circuits/grande-traversee/01.webp';
-import gt2 from '../assets/images/circuits/grande-traversee/02.webp';
-import gt3 from '../assets/images/circuits/grande-traversee/03.webp';
-import gt4 from '../assets/images/circuits/grande-traversee/04.webp';
-import gt5 from '../assets/images/circuits/grande-traversee/05.webp';
-import gt6 from '../assets/images/circuits/grande-traversee/06.webp';
+import gtArches from '../assets/images/circuits/grande-traversee/01-arches-delicate-arch.webp';
+import gtBison from '../assets/images/circuits/grande-traversee/02-yellowstone-bison.webp';
+import gtPrismatic from '../assets/images/circuits/grande-traversee/03-yellowstone-grand-prismatic.webp';
+import gtFalls from '../assets/images/circuits/grande-traversee/04-yellowstone-lower-falls.webp';
+import gtBonneville from '../assets/images/circuits/grande-traversee/05-bonneville-salt-flats.webp';
+import gtSanFrancisco from '../assets/images/circuits/grande-traversee/06-san-francisco-cable-car.webp';
 
 import nycCoucherSoleil from '../assets/images/circuits/new-york/01-coucher-soleil-hudson.webp';
 import nycArchitecture from '../assets/images/circuits/new-york/02-architecture-lower-manhattan.webp';
@@ -559,11 +559,21 @@ export const circuits: Circuit[] = [
       vehicules: ['SUV', 'Van aménagé', 'Tente de toit', 'Camping-car'],
       extra: 'Ajouter une nuit à Lake Tahoe',
     },
-    hero: gt1,
-    heroAlt: 'PHOTO_A_DEFINIR',
-    slide: gt2,
-    slideAlt: 'PHOTO_A_DEFINIR',
-    gallery: [gt1, gt2, gt3, gt4, gt5, gt6],
+    hero: gtArches,
+    heroAlt:
+      'Delicate Arch au coucher du soleil, dans le parc national d’Arches',
+    heroPosition: 'center 45%',
+    slide: gtBison,
+    slideAlt:
+      'Un bison dans les prairies dorées de Yellowstone, au bord de la rivière',
+    gallery: [
+      gtBison,
+      gtPrismatic,
+      gtFalls,
+      gtArches,
+      gtBonneville,
+      gtSanFrancisco,
+    ],
     carte: gtCarte,
     carteAlt:
       'Carte du circuit La grande traversée de l’Ouest : Calgary, Glacier, Yellowstone, Grand Teton, Salt Lake City, Arches, Bonneville Salt Flats, Winnemucca, Lake Tahoe, Mono Lake, Yosemite, Sequoia, San Francisco',

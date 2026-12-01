@@ -19,6 +19,7 @@ export default defineConfig({
     // Anciennes fiches destinations retirées (draft: true).
     '/destinations/canada-grandeur-nature': '/circuits/',
     '/destinations/yukon-bout-du-monde': '/circuits/',
+    '/destinations/alaska-grand-nord': '/circuits/',
   },
   integrations: [
     sitemap({

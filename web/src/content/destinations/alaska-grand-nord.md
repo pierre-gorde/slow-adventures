@@ -1,4 +1,5 @@
 ---
+draft: true
 country: 'Alaska au cœur du grand Nord'
 description: "Aventure authentique au bout du monde, entre glaciers millénaires, faune sauvage et aurores boréales, loin des foules et des itinéraires balisés. Découvre aujourd'hui l'Alaska, dernier grand wilderness américain."
 image: '../../assets/images/destinations/alaska.webp'

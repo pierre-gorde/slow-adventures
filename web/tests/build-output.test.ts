@@ -219,6 +219,7 @@ describe('build output validation', () => {
         'circuits/rocheuses-canadiennes/index.html',
         'destinations/canada-grandeur-nature/index.html',
         'destinations/yukon-bout-du-monde/index.html',
+        'destinations/alaska-grand-nord/index.html',
       ]) {
         expect(existsSync(resolve(distDir, page))).toBe(false);
       }

@@ -30,7 +30,7 @@ export const faqItems: FaqItem[] = [
     name: 'Combien coûte un circuit ?',
     acceptedAnswer: {
       '@type': 'Answer',
-      text: 'Le prix dépend de tes dates, du nombre de voyageurs et des options que tu choisis (gamme d’hébergement, véhicule, durée). Ton prix exact t’est confirmé dans un devis personnalisé, sans engagement, avant toute réservation.',
+      text: 'Ton voyage dépend de facteurs qui changent tout : le prix des vols au moment de ta demande, tes dates / période, le nombre de voyageurs, ton style d’hébergement, les activités que tu veux faire, tes miles éventuels etc. Alors plutôt que de te renseigner un chiffre qui ne voudrait rien dire, je te propose un devis personnalisé, gratuit et sans engagement, qui respectera ton budget.',
     },
   },
   {

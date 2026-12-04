@@ -68,6 +68,15 @@ describe('circuit content', () => {
     expect(listing).toContain('href={whatsappLink()}');
   });
 
+  it('explains how prices work on the circuits listing page', () => {
+    const listing = read('../../src/pages/circuits/index.astro');
+    const faq = read('../../src/data/faq.ts');
+    const texte = 'je te propose un devis personnalisé';
+    expect(listing).toContain('Et côté prix&nbsp;?');
+    expect(listing.replace(/\s+/g, ' ')).toContain(texte);
+    expect(faq).toContain(texte);
+  });
+
   it('shows the included and price sections on every circuit page', () => {
     expect(page).toContain('Ce qui est inclus');
     expect(page).toContain('Combien ça coûte');
@@ -312,7 +321,8 @@ describe('CircuitForm ↔ Netlify Forms declaration', () => {
     }
   });
 
-  it('asks for a required budget per person, declared for Netlify', () => {
+  it('asks for a required budget range, declared for Netlify', () => {
+    expect(form).toContain('Une fourchette budgétaire&nbsp;?');
     expect(form).toMatch(/name="budget-par-personne"[\s\S]*?required/);
     expect(netlifyForms).toContain('name="budget-par-personne"');
   });

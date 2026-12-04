@@ -4,6 +4,7 @@
  * le menu, le carrousel et le formulaire sont générés automatiquement).
  */
 import type { ImageMetadata } from 'astro';
+import type { GuideId } from './guides';
 
 import parcsHero from '../assets/images/destinations/west-coast-usa.webp';
 import parcsSlide from '../assets/images/destinations/gallery/west-coast/wc-2.webp';
@@ -121,8 +122,8 @@ export interface Circuit {
   petitPlus?: { titre: string; texte: string };
   evenements?: CircuitEvenements;
   conseils?: CircuitInfo[];
-  /** true : affiche l'encart du guide gratuit « Road trip dans l'Ouest ». */
-  guideOuest?: boolean;
+  /** Guide gratuit proposé dans l'encart de la fiche (voir src/data/guides.ts). */
+  guide?: GuideId;
 }
 
 /** Section « Ce qui est inclus », commune à tous les circuits. */
@@ -140,7 +141,7 @@ const circuitInclusCommun: string[] = [
 export const circuits: Circuit[] = [
   {
     slug: 'parcs-nationaux-us',
-    guideOuest: true,
+    guide: 'ouest',
     nom: 'Les parcs nationaux US',
     duree: '2 semaines',
     trajet: 'Boucle Los Angeles → Los Angeles',
@@ -447,7 +448,7 @@ export const circuits: Circuit[] = [
   },
   {
     slug: 'grande-traversee-ouest',
-    guideOuest: true,
+    guide: 'ouest',
     nom: 'La grande traversée de l’Ouest',
     duree: '3 semaines',
     trajet: 'Calgary → San Francisco',
@@ -651,6 +652,7 @@ export const circuits: Circuit[] = [
   },
   {
     slug: 'new-york-essentials',
+    guide: 'new-york',
     nom: 'New York Essentials',
     duree: '6 jours',
     trajet: 'City trip à New York',

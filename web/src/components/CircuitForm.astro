@@ -150,22 +150,16 @@ const { hebergements, vehicules, extra } = circuit.formulaire;
       </div>
 
       <div class="sa-field">
-        <label for="sa-budget"
-          >Budget par personne <span class="sa-optional">vols compris</span
-          ></label
-        >
-        <div class="sa-budget">
-          <input
-            id="sa-budget"
-            name="budget-par-personne"
-            type="text"
-            inputmode="numeric"
-            placeholder="Ex. 3 500"
-            aria-describedby="sa-budget-aide"
-            required
-          />
-          <span class="sa-budget__devise" aria-hidden="true">€</span>
-        </div>
+        <label for="sa-budget">Une fourchette budgétaire&nbsp;?</label>
+        <input
+          id="sa-budget"
+          name="budget-par-personne"
+          type="text"
+          placeholder="Ex. 3 000 à 4 000 € par personne, vols compris"
+          pattern=".*\S.*"
+          aria-describedby="sa-budget-aide"
+          required
+        />
         <p id="sa-budget-aide" class="sa-aide">
           Une estimation suffit&nbsp;: elle aide l’agence à te proposer les
           bonnes options.
@@ -457,20 +451,6 @@ const { hebergements, vehicules, extra } = circuit.formulaire;
     resize: vertical;
   }
 
-  .sa-budget {
-    position: relative;
-  }
-  .sa-field .sa-budget input {
-    padding-right: 2.25rem;
-  }
-  .sa-budget__devise {
-    position: absolute;
-    right: 0.9rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--sa-muted);
-    pointer-events: none;
-  }
   .sa-ages__liste {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));

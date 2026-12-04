@@ -157,7 +157,11 @@ const tripLd = {
       </SectionReveal>
     </section>
 
-    {circuit.guideOuest && <GuideOffer placement={circuit.slug} />}
+    {
+      circuit.guide && (
+        <GuideOffer guide={circuit.guide} placement={circuit.slug} />
+      )
+    }
 
     <!-- EN BREF -->
     {

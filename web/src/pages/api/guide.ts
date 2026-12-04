@@ -2,11 +2,14 @@ export const prerender = false;
 
 import type { APIRoute } from 'astro';
 
-// Inscription au guide gratuit « Road trip dans l'Ouest » :
-// le contact est ajouté à la liste Brevo « Guide Ouest » (l'automatisation
-// Brevo lui envoie le guide) et à la newsletter.
+// Inscription à un guide gratuit (encart GuideOffer) : le contact est ajouté
+// à la liste Brevo du guide (une automatisation Brevo lui envoie le PDF)
+// et à la newsletter.
 const BREVO_ENDPOINT = 'https://api.brevo.com/v3/contacts';
-const GUIDE_OUEST_LIST_ID = 7; // liste « Guide Ouest »
+const GUIDE_LIST_IDS: Record<string, number> = {
+  ouest: 7, // liste « Guide Ouest »
+  'new-york': 8, // liste « Guide New York »
+};
 const NEWSLETTER_LIST_ID = 5;
 
 const json = (body: unknown, status: number): Response =>
@@ -21,6 +24,12 @@ export const POST: APIRoute = async ({ request }) => {
 
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return json({ error: 'Email invalide' }, 400);
+  }
+
+  const listId =
+    typeof body?.guide === 'string' ? GUIDE_LIST_IDS[body.guide] : undefined;
+  if (!listId) {
+    return json({ error: 'Guide inconnu' }, 400);
   }
 
   if (body?.consent !== true) {
@@ -41,7 +50,7 @@ export const POST: APIRoute = async ({ request }) => {
     },
     body: JSON.stringify({
       email,
-      listIds: [GUIDE_OUEST_LIST_ID, NEWSLETTER_LIST_ID],
+      listIds: [listId, NEWSLETTER_LIST_ID],
       updateEnabled: true,
     }),
   });

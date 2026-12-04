@@ -29,15 +29,16 @@ export async function subscribeToNewsletter(
   }
 }
 
-export async function subscribeToGuideOuest(
+export async function subscribeToGuide(
+  guide: string,
   email: string,
   consent: boolean
 ): Promise<BrevoResult> {
   try {
-    const response = await fetch('/api/guide-ouest', {
+    const response = await fetch('/api/guide', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, consent }),
+      body: JSON.stringify({ guide, email, consent }),
     });
 
     if (!response.ok) {

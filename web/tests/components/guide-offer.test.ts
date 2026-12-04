@@ -7,7 +7,8 @@ const read = (p: string): string =>
   readFileSync(resolve(__dirname, '../..', p), 'utf-8');
 
 const component = read('src/components/GuideOffer.astro');
-const route = read('src/pages/api/guide-ouest.ts');
+const route = read('src/pages/api/guide.ts');
+const guidesData = read('src/data/guides.ts');
 const indexPage = read('src/pages/index.astro');
 const circuitPage = read('src/pages/circuits/[slug].astro');
 const analytics = read('src/lib/analytics.ts');
@@ -15,8 +16,12 @@ const analytics = read('src/lib/analytics.ts');
 describe('GuideOffer.astro', () => {
   it('affiche les textes de l’encart', () => {
     expect(component).toContain('Guide gratuit · PDF');
-    expect(component).toContain(
-      'Road trip dans l’Ouest&nbsp;: les 10 erreurs qui coûtent cher'
+    expect(component).toContain('{titre}');
+    expect(guidesData).toContain(
+      'Road trip dans l’Ouest\u00a0: les 10 erreurs qui coûtent cher'
+    );
+    expect(guidesData).toContain(
+      'New York, premier séjour\u00a0: les 10 erreurs qui le gâchent'
     );
     expect(component).toContain('placeholder="Ton adresse email"');
     expect(component).toContain('Recevoir le guide');
@@ -45,24 +50,27 @@ describe('GuideOffer.astro', () => {
   });
 
   it('envoie un événement GA4 à l’inscription réussie', () => {
-    expect(component).toContain('trackGuideSignup(placement)');
+    expect(component).toContain('trackGuideSignup(guide, placement)');
     expect(analytics).toContain("'generate_lead'");
-    expect(analytics).toContain("lead_source: 'guide_ouest'");
+    expect(analytics).toContain('lead_source: `guide_');
   });
 });
 
-describe('/api/guide-ouest', () => {
+describe('/api/guide', () => {
   it('reste côté serveur et exige le consentement', () => {
     expect(route).toContain('export const prerender = false');
     expect(route).toContain('body?.consent !== true');
-    expect(route).toContain('GUIDE_OUEST_LIST_ID');
+    expect(route).toContain('GUIDE_LIST_IDS');
+    expect(route).toContain("return json({ error: 'Guide inconnu' }, 400);");
   });
 });
 
 describe('emplacements de l’encart', () => {
   it('est sur l’accueil, juste après « Comment ton rêve prend vie »', () => {
     const processus = indexPage.indexOf('Comment ton rêve prend vie');
-    const guide = indexPage.indexOf('<GuideOffer placement="accueil" />');
+    const guide = indexPage.indexOf(
+      '<GuideOffer guide="ouest" placement="accueil" />'
+    );
     expect(guide).toBeGreaterThan(processus);
     expect(indexPage.slice(processus, guide)).not.toContain('<section');
   });
@@ -75,12 +83,15 @@ describe('emplacements de l’encart', () => {
     expect(guide).toBeLessThan(enBref);
   });
 
-  it('est seulement sur les circuits de l’Ouest américain', () => {
-    expect(circuitPage).toContain('circuit.guideOuest && <GuideOffer');
-    const avecGuide = circuits
-      .filter((c) => c.guideOuest)
-      .map((c) => c.slug)
-      .sort();
-    expect(avecGuide).toEqual(['grande-traversee-ouest', 'parcs-nationaux-us']);
+  it('propose le bon guide sur chaque circuit', () => {
+    expect(circuitPage).toContain('<GuideOffer guide={circuit.guide}');
+    const parCircuit = Object.fromEntries(
+      circuits.filter((c) => c.guide).map((c) => [c.slug, c.guide])
+    );
+    expect(parCircuit).toEqual({
+      'parcs-nationaux-us': 'ouest',
+      'grande-traversee-ouest': 'ouest',
+      'new-york-essentials': 'new-york',
+    });
   });
 });

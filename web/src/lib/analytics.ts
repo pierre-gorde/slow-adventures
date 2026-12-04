@@ -105,9 +105,9 @@ export function trackCircuitRequest(circuit: string): void {
  * Inscription au guide gratuit : événement GA4 recommandé `generate_lead`,
  * à marquer comme « événement clé » dans GA4 pour le suivre en conversion.
  */
-export function trackGuideSignup(placement: string): void {
+export function trackGuideSignup(guide: string, placement: string): void {
   safeGtag('event', 'generate_lead', {
-    lead_source: 'guide_ouest',
+    lead_source: `guide_${guide.replace(/-/g, '_')}`,
     placement,
   });
 }

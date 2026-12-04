@@ -1,18 +1,21 @@
 ---
-// GuideOffer.astro — encart « guide gratuit » (inscription Brevo via /api/guide-ouest).
-// Placé sur l'accueil et sur les fiches circuits de l'Ouest américain
-// (champ `guideOuest` de src/data/circuits.ts).
+// GuideOffer.astro — encart « guide gratuit » (inscription Brevo via /api/guide).
+// Contenu dans src/data/guides.ts ; placé sur l'accueil et sur les fiches
+// circuits qui ont un champ `guide` (src/data/circuits.ts).
 // Couleurs imposées par la charte de l'encart (fond #2B2724, crème #FCF8F2,
 // bouton #A9532F, petit titre #E09A6E), pas de vert.
 import { Image } from 'astro:assets';
-import cover from '../assets/images/guides/guide-ouest-couverture.jpg';
+import { guides } from '../data/guides';
+import type { GuideId } from '../data/guides';
 
 interface Props {
+  guide: GuideId;
   /** Emplacement de l'encart, envoyé à GA4 (ex. "accueil", slug du circuit). */
   placement: string;
 }
 
-const { placement } = Astro.props;
+const { guide, placement } = Astro.props;
+const { titre, texte, cover, coverAlt } = guides[guide];
 const uid = `guide-${placement}`;
 ---
 
@@ -25,11 +28,12 @@ const uid = `guide-${placement}`;
     class="sa-guide max-w-4xl mx-auto rounded-3xl bg-[#2B2724] text-[#FCF8F2] p-6 sm:p-8 md:p-10
            flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-10"
     data-guide-offer
+    data-guide={guide}
     data-placement={placement}
   >
     <Image
       src={cover}
-      alt="Couverture du guide « Road trip dans l'Ouest : les 10 erreurs qui coûtent cher »"
+      alt={coverAlt}
       widths={[160, 320, 440]}
       sizes="(min-width: 768px) 220px, 160px"
       loading="lazy"
@@ -47,11 +51,10 @@ const uid = `guide-${placement}`;
         id={`${uid}-titre`}
         class="font-serif text-2xl md:text-3xl leading-tight mb-4"
       >
-        Road trip dans l’Ouest&nbsp;: les 10 erreurs qui coûtent cher
+        {titre}
       </h2>
       <p class="font-sans text-[#FCF8F2]/85 leading-relaxed mb-6">
-        Temps de route, réservations des parcs, saison&nbsp;: les pièges que je
-        vois le plus souvent, et comment les éviter.
+        {texte}
       </p>
 
       <form data-guide-form novalidate>
@@ -130,7 +133,7 @@ const uid = `guide-${placement}`;
 </section>
 
 <script>
-  import { subscribeToGuideOuest } from '../lib/brevo';
+  import { subscribeToGuide } from '../lib/brevo';
   import { trackGuideSignup } from '../lib/analytics';
 
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -148,6 +151,7 @@ const uid = `guide-${placement}`;
       );
       const error = root.querySelector<HTMLElement>('[data-guide-error]');
       const success = root.querySelector<HTMLElement>('[data-guide-success]');
+      const guide = root.dataset.guide ?? '';
       const placement = root.dataset.placement ?? 'inconnu';
       if (!form || !input || !consent || !submit || !error || !success) return;
 
@@ -175,10 +179,10 @@ const uid = `guide-${placement}`;
         submit.disabled = true;
         submit.textContent = 'Envoi…';
 
-        const result = await subscribeToGuideOuest(email, true);
+        const result = await subscribeToGuide(guide, email, true);
 
         if (result.success) {
-          trackGuideSignup(placement);
+          trackGuideSignup(guide, placement);
           form.classList.add('hidden');
           success.classList.remove('hidden');
           success.focus();

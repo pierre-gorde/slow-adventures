@@ -67,6 +67,14 @@ describe('emplacements de l’encart', () => {
     expect(indexPage.slice(processus, guide)).not.toContain('<section');
   });
 
+  it('est juste après « Pourquoi ce circuit » sur les fiches', () => {
+    const pourquoi = circuitPage.indexOf('id="heading-pourquoi"');
+    const guide = circuitPage.indexOf('<GuideOffer');
+    const enBref = circuitPage.indexOf('<!-- EN BREF -->');
+    expect(guide).toBeGreaterThan(pourquoi);
+    expect(guide).toBeLessThan(enBref);
+  });
+
   it('est seulement sur les circuits de l’Ouest américain', () => {
     expect(circuitPage).toContain('circuit.guideOuest && <GuideOffer');
     const avecGuide = circuits

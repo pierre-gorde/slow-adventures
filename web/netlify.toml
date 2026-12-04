@@ -23,3 +23,9 @@
   for = "/*.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+# Guides PDF offerts (envoyés par email après inscription) : hors moteurs de recherche
+[[headers]]
+  for = "/guides/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

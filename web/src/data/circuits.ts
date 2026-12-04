@@ -121,6 +121,8 @@ export interface Circuit {
   petitPlus?: { titre: string; texte: string };
   evenements?: CircuitEvenements;
   conseils?: CircuitInfo[];
+  /** true : affiche l'encart du guide gratuit « Road trip dans l'Ouest ». */
+  guideOuest?: boolean;
 }
 
 /** Section « Ce qui est inclus », commune à tous les circuits. */
@@ -138,6 +140,7 @@ const circuitInclusCommun: string[] = [
 export const circuits: Circuit[] = [
   {
     slug: 'parcs-nationaux-us',
+    guideOuest: true,
     nom: 'Les parcs nationaux US',
     duree: '2 semaines',
     trajet: 'Boucle Los Angeles → Los Angeles',
@@ -444,6 +447,7 @@ export const circuits: Circuit[] = [
   },
   {
     slug: 'grande-traversee-ouest',
+    guideOuest: true,
     nom: 'La grande traversée de l’Ouest',
     duree: '3 semaines',
     trajet: 'Calgary → San Francisco',

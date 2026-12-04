@@ -157,6 +157,8 @@ const tripLd = {
       </SectionReveal>
     </section>
 
+    {circuit.guideOuest && <GuideOffer placement={circuit.slug} />}
+
     <!-- EN BREF -->
     {
       circuit.enBref && (
@@ -475,8 +477,6 @@ const tripLd = {
         </div>
       </div>
     </section>
-
-    {circuit.guideOuest && <GuideOffer placement={circuit.slug} />}
 
     <!-- FORMULAIRE (fenêtre qui s'ouvre au clic sur « Je veux ce voyage ») -->
     <dialog

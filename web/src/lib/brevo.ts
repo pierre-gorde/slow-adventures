@@ -28,3 +28,32 @@ export async function subscribeToNewsletter(
     };
   }
 }
+
+export async function subscribeToGuideOuest(
+  email: string,
+  consent: boolean
+): Promise<BrevoResult> {
+  try {
+    const response = await fetch('/api/guide-ouest', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, consent }),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(
+        (errorData as { error?: string }).error ??
+          `API error: ${response.status}`
+      );
+    }
+
+    return { success: true };
+  } catch (error) {
+    console.error('[slow-adventures]', error);
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'Unknown error',
+    };
+  }
+}

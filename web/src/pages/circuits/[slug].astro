@@ -6,6 +6,7 @@ import SectionReveal from '../../components/SectionReveal.astro';
 import ScrollHint from '../../components/ScrollHint.astro';
 import DestinationGallery from '../../components/DestinationGallery.astro';
 import CircuitForm from '../../components/CircuitForm.astro';
+import GuideOffer from '../../components/GuideOffer.astro';
 import {
   circuitsVisibles,
   circuitInclus,
@@ -474,6 +475,8 @@ const tripLd = {
         </div>
       </div>
     </section>
+
+    {circuit.guideOuest && <GuideOffer placement={circuit.slug} />}
 
     <!-- FORMULAIRE (fenêtre qui s'ouvre au clic sur « Je veux ce voyage ») -->
     <dialog

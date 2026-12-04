@@ -1,0 +1,195 @@
+---
+// GuideOffer.astro — encart « guide gratuit » (inscription Brevo via /api/guide-ouest).
+// Placé sur l'accueil et sur les fiches circuits de l'Ouest américain
+// (champ `guideOuest` de src/data/circuits.ts).
+// Couleurs imposées par la charte de l'encart (fond #2B2724, crème #FCF8F2,
+// bouton #A9532F, petit titre #E09A6E), pas de vert.
+import { Image } from 'astro:assets';
+import cover from '../assets/images/guides/guide-ouest-couverture.jpg';
+
+interface Props {
+  /** Emplacement de l'encart, envoyé à GA4 (ex. "accueil", slug du circuit). */
+  placement: string;
+}
+
+const { placement } = Astro.props;
+const uid = `guide-${placement}`;
+---
+
+<section
+  id="guide-gratuit"
+  aria-labelledby={`${uid}-titre`}
+  class="bg-creme px-4 py-12 md:py-16"
+>
+  <div
+    class="sa-guide max-w-4xl mx-auto rounded-3xl bg-[#2B2724] text-[#FCF8F2] p-6 sm:p-8 md:p-10
+           flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-10"
+    data-guide-offer
+    data-placement={placement}
+  >
+    <Image
+      src={cover}
+      alt="Couverture du guide « Road trip dans l'Ouest : les 10 erreurs qui coûtent cher »"
+      widths={[160, 320, 440]}
+      sizes="(min-width: 768px) 220px, 160px"
+      loading="lazy"
+      decoding="async"
+      class="w-40 md:w-[220px] h-auto shrink-0 rounded-xl shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
+    />
+
+    <div class="flex-1 w-full text-center md:text-left">
+      <p
+        class="font-sans text-sm tracking-[0.15em] uppercase text-[#E09A6E] mb-3"
+      >
+        Guide gratuit · PDF
+      </p>
+      <h2
+        id={`${uid}-titre`}
+        class="font-serif text-2xl md:text-3xl leading-tight mb-4"
+      >
+        Road trip dans l’Ouest&nbsp;: les 10 erreurs qui coûtent cher
+      </h2>
+      <p class="font-sans text-[#FCF8F2]/85 leading-relaxed mb-6">
+        Temps de route, réservations des parcs, saison&nbsp;: les pièges que je
+        vois le plus souvent, et comment les éviter.
+      </p>
+
+      <form data-guide-form novalidate>
+        <label for={`${uid}-email`} class="sr-only">Ton adresse email</label>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input
+            id={`${uid}-email`}
+            type="email"
+            name="email"
+            placeholder="Ton adresse email"
+            required
+            autocomplete="email"
+            aria-describedby={`${uid}-erreur`}
+            data-guide-email
+            class="flex-1 min-w-0 px-4 py-3 min-h-[48px] rounded-full bg-[#FCF8F2] text-[#2B2724]
+                   font-sans placeholder:text-[#2B2724]/55 border-2 border-transparent
+                   focus:outline-none focus:border-[#E09A6E]"
+          />
+          <button
+            type="submit"
+            data-guide-submit
+            data-cta={`guide-ouest-${placement}`}
+            class="px-6 py-3 min-h-[48px] rounded-full bg-[#A9532F] text-[#FCF8F2] font-sans font-semibold
+                   cursor-pointer hover:brightness-110 disabled:opacity-60 disabled:cursor-wait
+                   motion-safe:transition"
+          >
+            Recevoir le guide
+          </button>
+        </div>
+
+        <label
+          class="mt-4 flex items-start gap-3 text-left font-sans text-sm text-[#FCF8F2]/85 cursor-pointer"
+        >
+          <input
+            type="checkbox"
+            name="consent"
+            required
+            data-guide-consent
+            class="mt-0.5 h-5 w-5 shrink-0 accent-[#A9532F] cursor-pointer"
+          />
+          <span>
+            J’accepte de recevoir le guide et les conseils voyage de Slow
+            Adventures par email.
+          </span>
+        </label>
+
+        <p
+          id={`${uid}-erreur`}
+          role="alert"
+          data-guide-error
+          class="hidden mt-3 font-sans text-sm text-[#E09A6E]"
+        >
+        </p>
+
+        <p class="mt-4 font-sans text-xs text-[#FCF8F2]/65">
+          Tu recevras aussi mes conseils voyage par email. Désinscription en un
+          clic.
+          <a
+            href="/politique-confidentialite/"
+            class="underline underline-offset-2 hover:text-[#FCF8F2]"
+            >Confidentialité</a
+          >
+        </p>
+      </form>
+
+      <p
+        data-guide-success
+        role="status"
+        tabindex="-1"
+        class="hidden font-sans text-lg leading-relaxed text-[#FCF8F2] focus:outline-none"
+      >
+        C’est envoyé&nbsp;! Regarde ta boîte mail (et tes spams, au cas où).
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { subscribeToGuideOuest } from '../lib/brevo';
+  import { trackGuideSignup } from '../lib/analytics';
+
+  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  document
+    .querySelectorAll<HTMLElement>('[data-guide-offer]')
+    .forEach((root) => {
+      const form = root.querySelector<HTMLFormElement>('[data-guide-form]');
+      const input = root.querySelector<HTMLInputElement>('[data-guide-email]');
+      const consent = root.querySelector<HTMLInputElement>(
+        '[data-guide-consent]'
+      );
+      const submit = root.querySelector<HTMLButtonElement>(
+        '[data-guide-submit]'
+      );
+      const error = root.querySelector<HTMLElement>('[data-guide-error]');
+      const success = root.querySelector<HTMLElement>('[data-guide-success]');
+      const placement = root.dataset.placement ?? 'inconnu';
+      if (!form || !input || !consent || !submit || !error || !success) return;
+
+      const showError = (message: string): void => {
+        error.textContent = message;
+        error.classList.remove('hidden');
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = input.value.trim();
+
+        if (!EMAIL_REGEX.test(email)) {
+          showError('Hmm, cette adresse ne semble pas valide.');
+          input.focus();
+          return;
+        }
+        if (!consent.checked) {
+          showError('Coche la case pour recevoir le guide.');
+          consent.focus();
+          return;
+        }
+
+        error.classList.add('hidden');
+        submit.disabled = true;
+        submit.textContent = 'Envoi…';
+
+        const result = await subscribeToGuideOuest(email, true);
+
+        if (result.success) {
+          trackGuideSignup(placement);
+          form.classList.add('hidden');
+          success.classList.remove('hidden');
+          success.focus();
+        } else {
+          submit.disabled = false;
+          submit.textContent = 'Recevoir le guide';
+          showError("Oups, quelque chose n'a pas marché. Réessaie ?");
+        }
+      });
+
+      input.addEventListener('input', () => error.classList.add('hidden'));
+      consent.addEventListener('change', () => error.classList.add('hidden'));
+    });
+</script>

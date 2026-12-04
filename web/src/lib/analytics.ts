@@ -100,3 +100,14 @@ trackUTM();
 export function trackCircuitRequest(circuit: string): void {
   safeGtag('event', 'circuit_request', { circuit });
 }
+
+/**
+ * Inscription au guide gratuit : événement GA4 recommandé `generate_lead`,
+ * à marquer comme « événement clé » dans GA4 pour le suivre en conversion.
+ */
+export function trackGuideSignup(placement: string): void {
+  safeGtag('event', 'generate_lead', {
+    lead_source: 'guide_ouest',
+    placement,
+  });
+}

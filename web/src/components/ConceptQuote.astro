@@ -9,11 +9,10 @@ import SectionReveal from './SectionReveal.astro';
 
 interface Props {
   /**
-   * Mise en page : photo, fond uni brun ou crème (citation en grand),
-   * « bandeau » (citation courte sur fond crème, compacte) ou « promesses »
-   * (trois promesses du slow travel à la place de la citation).
+   * Mise en page : photo, fond uni brun ou crème (citation en grand) ou
+   * « promesses » (trois promesses du slow travel à la place de la citation).
    */
-  fond?: 'photo' | 'brun' | 'creme' | 'bandeau' | 'promesses';
+  fond?: 'photo' | 'brun' | 'creme' | 'promesses';
   imageSrc?: ImageMetadata;
   imageAlt?: string;
   quote: string;
@@ -58,47 +57,6 @@ const promesses = [
 ];
 const arrow = '<path d="M5 12h14M12 5l7 7-7 7"></path>';
 ---
-
-{
-  fond === 'bandeau' && (
-    <section
-      id="concept"
-      aria-labelledby="heading-concept"
-      class="concept-bandeau bg-creme px-6 pt-14 md:pt-20 text-center"
-    >
-      <SectionReveal animation="fade-up">
-        <div class="max-w-2xl mx-auto">
-          <h2 id="heading-concept" class="sr-only">
-            Notre façon de voyager
-          </h2>
-          <span class="concept-bandeau__trait" aria-hidden="true" />
-          <blockquote>
-            <p class="concept__quote font-serif italic text-xl md:text-3xl leading-snug text-warm-black">
-              « {quote} »
-            </p>
-          </blockquote>
-          <a
-            href={ctaHref}
-            class="concept-lien group mt-4 inline-flex items-center gap-2 font-sans text-sm md:text-base font-medium text-terracotta hover:text-terracotta-dark"
-          >
-            {ctaText}
-            <svg
-              class="w-4 h-4 motion-safe:transition-transform group-hover:translate-x-1"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              set:html={arrow}
-            />
-          </a>
-        </div>
-      </SectionReveal>
-    </section>
-  )
-}
 
 {
   fond === 'promesses' && (
@@ -224,15 +182,6 @@ const arrow = '<path d="M5 12h14M12 5l7 7-7 7"></path>';
 }
 
 <style>
-  .concept-bandeau__trait {
-    display: block;
-    width: 3rem;
-    height: 2px;
-    margin: 0 auto 1.25rem;
-    background: var(--color-terracotta);
-    opacity: 0.6;
-  }
-
   .concept-lien:focus-visible {
     outline: 3px solid var(--color-terracotta);
     outline-offset: 4px;

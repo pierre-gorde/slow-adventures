@@ -22,7 +22,11 @@ const {
 } = Astro.props;
 ---
 
-<section class="hero" aria-label="Section d'accueil — introduction visuelle">
+<section
+  class="hero"
+  aria-label="Section d'accueil — introduction visuelle"
+  data-fade={fadeTo}
+>
   <div class="hero__media">
     <Image
       src={posterSrc}
@@ -75,12 +79,19 @@ const {
     display: flex;
     align-items: center;
     justify-content: center;
+    background: var(--hero-fond, #fff9f3);
+  }
+
+  .hero[data-fade='brun'] {
+    --hero-fond: #2c2825;
   }
 
   .hero__media {
     position: absolute;
     inset: 0;
     z-index: 0;
+    overflow: hidden;
+    will-change: transform, clip-path;
   }
 
   .hero__poster {
@@ -106,16 +117,18 @@ const {
     opacity: 1;
   }
 
-  /* Fondu vers le brun du site en bas de la vidéo, pour enchaîner en douceur
-     avec la section suivante (photo de la citation). */
+  /* Fondu vers la couleur de la section suivante : seulement sans animation
+     (prefers-reduced-motion). Sinon, la transition « fenêtre » se joue au
+     scroll et rien ne s'affiche au chargement. */
   .hero__fade {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 0;
+    bottom: -2px;
     z-index: 1;
     height: 35vh;
     pointer-events: none;
+    opacity: 0;
     background: linear-gradient(
       to bottom,
       rgba(44, 40, 37, 0) 0%,
@@ -128,8 +141,8 @@ const {
     background: linear-gradient(
       to bottom,
       rgba(255, 249, 243, 0) 0%,
-      rgba(255, 249, 243, 0.6) 60%,
-      rgb(255, 249, 243) 100%
+      rgba(255, 249, 243, 0.6) 55%,
+      rgb(255, 249, 243) 88%
     );
   }
 
@@ -178,6 +191,10 @@ const {
   @media (prefers-reduced-motion: reduce) {
     .hero__video {
       transition: none;
+    }
+
+    .hero__fade {
+      opacity: 1;
     }
   }
 </style>
@@ -234,6 +251,10 @@ const {
     const title = document.querySelector<HTMLElement>('.hero__title');
     if (!hero || !title) return;
 
+    const media = hero.querySelector<HTMLElement>('.hero__media');
+    const overlay = hero.querySelector<HTMLElement>('.hero__overlay');
+    const content = hero.querySelector<HTMLElement>('.hero__content');
+
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       gsap.to(title, {
         y: -50,
@@ -245,6 +266,36 @@ const {
           scrub: 1,
         },
       });
+
+      // Transition « fenêtre » vers la section suivante : rien au chargement,
+      // puis, au fil du scroll, la vidéo se resserre en une grande carte
+      // arrondie posée sur le fond, en défilant plus lentement que la page.
+      if (media) {
+        gsap.set(media, { clipPath: 'inset(0% 0% 0% 0% round 0px)' });
+        gsap
+          .timeline({
+            defaults: { ease: 'none' },
+            scrollTrigger: {
+              trigger: hero,
+              start: 'top top',
+              end: 'bottom 15%',
+              scrub: 0.6,
+            },
+          })
+          .to(
+            media,
+            { clipPath: 'inset(7% 5% 12% 5% round 28px)', yPercent: 12 },
+            0
+          )
+          .fromTo(
+            media.querySelectorAll('img, video'),
+            { scale: 1 },
+            { scale: 1.08 },
+            0
+          )
+          .to(overlay, { opacity: 0 }, 0)
+          .to(content, { opacity: 0, ease: 'power1.in' }, 0);
+      }
 
       return () => {
         ScrollTrigger.getAll()

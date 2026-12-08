@@ -427,3 +427,21 @@ describe('index.astro', () => {
     });
   });
 });
+
+describe('section slow travel', () => {
+  const read = (p: string) => readFileSync(resolve(__dirname, p), 'utf-8');
+
+  it('shows the three slow travel promises on a cream background', () => {
+    const page = read('../../src/pages/index.astro');
+    const concept = read('../../src/components/ConceptQuote.astro');
+    expect(page).toContain('fond="promesses"');
+    expect(page).toContain('fadeTo="creme"');
+    for (const titre of [
+      'Être en immersion',
+      'Vivre les lieux',
+      'Vivre chaque trajet',
+    ]) {
+      expect(concept).toContain(titre);
+    }
+  });
+});

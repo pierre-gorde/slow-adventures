@@ -8,8 +8,11 @@ import type { ImageMetadata } from 'astro';
 import SectionReveal from './SectionReveal.astro';
 
 interface Props {
-  /** Fond de la section : une photo, ou un fond uni brun ou crème. */
-  fond?: 'photo' | 'brun' | 'creme';
+  /**
+   * Mise en page : photo, fond uni brun ou crème (citation en grand) ou
+   * « promesses » (trois promesses du slow travel à la place de la citation).
+   */
+  fond?: 'photo' | 'brun' | 'creme' | 'promesses';
   imageSrc?: ImageMetadata;
   imageAlt?: string;
   quote: string;
@@ -30,67 +33,181 @@ const {
 } = Astro.props;
 
 const avecPhoto = fond === 'photo' && imageSrc;
+
+/** Variante « promesses » : reprises de la page « Ma philosophie ». */
+const promesses = [
+  {
+    titre: 'Être en immersion',
+    texte: 'Des itinéraires pensés pour s’imprégner, pas 10 villes en 5 jours.',
+    // Boussole
+    icone:
+      '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
+  },
+  {
+    titre: 'Vivre les lieux',
+    texte:
+      'Des expériences locales, pas des activités touristiques classiques.',
+    icone:
+      '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  },
+  {
+    titre: 'Vivre chaque trajet',
+    texte:
+      'Le trajet fait partie du voyage\u00a0: des routes panoramiques, des pauses, jamais de course contre la montre.',
+    // Route
+    icone: '<path d="M8 3 4 21M16 3l4 18"/><path d="M12 4v2M12 10v3M12 17v3"/>',
+  },
+];
+const arrow = '<path d="M5 12h14M12 5l7 7-7 7"></path>';
 ---
 
-<section
-  id="concept"
-  aria-labelledby="heading-concept"
-  class:list={[
-    'concept relative overflow-hidden flex items-center justify-center',
-    `concept--${fond}`,
-  ]}
->
-  {
-    avecPhoto && (
-      <>
-        <Image
-          src={imageSrc}
-          alt={imageAlt ?? ''}
-          widths={[768, 1440, 1920]}
-          sizes="100vw"
-          loading="lazy"
-          decoding="async"
-          class="absolute inset-0 w-full h-full object-cover"
-          style={`object-position: ${imagePosition}`}
-        />
-        <div class="concept__overlay absolute inset-0" aria-hidden="true" />
-      </>
-    )
-  }
+{
+  fond === 'promesses' && (
+    <section
+      id="concept"
+      aria-labelledby="heading-concept"
+      class="bg-creme px-6 pt-14 md:pt-20"
+    >
+      <div class="max-w-5xl mx-auto text-center">
+        <SectionReveal animation="fade-up">
+          <h2
+            id="heading-concept"
+            class="font-serif text-2xl md:text-3xl text-warm-black"
+          >
+            Le slow travel, pour moi, c’est…
+          </h2>
+        </SectionReveal>
+        <ul class="mt-8 grid gap-4 md:grid-cols-3 md:gap-6 list-none p-0 text-left">
+          {promesses.map((p) => (
+            <li class="concept-promesse flex md:flex-col items-start gap-4 md:gap-3 rounded-2xl bg-white border border-warm-black/5 shadow-sm p-5 md:p-6">
+              <span class="concept-promesse__icone" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  set:html={p.icone}
+                />
+              </span>
+              <div>
+                <h3 class="font-serif text-lg md:text-xl text-warm-black">
+                  {p.titre}
+                </h3>
+                <p class="font-sans text-sm md:text-base text-warm-black/75 leading-snug mt-1">
+                  {p.texte}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <a
+          href={ctaHref}
+          class="concept-lien group mt-6 inline-flex items-center gap-2 font-sans text-sm md:text-base font-medium text-terracotta hover:text-terracotta-dark"
+        >
+          {ctaText}
+          <svg
+            class="w-4 h-4 motion-safe:transition-transform group-hover:translate-x-1"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            set:html={arrow}
+          />
+        </a>
+      </div>
+    </section>
+  )
+}
 
-  <div class="relative z-10 max-w-3xl mx-auto px-6 py-24 text-center">
-    <SectionReveal animation="fade-up">
-      <h2 id="heading-concept" class="sr-only">Notre façon de voyager</h2>
-      <blockquote>
-        <p
-          class="concept__quote font-serif italic text-2xl md:text-4xl lg:text-[2.75rem] leading-snug"
-        >
-          « {quote} »
-        </p>
-      </blockquote>
-      <a
-        href={ctaHref}
-        class="concept__cta inline-flex items-center gap-3 mt-10 font-sans text-base font-medium border-2 px-6 py-3 rounded-full transition-colors duration-200 group"
-      >
-        {ctaText}
-        <svg
-          class="w-4 h-4 transition-transform group-hover:translate-x-1"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M5 12h14M12 5l7 7-7 7"></path>
-        </svg>
-      </a>
-    </SectionReveal>
-  </div>
-</section>
+{
+  (fond === 'photo' || fond === 'brun' || fond === 'creme') && (
+    <section
+      id="concept"
+      aria-labelledby="heading-concept"
+      class:list={[
+        'concept relative overflow-hidden flex items-center justify-center',
+        `concept--${fond}`,
+      ]}
+    >
+      {avecPhoto && (
+        <>
+          <Image
+            src={imageSrc}
+            alt={imageAlt ?? ''}
+            widths={[768, 1440, 1920]}
+            sizes="100vw"
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 w-full h-full object-cover"
+            style={`object-position: ${imagePosition}`}
+          />
+          <div class="concept__overlay absolute inset-0" aria-hidden="true" />
+        </>
+      )}
+
+      <div class="relative z-10 max-w-3xl mx-auto px-6 py-24 text-center">
+        <SectionReveal animation="fade-up">
+          <h2 id="heading-concept" class="sr-only">
+            Notre façon de voyager
+          </h2>
+          <blockquote>
+            <p class="concept__quote font-serif italic text-2xl md:text-4xl lg:text-[2.75rem] leading-snug">
+              « {quote} »
+            </p>
+          </blockquote>
+          <a
+            href={ctaHref}
+            class="concept__cta inline-flex items-center gap-3 mt-10 font-sans text-base font-medium border-2 px-6 py-3 rounded-full transition-colors duration-200 group"
+          >
+            {ctaText}
+            <svg
+              class="w-4 h-4 transition-transform group-hover:translate-x-1"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </SectionReveal>
+      </div>
+    </section>
+  )
+}
 
 <style>
+  .concept-lien:focus-visible {
+    outline: 3px solid var(--color-terracotta);
+    outline-offset: 4px;
+    border-radius: 0.25rem;
+  }
+
+  .concept-promesse__icone {
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--color-terracotta) 12%, #fff);
+    color: var(--color-terracotta);
+  }
+
+  .concept-promesse__icone svg {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
   .concept {
     min-height: 70vh;
   }

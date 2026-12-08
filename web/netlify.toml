@@ -29,3 +29,8 @@
   for = "/guides/*"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+# Fonctions Netlify maison (ex. submission-created : email de confirmation
+# des demandes de circuit, déclenché par Netlify Forms).
+[functions]
+  directory = "netlify/functions"

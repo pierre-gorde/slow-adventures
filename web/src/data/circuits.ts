@@ -47,6 +47,14 @@ import nycCentralParkElena from '../assets/images/circuits/new-york/08-central-p
 import nycTopOfTheRock from '../assets/images/circuits/new-york/09-top-of-the-rock-nuit.webp';
 import nycDumbo from '../assets/images/circuits/new-york/10-dumbo-manhattan-bridge.webp';
 
+import flCarte from '../assets/images/circuits/carte-floride-everglades-keys.webp';
+import flMiamiBeach from '../assets/images/circuits/floride/01-miami-beach-south-pointe.webp';
+import flPosteSauveteur from '../assets/images/circuits/floride/02-miami-beach-poste-sauveteur.webp';
+import flUniversal from '../assets/images/circuits/floride/03-orlando-universal.webp';
+import flKennedy from '../assets/images/circuits/floride/04-kennedy-space-center.webp';
+import flAlligator from '../assets/images/circuits/floride/05-everglades-alligator.webp';
+import flMangroves from '../assets/images/circuits/floride/06-mangroves.webp';
+
 /** Partie d'une journée détaillée (« Matin », « Le soir »…). */
 export interface CircuitEtapeBloc {
   titre?: string;
@@ -963,6 +971,181 @@ export const circuits: Circuit[] = [
     metaTitle: 'New York Essentials — City trip de 6 jours | Slow Adventures',
     metaDescription:
       'Six jours à New York imaginés par Elena : Brooklyn Bridge au lever du soleil, friperies, ferry au coucher du soleil, jazz club et match NBA.',
+  },
+  {
+    slug: 'floride-everglades-keys',
+    nom: 'Floride, des Everglades aux Keys',
+    duree: '2 semaines',
+    trajet: 'Boucle Miami → Miami',
+    signature: 'Mangroves, plages et îles tropicales, de Miami à Key West',
+    tempsForts: [
+      'Everglades',
+      'Kennedy Space Center',
+      'Seven Mile Bridge',
+      'Key West',
+    ],
+    tags: [
+      'Plages',
+      'Road trip',
+      'Nature & faune',
+      'En famille',
+      'Rythme équilibré',
+    ],
+    accroche:
+      'Miami Beach, les alligators des Everglades, puis la route posée sur la mer jusqu’à Key West… La Floride côté nature, à ton rythme.',
+    pourquoi:
+      'La Floride autrement qu’en courant d’un parc à l’autre. On commence par l’Art déco et l’énergie latine de Miami, on monte vers Orlando pour trois nuits sans faire et défaire les valises, avec une journée au Kennedy Space Center. Puis on redescend vers les Everglades, leurs mangroves et leurs alligators, avant de filer sur l’Overseas Highway, cette route posée sur la mer qui saute d’île en île jusqu’à Key West. Deux semaines au soleil, en plein hiver, avec une vraie journée sans voiture dans les Keys et une dernière nuit à Miami pour repartir l’esprit tranquille.',
+    enBref: [
+      { label: 'Durée', valeur: '2 semaines, en boucle depuis Miami' },
+      {
+        label: 'Rythme',
+        valeur:
+          'Équilibré : deux à trois nuits sur la plupart des étapes, jamais plus de 4 h de route dans la journée',
+      },
+      {
+        label: 'Ambiance',
+        valeur:
+          'Road trip entre océan, mangroves et îles tropicales, de Miami au bout des Keys',
+      },
+      {
+        label: 'Idéal pour',
+        valeur:
+          'Un road trip au soleil en plein hiver, en couple, en famille ou entre amis',
+      },
+      {
+        label: 'Où dormir',
+        valeur:
+          'Selon tes envies : camping, lodges et motels de charme, hôtels supérieurs, ou un mélange des trois',
+      },
+      {
+        label: 'Quand partir',
+        valeur:
+          'De décembre à avril, pendant la saison sèche : des températures douces et moins de moustiques dans les Everglades. De juin à novembre, c’est la saison des ouragans',
+      },
+    ],
+    etapes: [
+      {
+        jours: 'Jours 1 et 2',
+        lieu: 'Miami',
+        texte:
+          'Arrivée et deux jours pour prendre le rythme : les façades Art déco de South Beach au lever du soleil, un cafecito à Little Havana et le street art de Wynwood.',
+      },
+      {
+        jours: 'Jours 3 à 5',
+        lieu: 'Orlando',
+        route: 'environ 3 h 30 de route',
+        texte:
+          'Trois nuits au même endroit pour souffler. Une journée dans le parc de ton choix, ou une journée nature à Blue Spring, où l’on observe les lamantins depuis les pontons en hiver. Et une journée au Kennedy Space Center, à 1 h de route, avant la plage sauvage de Canaveral National Seashore.',
+        conseil:
+          'Regarde le calendrier des lancements avant de partir : voir décoller une fusée depuis la côte, c’est un souvenir inoubliable.',
+      },
+      {
+        jours: 'Jour 6',
+        lieu: 'Homestead',
+        route: 'environ 3 h 45 de route',
+        texte:
+          'Aux portes des Everglades. On pose les valises et on part pour une première balade en fin d’après-midi, quand la lumière devient dorée et que les oiseaux reviennent.',
+      },
+      {
+        jours: 'Jours 7 et 8',
+        lieu: 'Everglades et Islamorada',
+        route: 'environ 1 h de route',
+        texte:
+          'Le matin, l’Anhinga Trail à la fraîche pour voir alligators, tortues et hérons de tout près, puis cap sur les Keys. Le lendemain, une vraie journée sans voiture : paddle dans les mangroves, snorkeling sur le récif de John Pennekamp et coucher de soleil les pieds dans l’eau.',
+      },
+      {
+        jours: 'Jours 9 et 10',
+        lieu: 'Key West',
+        route: 'environ 2 h de route',
+        texte:
+          'Par l’Overseas Highway et le Seven Mile Bridge, avec une baignade à Bahia Honda en chemin. Puis Key West à vélo : maisons colorées, la maison d’Hemingway et ses chats, et le coucher de soleil à Mallory Square.',
+      },
+      {
+        jours: 'Jour 11',
+        lieu: 'Retour à Miami',
+        route: 'environ 4 h de route',
+        texte:
+          'On remonte les Keys une dernière fois, et une nuit à Miami pour ne pas prendre l’avion le jour d’une longue route.',
+      },
+      {
+        jours: 'Jour 12',
+        lieu: 'Miami',
+        texte: 'Restitution du véhicule et vol retour.',
+      },
+    ],
+    petitPlus: {
+      titre: 'Le petit plus : une journée aux Dry Tortugas',
+      texte:
+        'Ajoute une nuit à Key West pour embarquer vers le fort Jefferson, au milieu des eaux turquoise du parc national des Dry Tortugas.',
+    },
+    conseils: [
+      {
+        label: 'Formalités',
+        valeur: 'L’ESTA est obligatoire.',
+      },
+      {
+        label: 'Parcs nationaux',
+        valeur:
+          'L’entrée des Everglades se paie par véhicule et reste valable 7 jours. Télécharge l’application officielle des parcs nationaux (NPS) pour avoir les cartes hors ligne.',
+      },
+      {
+        label: 'Péages',
+        valeur:
+          'Beaucoup d’autoroutes sont à péage, sans guichet : demande le badge de télépéage à la location du véhicule.',
+      },
+      {
+        label: 'Soleil',
+        valeur:
+          'Prends une crème solaire minérale, sans danger pour les coraux, et un anti-moustique pour les Everglades.',
+      },
+      {
+        label: 'Pourboire',
+        valeur: 'Environ 18 à 20 % au restaurant, c’est la norme là-bas.',
+      },
+    ],
+    options: [
+      {
+        label: 'Hébergement',
+        texte:
+          'camping, lodges et motels de charme, hôtels supérieurs, ou un mélange des trois',
+      },
+      {
+        label: 'Véhicule',
+        texte: 'SUV, cabriolet, van aménagé ou camping-car',
+      },
+    ],
+    formulaire: {
+      hebergements: [
+        'Camping',
+        'Lodges et motels de charme',
+        'Hôtels supérieurs',
+        'Un mélange',
+      ],
+      vehicules: ['SUV', 'Cabriolet', 'Van aménagé', 'Camping-car'],
+      extra: 'Ajouter une nuit à Key West pour les Dry Tortugas',
+    },
+    hero: flPosteSauveteur,
+    heroAlt:
+      'Poste de sauveteur rose et blanc face à l’océan, sur la plage de Miami Beach',
+    heroPosition: 'center 55%',
+    slide: flMiamiBeach,
+    slideAlt:
+      'La plage de South Pointe et les tours de Miami Beach, au bord de l’océan turquoise',
+    gallery: [
+      flMiamiBeach,
+      flPosteSauveteur,
+      flUniversal,
+      flKennedy,
+      flAlligator,
+      flMangroves,
+    ],
+    carte: flCarte,
+    carteAlt:
+      'Carte du circuit Floride, des Everglades aux Keys : Miami, Orlando, Kennedy Space Center, Homestead, Everglades, Islamorada, Key West, retour à Miami',
+    metaTitle:
+      'Floride, des Everglades aux Keys — Circuit de 2 semaines | Slow Adventures',
+    metaDescription:
+      'Circuit de 2 semaines en boucle depuis Miami : Orlando, Kennedy Space Center, Everglades, Islamorada et Key West. Un road trip imaginé par Elena, à ton rythme.',
   },
 ];
 

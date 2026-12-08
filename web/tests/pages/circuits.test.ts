@@ -24,7 +24,7 @@ describe('circuits data', () => {
     expect(circuitsData).toContain("nom: 'Les parcs nationaux US'");
     expect(circuitsData).not.toMatch(/duree: '1[56] jours'/);
     expect(circuitsData).toContain("nom: 'Les Rocheuses canadiennes'");
-    expect(circuitsData.match(/duree: '2 semaines'/g)).toHaveLength(2);
+    expect(circuitsData.match(/duree: '2 semaines'/g)).toHaveLength(3);
   });
 });
 
@@ -259,6 +259,41 @@ describe('La grande traversée de l’Ouest', () => {
 
   it('says when to go (June to September)', () => {
     expect(gt).toContain('De juin à septembre');
+  });
+});
+
+describe('Floride, des Everglades aux Keys', () => {
+  const fl = circuitsData.slice(
+    circuitsData.indexOf("slug: 'floride-everglades-keys'")
+  );
+  const etapes = fl.slice(fl.indexOf('etapes:'), fl.indexOf('petitPlus:'));
+
+  it('is shown as a 2-week loop from Miami, with its route map', () => {
+    expect(fl).toContain("nom: 'Floride, des Everglades aux Keys'");
+    expect(fl).toContain("duree: '2 semaines'");
+    expect(fl).toContain("trajet: 'Boucle Miami → Miami'");
+    expect(fl).toContain('carte: flCarte');
+    expect(fl).not.toMatch(/masque: true/);
+  });
+
+  it('says "12 jours" nowhere, day 12 only in the day-by-day', () => {
+    expect(fl).not.toMatch(/12 jours/);
+    expect(etapes).toContain("jours: 'Jour 12'");
+    expect(fl.replace(etapes, '')).not.toContain('Jour 12');
+  });
+
+  it('sleeps in Miami before the flight home', () => {
+    expect(etapes).toMatch(/Retour à Miami[\s\S]*?Jour 12/);
+  });
+
+  it('never offers to swim with animals', () => {
+    expect(fl).not.toMatch(/nager avec|nage avec|Crystal River/i);
+  });
+
+  it('has a short "Bon à savoir" with the ESTA', () => {
+    const tips = fl.slice(fl.indexOf('conseils:'), fl.indexOf('options:'));
+    expect(tips).toContain('ESTA est obligatoire');
+    expect((tips.match(/label: '/g) ?? []).length).toBeLessThanOrEqual(5);
   });
 });
 

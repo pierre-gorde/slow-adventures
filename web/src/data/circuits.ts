@@ -146,7 +146,7 @@ const circuitInclusCommun: string[] = [
   'Les hébergements',
   'La location du véhicule',
   'Les activités prévues au programme',
-  'L’itinéraire détaillé et une eSim',
+  'L’itinéraire détaillé',
   'Une assistance 24 h/24 pendant ton voyage',
   'Des options d’annulation flexibles et la protection de tes fonds',
   'Un voyage ajusté à tes dates et à tes options',

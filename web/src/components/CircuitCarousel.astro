@@ -1,90 +1,51 @@
 ---
-import CircuitListCard from './CircuitListCard.astro';
+/**
+ * Section « Ton circuit de rêve se trouve ici » de l'accueil : un titre
+ * cliquable qui mène à la page /circuits (les cartes sont sur cette page).
+ */
 import SectionReveal from './SectionReveal.astro';
-import { circuitsVisibles, colonnesCircuits } from '../data/circuits';
 import { CIRCUITS_URL } from '../data/contact';
-
-const colonnes = colonnesCircuits(circuitsVisibles.length);
 ---
 
 <section
   id="circuits"
   aria-labelledby="heading-circuits"
-  class:list={[
-    'bg-creme sa-section-padding overflow-hidden',
-    colonnes === 4 && 'xl:px-12',
-  ]}
+  class="bg-creme px-6 py-14 md:py-20 text-center"
 >
   <SectionReveal animation="fade-up">
     <h2
       id="heading-circuits"
-      class="font-serif text-3xl md:text-4xl text-warm-black text-center mb-10"
+      class="font-serif text-3xl md:text-4xl text-warm-black"
     >
-      Ton circuit de rêve se trouve ici
+      <a
+        href={CIRCUITS_URL}
+        class="circuits-link group inline-flex items-center gap-3 rounded-lg hover:text-terracotta transition-colors"
+        data-cta="accueil-circuits"
+      >
+        <span
+          class="underline decoration-terracotta/40 decoration-2 underline-offset-8 group-hover:decoration-terracotta"
+          >Ton circuit de rêve se trouve ici</span
+        >
+        <svg
+          class="w-7 h-7 md:w-8 md:h-8 shrink-0 text-terracotta motion-safe:transition-transform group-hover:translate-x-1"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M12 5l7 7-7 7"></path>
+        </svg>
+      </a>
     </h2>
   </SectionReveal>
-
-  <ul
-    class:list={[
-      'circuit-track sa-circuit-grid mx-auto list-none p-0',
-      `sa-circuit-grid--${colonnes}`,
-      colonnes === 4 ? 'max-w-7xl' : colonnes === 3 ? 'max-w-6xl' : 'max-w-5xl',
-    ]}
-    aria-label="Nos circuits"
-  >
-    {
-      circuitsVisibles.map((circuit) => (
-        <li class="circuit-track__item">
-          <CircuitListCard circuit={circuit} headingLevel="h3" />
-        </li>
-      ))
-    }
-  </ul>
-
-  <div class="text-center mt-10">
-    <a
-      href={CIRCUITS_URL}
-      class="inline-flex items-center gap-3 font-sans text-base font-medium text-terracotta hover:text-white border-2 border-terracotta hover:bg-terracotta px-6 py-3 rounded-full transition-all duration-200 group"
-    >
-      Voir tous les circuits
-      <svg
-        class="w-4 h-4 transition-transform group-hover:translate-x-1"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M5 12h14M12 5l7 7-7 7"></path>
-      </svg>
-    </a>
-  </div>
 </section>
 
 <style>
-  /* Mobile : défilement horizontal au doigt.
-     Tablette et desktop : grille sa-circuit-grid (global.css). */
-  @media (max-width: 767px) {
-    .circuit-track {
-      display: flex;
-      gap: 1rem;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-      margin-inline: -1.5rem;
-      padding-inline: 1.5rem;
-      padding-bottom: 0.5rem;
-    }
-
-    .circuit-track::-webkit-scrollbar {
-      display: none;
-    }
-
-    .circuit-track__item {
-      flex: 0 0 85%;
-      scroll-snap-align: center;
-    }
+  .circuits-link:focus-visible {
+    outline: 3px solid var(--color-terracotta);
+    outline-offset: 4px;
   }
 </style>

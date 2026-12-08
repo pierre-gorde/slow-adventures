@@ -81,7 +81,10 @@ describe('circuit content', () => {
     expect(page).toContain('Ce qui est inclus');
     expect(page).toContain('Combien ça coûte');
     expect(circuitsData).toContain('export const circuitInclus');
-    expect(circuitsData).toContain("'Les vols'");
+    expect(circuitsData).toContain("'Les vols, si tu le souhaites'");
+    expect(circuitsData).toContain(
+      "'Une assistance 24 h/24 en français pendant ton voyage'"
+    );
   });
 });
 
@@ -218,7 +221,6 @@ describe('hidden circuits', () => {
 
   it('lists, routes and links only visible circuits', () => {
     for (const f of [
-      '../../src/components/CircuitCarousel.astro',
       '../../src/components/TopBar.astro',
       '../../src/pages/circuits/index.astro',
       '../../src/pages/circuits/[slug].astro',
@@ -430,14 +432,17 @@ describe('grille des circuits équilibrée', () => {
     expect(circuitsData).toContain('if (n % 4 === 0 && n % 3 !== 0) return 4;');
   });
 
-  it('uses the shared balanced grid on the listing and the homepage', () => {
-    for (const f of [
-      '../../src/pages/circuits/index.astro',
-      '../../src/components/CircuitCarousel.astro',
-    ]) {
-      const src = read(f);
-      expect(src).toContain('colonnesCircuits(circuitsVisibles.length)');
-      expect(src).toContain('sa-circuit-grid--${colonnes}');
-    }
+  it('uses the shared balanced grid on the listing page', () => {
+    const src = read('../../src/pages/circuits/index.astro');
+    expect(src).toContain('colonnesCircuits(circuitsVisibles.length)');
+    expect(src).toContain('sa-circuit-grid--${colonnes}');
+  });
+
+  it('turns the homepage section into a single link to the circuits page', () => {
+    const src = read('../../src/components/CircuitCarousel.astro');
+    expect(src).toContain('Ton circuit de rêve se trouve ici');
+    expect(src).toContain('href={CIRCUITS_URL}');
+    expect(src).not.toContain('CircuitListCard');
+    expect(src).not.toContain('Voir tous les circuits');
   });
 });

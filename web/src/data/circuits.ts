@@ -140,13 +140,13 @@ export interface Circuit {
 
 /** Section « Ce qui est inclus », commune à tous les circuits. */
 const circuitInclusCommun: string[] = [
-  'Les vols',
+  'Les vols, si tu le souhaites',
   'Les hébergements',
   'La location du véhicule',
   'Les activités prévues au programme',
   'L’itinéraire détaillé',
-  'Une assistance 24 h/24 pendant ton voyage',
-  'Des options d’annulation flexibles et la protection de tes fonds',
+  'Une assistance 24 h/24 en français pendant ton voyage',
+  'La protection de tes fonds, et une option d’annulation flexible si tu veux plus de liberté',
   'Un voyage ajusté à tes dates et à tes options',
 ];
 

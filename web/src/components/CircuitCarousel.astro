@@ -1,10 +1,12 @@
 ---
 /**
  * Section « Ton circuit de rêve se trouve ici » de l'accueil : un titre
- * cliquable qui mène à la page /circuits (les cartes sont sur cette page).
+ * cliquable et une grande photo, qui mènent tous deux à la page /circuits.
  */
+import { Image } from 'astro:assets';
 import SectionReveal from './SectionReveal.astro';
 import { CIRCUITS_URL } from '../data/contact';
+import photoArches from '../assets/images/circuits/grande-traversee/01-arches-delicate-arch.webp';
 ---
 
 <section
@@ -40,6 +42,31 @@ import { CIRCUITS_URL } from '../data/contact';
         </svg>
       </a>
     </h2>
+  </SectionReveal>
+
+  <SectionReveal animation="fade-up">
+    <a
+      href={CIRCUITS_URL}
+      class="circuits-photo group relative block max-w-6xl mx-auto mt-10 md:mt-12 overflow-hidden rounded-2xl aspect-[4/3] md:aspect-[21/9] bg-warm-black"
+      tabindex="-1"
+      aria-hidden="true"
+      data-cta="accueil-circuits-photo"
+    >
+      <Image
+        src={photoArches}
+        alt=""
+        widths={[640, 1024, 1600, 2400]}
+        sizes="(min-width: 1152px) 72rem, 100vw"
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 w-full h-full object-cover object-[50%_45%] motion-safe:transition-transform motion-safe:duration-[1200ms] group-hover:scale-[1.03]"
+      />
+      <span
+        class="absolute left-4 bottom-4 md:left-6 md:bottom-5 font-sans text-xs md:text-sm text-white/90 bg-warm-black/35 backdrop-blur-sm px-3 py-1 rounded-full"
+      >
+        Delicate Arch, Utah
+      </span>
+    </a>
   </SectionReveal>
 </section>
 

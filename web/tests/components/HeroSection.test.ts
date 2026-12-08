@@ -28,7 +28,7 @@ describe('HeroSection.astro', () => {
 
   describe('HTML structure — semantic section (AC1)', () => {
     it('uses a <section> element for the hero', () => {
-      expect(component).toContain('<section class="hero"');
+      expect(component).toMatch(/<section\s+class="hero"/);
     });
 
     it('has aria-label in French on the hero section', () => {
@@ -262,6 +262,23 @@ describe('HeroSection.astro', () => {
 
     it('renders ScrollHint inside the hero section', () => {
       expect(component).toContain('<ScrollHint />');
+    });
+  });
+
+  describe('Transition vers la section suivante (au scroll)', () => {
+    it('propose les pistes voile, horizon et fenetre', () => {
+      expect(component).toContain(
+        "transition?: 'voile' | 'horizon' | 'fenetre'"
+      );
+    });
+
+    it('ne montre aucun fondu au chargement (opacité 0 par défaut)', () => {
+      expect(component).toMatch(/\.hero__fade \{[^}]*opacity: 0;/);
+    });
+
+    it('joue la transition au scroll (scrub) et respecte reduced-motion', () => {
+      expect(component).toContain("end: 'bottom 15%'");
+      expect(component).toContain('(prefers-reduced-motion: no-preference)');
     });
   });
 });

@@ -10,6 +10,13 @@ interface Props {
   subtitle: string;
   /** Couleur vers laquelle le bas de la vidéo se fond (section suivante). */
   fadeTo?: 'brun' | 'creme';
+  /**
+   * Transition vers la section suivante, jouée au scroll (rien au chargement) :
+   * - voile : la vidéo glisse plus lentement et un voile crème monte du bas ;
+   * - horizon : une courbe crème se lève comme un horizon et recouvre la vidéo ;
+   * - fenetre : la vidéo se resserre en une grande carte arrondie sur le crème.
+   */
+  transition?: 'voile' | 'horizon' | 'fenetre';
 }
 
 const {
@@ -19,10 +26,16 @@ const {
   title,
   subtitle,
   fadeTo = 'brun',
+  transition = 'voile',
 } = Astro.props;
 ---
 
-<section class="hero" aria-label="Section d'accueil — introduction visuelle">
+<section
+  class="hero"
+  aria-label="Section d'accueil — introduction visuelle"
+  data-transition={transition}
+  data-fade={fadeTo}
+>
   <div class="hero__media">
     <Image
       src={posterSrc}
@@ -46,7 +59,10 @@ const {
     </video>
   </div>
   <div class="hero__overlay"></div>
+  <div class="hero__veil" aria-hidden="true"></div>
   <div class={`hero__fade hero__fade--${fadeTo}`} aria-hidden="true"></div>
+  <div class={`hero__horizon hero__horizon--${fadeTo}`} aria-hidden="true">
+  </div>
   <div class="hero__content">
     {
       logoSrc && (
@@ -75,12 +91,19 @@ const {
     display: flex;
     align-items: center;
     justify-content: center;
+    background: var(--hero-fond, #fff9f3);
+  }
+
+  .hero[data-fade='brun'] {
+    --hero-fond: #2c2825;
   }
 
   .hero__media {
     position: absolute;
     inset: 0;
     z-index: 0;
+    overflow: hidden;
+    will-change: transform, clip-path;
   }
 
   .hero__poster {
@@ -106,16 +129,19 @@ const {
     opacity: 1;
   }
 
-  /* Fondu vers le brun du site en bas de la vidéo, pour enchaîner en douceur
-     avec la section suivante (photo de la citation). */
+  /* Fondu vers la couleur de la section suivante. Invisible au chargement :
+     le script le fait apparaître au scroll (transition « voile »). Sans
+     animation (prefers-reduced-motion), il reste affiché, fixe. */
   .hero__fade {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 0;
+    bottom: -2px;
     z-index: 1;
     height: 35vh;
     pointer-events: none;
+    opacity: 0;
+    transform-origin: bottom center;
     background: linear-gradient(
       to bottom,
       rgba(44, 40, 37, 0) 0%,
@@ -128,9 +154,40 @@ const {
     background: linear-gradient(
       to bottom,
       rgba(255, 249, 243, 0) 0%,
-      rgba(255, 249, 243, 0.6) 60%,
-      rgb(255, 249, 243) 100%
+      rgba(255, 249, 243, 0.6) 55%,
+      rgb(255, 249, 243) 88%
     );
+  }
+
+  /* Léger assombrissement de la vidéo pendant qu'elle s'efface. */
+  .hero__veil {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: #2c2825;
+    opacity: 0;
+  }
+
+  /* Courbe crème qui se lève du bas (transition « horizon »), cachée sous
+     le bord au chargement. */
+  .hero__horizon {
+    position: absolute;
+    left: -45%;
+    right: -45%;
+    bottom: -2px;
+    z-index: 1;
+    height: 22vh;
+    pointer-events: none;
+    background: #fff9f3;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    box-shadow: 0 -2.5rem 4rem 1rem rgba(255, 249, 243, 0.55);
+    transform: translateY(calc(100% + 120px));
+  }
+
+  .hero__horizon--brun {
+    background: #2c2825;
+    box-shadow: 0 -2.5rem 4rem 1rem rgba(44, 40, 37, 0.55);
   }
 
   .hero__overlay {
@@ -178,6 +235,10 @@ const {
   @media (prefers-reduced-motion: reduce) {
     .hero__video {
       transition: none;
+    }
+
+    .hero__fade {
+      opacity: 1;
     }
   }
 </style>
@@ -229,10 +290,29 @@ const {
 <script>
   import { gsap, ScrollTrigger } from '../lib/gsap';
 
+  type Transition = 'voile' | 'horizon' | 'fenetre';
+  const TRANSITIONS: Transition[] = ['voile', 'horizon', 'fenetre'];
+
   function initParallax() {
     const hero = document.querySelector<HTMLElement>('.hero');
     const title = document.querySelector<HTMLElement>('.hero__title');
     if (!hero || !title) return;
+
+    // Aperçu des pistes : ?transition=voile|horizon|fenetre dans l'URL.
+    const demandee = new URLSearchParams(window.location.search).get(
+      'transition'
+    ) as Transition | null;
+    const mode: Transition =
+      demandee && TRANSITIONS.includes(demandee)
+        ? demandee
+        : ((hero.dataset.transition as Transition | undefined) ?? 'voile');
+
+    const media = hero.querySelector<HTMLElement>('.hero__media');
+    const veil = hero.querySelector<HTMLElement>('.hero__veil');
+    const fade = hero.querySelector<HTMLElement>('.hero__fade');
+    const horizon = hero.querySelector<HTMLElement>('.hero__horizon');
+    const overlay = hero.querySelector<HTMLElement>('.hero__overlay');
+    const content = hero.querySelector<HTMLElement>('.hero__content');
 
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       gsap.to(title, {
@@ -245,6 +325,71 @@ const {
           scrub: 1,
         },
       });
+
+      // Transition vers la section suivante : rien au chargement, tout se
+      // joue avec le scroll (scrub), la vidéo défilant plus lentement que
+      // la page pour l'effet de profondeur.
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: hero,
+          start: 'top top',
+          end: 'bottom 15%',
+          scrub: 0.6,
+        },
+      });
+
+      if (mode === 'voile') {
+        tl.to(media, { yPercent: 30, duration: 1 }, 0)
+          .fromTo(
+            fade,
+            { opacity: 0, scaleY: 0.6 },
+            { opacity: 1, scaleY: 1, duration: 0.2 },
+            0
+          )
+          .to(fade, { scaleY: 2.6, duration: 0.8, ease: 'power1.in' }, 0.2)
+          .to(veil, { opacity: 0.15, duration: 1 }, 0)
+          .to(content, { opacity: 0, duration: 0.7, ease: 'power1.in' }, 0);
+      }
+
+      if (mode === 'horizon') {
+        tl.to(media, { yPercent: 40, scale: 1.08, duration: 1 }, 0)
+          .to(veil, { opacity: 0.3, duration: 1 }, 0)
+          .fromTo(
+            horizon,
+            { yPercent: 100, y: 120, height: '20vh' },
+            {
+              yPercent: 0,
+              y: 0,
+              height: '62vh',
+              duration: 1,
+              ease: 'power2.out',
+            },
+            0
+          )
+          .to(
+            content,
+            { opacity: 0, yPercent: -20, duration: 0.7, ease: 'power1.in' },
+            0
+          );
+      }
+
+      if (mode === 'fenetre') {
+        gsap.set(media, { clipPath: 'inset(0% 0% 0% 0% round 0px)' });
+        tl.to(
+          media,
+          { clipPath: 'inset(7% 5% 12% 5% round 28px)', yPercent: 12 },
+          0
+        )
+          .fromTo(
+            media?.querySelectorAll('img, video') ?? [],
+            { scale: 1 },
+            { scale: 1.08 },
+            0
+          )
+          .to(overlay, { opacity: 0 }, 0)
+          .to(content, { opacity: 0, ease: 'power1.in' }, 0);
+      }
 
       return () => {
         ScrollTrigger.getAll()

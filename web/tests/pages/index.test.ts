@@ -139,7 +139,7 @@ describe('index.astro', () => {
       expect(page).toContain(
         "import CircuitCarousel from '../components/CircuitCarousel.astro'"
       );
-      expect(page).toContain('<CircuitCarousel />');
+      expect(page).toContain('<CircuitCarousel variante=');
     });
 
     it('no longer lists destinations on the homepage', () => {

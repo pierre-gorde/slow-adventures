@@ -442,6 +442,7 @@ describe('grille des circuits équilibrée', () => {
     const src = read('../../src/components/CircuitCarousel.astro');
     expect(src).toContain('Ton circuit de rêve se trouve ici');
     expect(src).toContain('href={CIRCUITS_URL}');
+    expect(src).toContain('01-arches-delicate-arch.webp');
     expect(src).not.toContain('CircuitListCard');
     expect(src).not.toContain('Voir tous les circuits');
   });

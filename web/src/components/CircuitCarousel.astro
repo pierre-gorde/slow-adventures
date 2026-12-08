@@ -1,100 +1,101 @@
 ---
-import CircuitListCard from './CircuitListCard.astro';
+/**
+ * Section « Ton circuit de rêve se trouve ici » de l'accueil : titre, phrase
+ * et bouton posés sur une grande photo, qui renvoient vers la page /circuits
+ * (les cartes des circuits sont sur cette page).
+ */
+import { Image } from 'astro:assets';
 import SectionReveal from './SectionReveal.astro';
-import { circuitsVisibles } from '../data/circuits';
 import { CIRCUITS_URL } from '../data/contact';
+import { circuitsVisibles } from '../data/circuits';
+import photoArches from '../assets/images/circuits/grande-traversee/01-arches-delicate-arch.webp';
+
+const arrow = '<path d="M5 12h14M12 5l7 7-7 7"></path>';
 ---
 
 <section
   id="circuits"
   aria-labelledby="heading-circuits"
-  class="bg-creme sa-section-padding overflow-hidden"
+  class="bg-creme px-6 py-14 md:py-20 text-center"
 >
   <SectionReveal animation="fade-up">
-    <h2
-      id="heading-circuits"
-      class="font-serif text-3xl md:text-4xl text-warm-black text-center mb-10"
+    <div
+      class="circuits-hero relative max-w-6xl mx-auto overflow-hidden rounded-2xl bg-warm-black"
     >
-      Ton circuit de rêve se trouve ici
-    </h2>
-  </SectionReveal>
-
-  <ul
-    class:list={[
-      'circuit-track mx-auto list-none p-0',
-      circuitsVisibles.length >= 3 ? 'max-w-6xl circuit-track--3' : 'max-w-5xl',
-    ]}
-    aria-label="Nos circuits"
-  >
-    {
-      circuitsVisibles.map((circuit) => (
-        <li class="circuit-track__item">
-          <CircuitListCard circuit={circuit} headingLevel="h3" />
-        </li>
-      ))
-    }
-  </ul>
-
-  <div class="text-center mt-10">
-    <a
-      href={CIRCUITS_URL}
-      class="inline-flex items-center gap-3 font-sans text-base font-medium text-terracotta hover:text-white border-2 border-terracotta hover:bg-terracotta px-6 py-3 rounded-full transition-all duration-200 group"
-    >
-      Voir tous les circuits
-      <svg
-        class="w-4 h-4 transition-transform group-hover:translate-x-1"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
+      <Image
+        src={photoArches}
+        alt="Delicate Arch au coucher du soleil, dans l’Utah"
+        widths={[640, 1024, 1600, 2400]}
+        sizes="(min-width: 1152px) 72rem, 100vw"
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 w-full h-full object-cover object-[22%_50%] md:object-[50%_45%]"
+      />
+      <div class="circuits-hero__overlay absolute inset-0" aria-hidden="true">
+      </div>
+      <div
+        class="relative z-10 flex h-full flex-col items-center justify-end px-6 pb-8 md:pb-12 text-white"
       >
-        <path d="M5 12h14M12 5l7 7-7 7"></path>
-      </svg>
-    </a>
-  </div>
+        <p
+          class="font-sans text-xs md:text-sm uppercase tracking-[0.2em] text-white/80 mb-3"
+        >
+          {circuitsVisibles.length} circuits aux États-Unis
+        </p>
+        <h2
+          id="heading-circuits"
+          class="font-serif text-3xl md:text-5xl leading-tight max-w-3xl"
+        >
+          Ton circuit de rêve se trouve ici
+        </h2>
+        <p class="font-sans text-base md:text-lg text-white/90 mt-3 max-w-xl">
+          Des canyons de l’Utah aux Keys de Floride, chaque itinéraire est pensé
+          pour voyager de manière immersive.
+        </p>
+        <a
+          href={CIRCUITS_URL}
+          class="circuits-cta mt-6 inline-flex items-center gap-2 font-sans text-sm md:text-base font-semibold bg-terracotta hover:bg-terracotta-dark px-6 py-3 rounded-full transition-colors"
+          data-cta="accueil-circuits"
+        >
+          Découvre les circuits
+          <svg
+            class="w-4 h-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            set:html={arrow}
+          />
+        </a>
+      </div>
+    </div>
+  </SectionReveal>
 </section>
 
 <style>
-  /* Mobile : défilement horizontal au doigt. Desktop : côte à côte. */
-  .circuit-track {
-    display: flex;
-    gap: 1rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    margin-inline: -1.5rem;
-    padding-inline: 1.5rem;
-    padding-bottom: 0.5rem;
+  .circuits-cta:focus-visible {
+    outline: 3px solid var(--color-terracotta);
+    outline-offset: 4px;
   }
 
-  .circuit-track::-webkit-scrollbar {
-    display: none;
+  .circuits-hero {
+    aspect-ratio: 4 / 5;
   }
 
-  .circuit-track__item {
-    flex: 0 0 85%;
-    scroll-snap-align: center;
-  }
-
-  /* Tablette : 2 par ligne. Desktop : 3 par ligne. */
   @media (min-width: 768px) {
-    .circuit-track {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 2rem;
-      overflow: visible;
-      margin-inline: auto;
-      padding-inline: 0;
+    .circuits-hero {
+      aspect-ratio: 21 / 9;
     }
   }
 
-  /* 3 colonnes seulement s'il y a au moins 3 circuits. */
-  @media (min-width: 1024px) {
-    .circuit-track--3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+  .circuits-hero__overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(44, 40, 37, 0) 30%,
+      rgba(44, 40, 37, 0.55) 70%,
+      rgba(44, 40, 37, 0.8) 100%
+    );
   }
 </style>

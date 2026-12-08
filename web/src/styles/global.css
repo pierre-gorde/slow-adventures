@@ -73,3 +73,43 @@ html {
 html::-webkit-scrollbar {
   display: none;
 }
+
+/* Grille de cartes circuits (page /circuits et accueil).
+   Flex plutôt que grid : une dernière ligne incomplète reste centrée.
+   Colonnes : 2 sur tablette, puis 3 ou 4 selon le modificateur. */
+@media (min-width: 768px) {
+  .sa-circuit-grid {
+    --sa-gap: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sa-gap);
+  }
+
+  .sa-circuit-grid > * {
+    flex: 0 0 calc((100% - var(--sa-gap)) / 2);
+    min-width: 0;
+  }
+
+  /* 2 × 2 avant le passage à 4 colonnes : on évite des cartes géantes. */
+  .sa-circuit-grid--4 {
+    max-width: 60rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sa-circuit-grid--3 > * {
+    flex-basis: calc((100% - 2 * var(--sa-gap)) / 3);
+  }
+}
+
+@media (min-width: 1280px) {
+  .sa-circuit-grid--4 {
+    --sa-gap: 1.5rem;
+    max-width: 80rem;
+  }
+
+  .sa-circuit-grid--4 > * {
+    flex-basis: calc((100% - 3 * var(--sa-gap)) / 4);
+  }
+}

@@ -15,6 +15,20 @@ describe('build output validation', () => {
     });
   }, BUILD_TIMEOUT_MS);
 
+  describe('formulaire de demande de circuit', () => {
+    it('garde le \\S du motif du champ budget (sinon seul un « S » passe)', () => {
+      const html = readFileSync(
+        resolve(distDir, 'circuits/parcs-nationaux-us/index.html'),
+        'utf-8'
+      );
+      const match = /id="sa-budget"[^>]*pattern="([^"]*)"/.exec(html);
+      expect(match?.[1]).toBe('.*\\S.*');
+      const re = new RegExp(`^(?:${match?.[1] ?? ''})$`, 'v');
+      expect(re.test('3500')).toBe(true);
+      expect(re.test('   ')).toBe(false);
+    });
+  });
+
   describe('index.html rendered output', () => {
     let html: string;
 

@@ -156,7 +156,7 @@ const { hebergements, vehicules, extra } = circuit.formulaire;
           name="budget-par-personne"
           type="text"
           placeholder="Ex. 3 000 à 4 000 € par personne, vols compris"
-          pattern=".*\S.*"
+          pattern={'.*\\S.*'}
           aria-describedby="sa-budget-aide"
           required
         />

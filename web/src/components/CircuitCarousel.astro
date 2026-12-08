@@ -1,5 +1,5 @@
 ---
-import CircuitCard from './CircuitCard.astro';
+import CircuitListCard from './CircuitListCard.astro';
 import SectionReveal from './SectionReveal.astro';
 import { circuitsVisibles } from '../data/circuits';
 import { CIRCUITS_URL } from '../data/contact';
@@ -29,7 +29,7 @@ import { CIRCUITS_URL } from '../data/contact';
     {
       circuitsVisibles.map((circuit) => (
         <li class="circuit-track__item">
-          <CircuitCard circuit={circuit} />
+          <CircuitListCard circuit={circuit} headingLevel="h3" />
         </li>
       ))
     }

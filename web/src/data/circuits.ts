@@ -1141,7 +1141,7 @@ export const circuits: Circuit[] = [
     ],
     carte: flCarte,
     carteAlt:
-      'Carte du circuit Floride, des Everglades aux Keys : Miami, Orlando, Kennedy Space Center, Homestead, Everglades, Islamorada, Key West, retour à Miami',
+      'Carte du circuit Floride, des Everglades aux Keys : Miami, Orlando, Kennedy Space Center, Homestead ou Miami, Everglades, Islamorada, Key West, retour à Miami',
     metaTitle:
       'Floride, des Everglades aux Keys — Circuit de 2 semaines | Slow Adventures',
     metaDescription:

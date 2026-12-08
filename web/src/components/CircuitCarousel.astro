@@ -1,68 +1,14 @@
 ---
 /**
- * Section « Ton circuit de rêve se trouve ici » de l'accueil. Elle renvoie
- * vers la page /circuits sans refaire les cartes. Trois mises en page :
- * - 'photo'   : titre et bouton posés sur la grande photo ;
- * - 'envies'  : titre, photo, puis une envie par circuit (lien vers sa fiche) ;
- * - 'phrase'  : titre, photo, puis une phrase qui cite les circuits en liens.
+ * Section « Ton circuit de rêve se trouve ici » de l'accueil : titre, phrase
+ * et bouton posés sur une grande photo, qui renvoient vers la page /circuits
+ * (les cartes des circuits sont sur cette page).
  */
 import { Image } from 'astro:assets';
 import SectionReveal from './SectionReveal.astro';
 import { CIRCUITS_URL } from '../data/contact';
-import { circuitsVisibles, circuitHref } from '../data/circuits';
+import { circuitsVisibles } from '../data/circuits';
 import photoArches from '../assets/images/circuits/grande-traversee/01-arches-delicate-arch.webp';
-
-interface Props {
-  variante?: 'photo' | 'envies' | 'phrase';
-}
-
-const { variante = 'photo' } = Astro.props;
-
-/** Une envie par circuit (variante « envies ») et sa formule (« phrase »). */
-const accroches: Record<
-  string,
-  { envie: string; court: string; avant: string; lien: string }
-> = {
-  'parcs-nationaux-us': {
-    envie: 'Canyons et déserts',
-    court: 'Les parcs nationaux US',
-    avant: 'les canyons des',
-    lien: 'parcs nationaux',
-  },
-  'grande-traversee-ouest': {
-    envie: 'Faune sauvage',
-    court: 'La grande traversée',
-    avant: 'les bisons de',
-    lien: 'la grande traversée de l’Ouest',
-  },
-  'new-york-essentials': {
-    envie: 'Vie urbaine',
-    court: 'New York Essentials',
-    avant: 'l’énergie de',
-    lien: 'New York',
-  },
-  'floride-everglades-keys': {
-    envie: 'Plages et îles',
-    court: 'La Floride',
-    avant: 'les îles de',
-    lien: 'Floride',
-  },
-};
-const liens = circuitsVisibles
-  .filter((c) => c.slug in accroches)
-  .map((c) => ({ ...accroches[c.slug], href: circuitHref(c) }));
-
-/** Phrase de la variante « phrase », en HTML pour garder la ponctuation collée aux liens. */
-const phraseHtml =
-  liens
-    .map((l, i) => {
-      const avant =
-        i === 0 ? l.avant.charAt(0).toUpperCase() + l.avant.slice(1) : l.avant;
-      const sep =
-        i < liens.length - 2 ? ', ' : i === liens.length - 2 ? ' ou ' : '';
-      return `${avant} <a href="${l.href}" data-cta="accueil-phrase">${l.lien}</a>${sep}`;
-    })
-    .join('') + '\u00a0: à toi de choisir.';
 
 const arrow = '<path d="M5 12h14M12 5l7 7-7 7"></path>';
 ---
@@ -72,159 +18,64 @@ const arrow = '<path d="M5 12h14M12 5l7 7-7 7"></path>';
   aria-labelledby="heading-circuits"
   class="bg-creme px-6 py-14 md:py-20 text-center"
 >
-  {
-    variante === 'photo' ? (
-      <SectionReveal animation="fade-up">
-        <div class="circuits-hero relative max-w-6xl mx-auto overflow-hidden rounded-2xl bg-warm-black">
-          <Image
-            src={photoArches}
-            alt="Delicate Arch au coucher du soleil, dans l’Utah"
-            widths={[640, 1024, 1600, 2400]}
-            sizes="(min-width: 1152px) 72rem, 100vw"
-            loading="lazy"
-            decoding="async"
-            class="absolute inset-0 w-full h-full object-cover object-[22%_50%] md:object-[50%_45%]"
-          />
-          <div
-            class="circuits-hero__overlay absolute inset-0"
+  <SectionReveal animation="fade-up">
+    <div
+      class="circuits-hero relative max-w-6xl mx-auto overflow-hidden rounded-2xl bg-warm-black"
+    >
+      <Image
+        src={photoArches}
+        alt="Delicate Arch au coucher du soleil, dans l’Utah"
+        widths={[640, 1024, 1600, 2400]}
+        sizes="(min-width: 1152px) 72rem, 100vw"
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 w-full h-full object-cover object-[22%_50%] md:object-[50%_45%]"
+      />
+      <div class="circuits-hero__overlay absolute inset-0" aria-hidden="true">
+      </div>
+      <div
+        class="relative z-10 flex h-full flex-col items-center justify-end px-6 pb-8 md:pb-12 text-white"
+      >
+        <p
+          class="font-sans text-xs md:text-sm uppercase tracking-[0.2em] text-white/80 mb-3"
+        >
+          {circuitsVisibles.length} circuits aux États-Unis
+        </p>
+        <h2
+          id="heading-circuits"
+          class="font-serif text-3xl md:text-5xl leading-tight max-w-3xl"
+        >
+          Ton circuit de rêve se trouve ici
+        </h2>
+        <p class="font-sans text-base md:text-lg text-white/90 mt-3 max-w-xl">
+          Des canyons de l’Utah aux Keys de Floride, chaque itinéraire est pensé
+          pour voyager de manière immersive.
+        </p>
+        <a
+          href={CIRCUITS_URL}
+          class="circuits-cta mt-6 inline-flex items-center gap-2 font-sans text-sm md:text-base font-semibold bg-terracotta hover:bg-terracotta-dark px-6 py-3 rounded-full transition-colors"
+          data-cta="accueil-circuits"
+        >
+          Découvre les circuits
+          <svg
+            class="w-4 h-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
             aria-hidden="true"
+            set:html={arrow}
           />
-          <div class="relative z-10 flex h-full flex-col items-center justify-end px-6 pb-8 md:pb-12 text-white">
-            <p class="font-sans text-xs md:text-sm uppercase tracking-[0.2em] text-white/80 mb-3">
-              {circuitsVisibles.length} circuits aux États-Unis
-            </p>
-            <h2
-              id="heading-circuits"
-              class="font-serif text-3xl md:text-5xl leading-tight max-w-3xl"
-            >
-              Ton circuit de rêve se trouve ici
-            </h2>
-            <p class="font-sans text-base md:text-lg text-white/90 mt-3 max-w-xl">
-              Des canyons de l’Utah aux Keys de Floride, chaque itinéraire est
-              pensé pour voyager lentement.
-            </p>
-            <a
-              href={CIRCUITS_URL}
-              class="circuits-cta mt-6 inline-flex items-center gap-2 font-sans text-sm md:text-base font-semibold bg-terracotta hover:bg-terracotta-dark px-6 py-3 rounded-full transition-colors"
-              data-cta="accueil-circuits"
-            >
-              Découvre les circuits
-              <svg
-                class="w-4 h-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-                set:html={arrow}
-              />
-            </a>
-          </div>
-        </div>
-      </SectionReveal>
-    ) : (
-      <>
-        <SectionReveal animation="fade-up">
-          <h2
-            id="heading-circuits"
-            class="font-serif text-3xl md:text-4xl text-warm-black"
-          >
-            <a
-              href={CIRCUITS_URL}
-              class="circuits-link group inline-flex items-center gap-3 rounded-lg hover:text-terracotta transition-colors"
-              data-cta="accueil-circuits"
-            >
-              <span class="underline decoration-terracotta/40 decoration-2 underline-offset-8 group-hover:decoration-terracotta">
-                Ton circuit de rêve se trouve ici
-              </span>
-              <svg
-                class="w-7 h-7 md:w-8 md:h-8 shrink-0 text-terracotta motion-safe:transition-transform group-hover:translate-x-1"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-                set:html={arrow}
-              />
-            </a>
-          </h2>
-        </SectionReveal>
-
-        <SectionReveal animation="fade-up">
-          <a
-            href={CIRCUITS_URL}
-            class="group relative block max-w-6xl mx-auto mt-10 md:mt-12 overflow-hidden rounded-2xl aspect-[4/3] md:aspect-[21/9] bg-warm-black"
-            tabindex="-1"
-            aria-hidden="true"
-            data-cta="accueil-circuits-photo"
-          >
-            <Image
-              src={photoArches}
-              alt=""
-              widths={[640, 1024, 1600, 2400]}
-              sizes="(min-width: 1152px) 72rem, 100vw"
-              loading="lazy"
-              decoding="async"
-              class="absolute inset-0 w-full h-full object-cover object-[50%_45%] motion-safe:transition-transform motion-safe:duration-[1200ms] group-hover:scale-[1.03]"
-            />
-            <span class="absolute left-4 bottom-4 md:left-6 md:bottom-5 font-sans text-xs md:text-sm text-white/90 bg-warm-black/35 backdrop-blur-sm px-3 py-1 rounded-full">
-              Delicate Arch, Utah
-            </span>
-          </a>
-        </SectionReveal>
-
-        {variante === 'envies' && (
-          <ul class="max-w-6xl mx-auto mt-6 md:mt-8 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 list-none p-0">
-            {liens.map((l) => (
-              <li>
-                <a
-                  href={l.href}
-                  class="circuits-envie group flex h-full flex-col items-start text-left rounded-xl bg-white border border-warm-black/5 shadow-sm px-4 py-3.5 md:px-5 md:py-4 hover:border-terracotta/40 hover:shadow-md transition"
-                  data-cta="accueil-envie"
-                >
-                  <span class="font-serif text-lg md:text-xl text-warm-black leading-tight">
-                    {l.envie}
-                  </span>
-                  <span class="mt-1 inline-flex items-center gap-1.5 font-sans text-xs md:text-sm text-terracotta">
-                    {l.court}
-                    <svg
-                      class="w-3.5 h-3.5 shrink-0 motion-safe:transition-transform group-hover:translate-x-0.5"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                      set:html={arrow}
-                    />
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {variante === 'phrase' && (
-          <p
-            class="circuits-phrase max-w-3xl mx-auto mt-8 md:mt-10 font-serif text-xl md:text-2xl text-warm-black leading-relaxed"
-            set:html={phraseHtml}
-          />
-        )}
-      </>
-    )
-  }
+        </a>
+      </div>
+    </div>
+  </SectionReveal>
 </section>
 
 <style>
-  .circuits-link:focus-visible,
-  .circuits-cta:focus-visible,
-  .circuits-envie:focus-visible,
-  .circuits-phrase :global(a:focus-visible) {
+  .circuits-cta:focus-visible {
     outline: 3px solid var(--color-terracotta);
     outline-offset: 4px;
   }
@@ -246,22 +97,5 @@ const arrow = '<path d="M5 12h14M12 5l7 7-7 7"></path>';
       rgba(44, 40, 37, 0.55) 70%,
       rgba(44, 40, 37, 0.8) 100%
     );
-  }
-
-  .circuits-phrase :global(a) {
-    color: var(--color-terracotta);
-    text-decoration: underline;
-    text-decoration-color: color-mix(
-      in srgb,
-      var(--color-terracotta) 40%,
-      transparent
-    );
-    text-decoration-thickness: 2px;
-    text-underline-offset: 5px;
-    transition: text-decoration-color 0.2s;
-  }
-
-  .circuits-phrase :global(a:hover) {
-    text-decoration-color: var(--color-terracotta);
   }
 </style>

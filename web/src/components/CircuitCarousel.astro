@@ -7,7 +7,6 @@
 import { Image } from 'astro:assets';
 import SectionReveal from './SectionReveal.astro';
 import { CIRCUITS_URL } from '../data/contact';
-import { circuitsVisibles } from '../data/circuits';
 import photoArches from '../assets/images/circuits/grande-traversee/01-arches-delicate-arch.webp';
 
 const arrow = '<path d="M5 12h14M12 5l7 7-7 7"></path>';
@@ -39,7 +38,7 @@ const arrow = '<path d="M5 12h14M12 5l7 7-7 7"></path>';
         <p
           class="font-sans text-xs md:text-sm uppercase tracking-[0.2em] text-white/80 mb-3"
         >
-          {circuitsVisibles.length} circuits aux États-Unis
+          Circuits aux États-Unis
         </p>
         <h2
           id="heading-circuits"

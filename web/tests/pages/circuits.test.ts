@@ -423,3 +423,21 @@ describe('Aperçu rapide (page /circuits)', () => {
     expect(count(/^ {4}tempsForts: \[/gm)).toBe(nb);
   });
 });
+
+describe('grille des circuits équilibrée', () => {
+  it('chooses 4 columns for 4 circuits and 3 otherwise', () => {
+    expect(circuitsData).toContain('export const colonnesCircuits');
+    expect(circuitsData).toContain('if (n % 4 === 0 && n % 3 !== 0) return 4;');
+  });
+
+  it('uses the shared balanced grid on the listing and the homepage', () => {
+    for (const f of [
+      '../../src/pages/circuits/index.astro',
+      '../../src/components/CircuitCarousel.astro',
+    ]) {
+      const src = read(f);
+      expect(src).toContain('colonnesCircuits(circuitsVisibles.length)');
+      expect(src).toContain('sa-circuit-grid--${colonnes}');
+    }
+  });
+});

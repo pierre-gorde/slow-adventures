@@ -1162,3 +1162,15 @@ export const circuitPrix =
 export const circuitsVisibles: Circuit[] = circuits.filter((c) => !c.masque);
 
 export const circuitHref = (c: Circuit): string => `/circuits/${c.slug}/`;
+
+/**
+ * Nombre de colonnes sur grand écran pour une grille de `n` circuits, choisi
+ * pour éviter une carte seule sur la dernière ligne : 4 → 4 colonnes
+ * (2 × 2 sur tablette), 2 → 2, sinon 3. S'il reste une ligne incomplète
+ * (5, 7…), elle est centrée (classe `sa-circuit-grid` de global.css).
+ */
+export const colonnesCircuits = (n: number): 2 | 3 | 4 => {
+  if (n <= 2) return 2;
+  if (n % 4 === 0 && n % 3 !== 0) return 4;
+  return 3;
+};

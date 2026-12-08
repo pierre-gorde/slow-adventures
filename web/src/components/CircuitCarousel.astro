@@ -1,14 +1,19 @@
 ---
 import CircuitListCard from './CircuitListCard.astro';
 import SectionReveal from './SectionReveal.astro';
-import { circuitsVisibles } from '../data/circuits';
+import { circuitsVisibles, colonnesCircuits } from '../data/circuits';
 import { CIRCUITS_URL } from '../data/contact';
+
+const colonnes = colonnesCircuits(circuitsVisibles.length);
 ---
 
 <section
   id="circuits"
   aria-labelledby="heading-circuits"
-  class="bg-creme sa-section-padding overflow-hidden"
+  class:list={[
+    'bg-creme sa-section-padding overflow-hidden',
+    colonnes === 4 && 'xl:px-12',
+  ]}
 >
   <SectionReveal animation="fade-up">
     <h2
@@ -21,8 +26,9 @@ import { CIRCUITS_URL } from '../data/contact';
 
   <ul
     class:list={[
-      'circuit-track mx-auto list-none p-0',
-      circuitsVisibles.length >= 3 ? 'max-w-6xl circuit-track--3' : 'max-w-5xl',
+      'circuit-track sa-circuit-grid mx-auto list-none p-0',
+      `sa-circuit-grid--${colonnes}`,
+      colonnes === 4 ? 'max-w-7xl' : colonnes === 3 ? 'max-w-6xl' : 'max-w-5xl',
     ]}
     aria-label="Nos circuits"
   >
@@ -58,43 +64,27 @@ import { CIRCUITS_URL } from '../data/contact';
 </section>
 
 <style>
-  /* Mobile : défilement horizontal au doigt. Desktop : côte à côte. */
-  .circuit-track {
-    display: flex;
-    gap: 1rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    margin-inline: -1.5rem;
-    padding-inline: 1.5rem;
-    padding-bottom: 0.5rem;
-  }
-
-  .circuit-track::-webkit-scrollbar {
-    display: none;
-  }
-
-  .circuit-track__item {
-    flex: 0 0 85%;
-    scroll-snap-align: center;
-  }
-
-  /* Tablette : 2 par ligne. Desktop : 3 par ligne. */
-  @media (min-width: 768px) {
+  /* Mobile : défilement horizontal au doigt.
+     Tablette et desktop : grille sa-circuit-grid (global.css). */
+  @media (max-width: 767px) {
     .circuit-track {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 2rem;
-      overflow: visible;
-      margin-inline: auto;
-      padding-inline: 0;
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      margin-inline: -1.5rem;
+      padding-inline: 1.5rem;
+      padding-bottom: 0.5rem;
     }
-  }
 
-  /* 3 colonnes seulement s'il y a au moins 3 circuits. */
-  @media (min-width: 1024px) {
-    .circuit-track--3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .circuit-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .circuit-track__item {
+      flex: 0 0 85%;
+      scroll-snap-align: center;
     }
   }
 </style>

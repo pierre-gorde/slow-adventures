@@ -98,6 +98,10 @@ export interface Circuit {
   duree: string;
   trajet: string;
   tags: string[];
+  /** Ce qui distingue le circuit, en une ligne (carte de la page /circuits). */
+  signature?: string;
+  /** 3 ou 4 lieux phares, affichés sur la carte de la page /circuits. */
+  tempsForts?: string[];
   accroche: string;
   pourquoi: string;
   etapes: CircuitEtape[];
@@ -145,6 +149,8 @@ export const circuits: Circuit[] = [
     nom: 'Les parcs nationaux US',
     duree: '2 semaines',
     trajet: 'Boucle Los Angeles → Los Angeles',
+    signature: 'Déserts rouges et canyons du Sud-Ouest',
+    tempsForts: ['Grand Canyon', 'Zion', 'Bryce Canyon', 'Death Valley'],
     tags: ['Grands espaces', 'Road trip', 'En famille', 'Rythme équilibré'],
     accroche:
       'Grand Canyon, Zion, Bryce, Death Valley… L’Ouest américain dans ce qu’il a de plus spectaculaire, à ton rythme.',
@@ -319,6 +325,8 @@ export const circuits: Circuit[] = [
     nom: 'Les Rocheuses canadiennes',
     duree: '2 semaines',
     trajet: 'Boucle Calgary → Calgary',
+    signature: 'Lacs turquoise et glaciers des Rocheuses',
+    tempsForts: ['Banff', 'Lake Louise', 'Icefields Parkway', 'Jasper'],
     tags: [
       'Grands espaces',
       'Nature & faune',
@@ -452,6 +460,8 @@ export const circuits: Circuit[] = [
     nom: 'La grande traversée de l’Ouest',
     duree: '3 semaines',
     trajet: 'Calgary → San Francisco',
+    signature: 'Montagnes, geysers et faune sauvage, du nord au sud de l’Ouest',
+    tempsForts: ['Yellowstone', 'Grand Teton', 'Arches', 'Yosemite'],
     tags: [
       'Grands espaces',
       'Road trip',
@@ -656,6 +666,13 @@ export const circuits: Circuit[] = [
     nom: 'New York Essentials',
     duree: '6 jours',
     trajet: 'City trip à New York',
+    signature: 'Les icônes de New York et ses coins plus locaux',
+    tempsForts: [
+      'Brooklyn Bridge',
+      'Central Park',
+      'Statue de la Liberté',
+      'Match NBA',
+    ],
     tags: [
       'Incontournables',
       'Friperies',

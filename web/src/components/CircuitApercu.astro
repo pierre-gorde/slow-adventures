@@ -1,0 +1,463 @@
+---
+/**
+ * Fenêtre « Aperçu rapide » d'un circuit (page /circuits) : carte du trajet,
+ * l'essentiel, les ambiances et le jour par jour en bref.
+ * Ouverte par un bouton [data-apercu-open="<id>"] (script plus bas).
+ */
+import { Image } from 'astro:assets';
+import type { Circuit } from '../data/circuits';
+import { circuitHref } from '../data/circuits';
+
+interface Props {
+  circuit: Circuit;
+  id: string;
+}
+
+const { circuit, id } = Astro.props;
+const titreId = `${id}-titre`;
+/** Infos « En bref » reprises dans l'aperçu, chacune avec son icône et sa couleur. */
+const infosAffichees: Record<string, { icone: string; ton: string }> = {
+  Rythme: {
+    ton: 'terracotta',
+    // Jauge
+    icone:
+      '<path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-5"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/>',
+  },
+  'Idéal pour': {
+    ton: 'sauge',
+    // Voyageurs
+    icone:
+      '<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/>',
+  },
+  'Quand partir': {
+    ton: 'ambre',
+    // Soleil
+    icone:
+      '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  },
+};
+/** « Équilibré : une à deux nuits… » → « Équilibré » en gras, puis le détail. */
+const decouper = (valeur: string) => {
+  const m = valeur.match(/^([^:.]{2,30}?)\s*[:.]\s+(.+)$/s);
+  return m
+    ? { fort: m[1], reste: m[2].charAt(0).toUpperCase() + m[2].slice(1) }
+    : { fort: '', reste: valeur };
+};
+const infos = (circuit.enBref ?? [])
+  .filter((i) => i.label in infosAffichees)
+  .map((i) => ({ ...i, ...infosAffichees[i.label], ...decouper(i.valeur) }));
+---
+
+<dialog id={id} class="sa-apercu" aria-labelledby={titreId}>
+  <header class="sa-apercu__header">
+    <div class="min-w-0">
+      <p
+        class="font-sans text-xs uppercase tracking-[0.08em] md:tracking-[0.15em] text-warm-gray"
+      >
+        {circuit.duree} · {circuit.trajet}
+      </p>
+      <h2
+        id={titreId}
+        class="font-serif text-[1.6rem] md:text-3xl leading-tight text-warm-black mt-1"
+      >
+        {circuit.nom}
+      </h2>
+    </div>
+    <button
+      type="button"
+      class="sa-apercu__close"
+      data-apercu-close
+      aria-label="Fermer l’aperçu"
+    >
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M18 6 6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+  </header>
+
+  <div class="sa-apercu__body">
+    <div class="sa-apercu__grid">
+      <div>
+        {
+          circuit.carte && (
+            <figure class="rounded-xl overflow-hidden border border-warm-black/10 bg-white">
+              <Image
+                src={circuit.carte}
+                alt={circuit.carteAlt ?? `Carte du circuit ${circuit.nom}`}
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 768px) 26rem, 92vw"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-auto"
+              />
+            </figure>
+          )
+        }
+        <p
+          class="font-sans text-base italic text-warm-black/80 leading-relaxed mt-5"
+        >
+          «&nbsp;{circuit.accroche}&nbsp;»
+        </p>
+        <ul
+          class="flex flex-wrap gap-1.5 list-none p-0 mt-4"
+          aria-label="Ambiance"
+        >
+          {
+            circuit.tags.map((tag) => (
+              <li class="font-sans text-xs md:text-sm px-2.5 py-1 rounded-full border border-terracotta/30 text-terracotta-dark bg-white">
+                {tag}
+              </li>
+            ))
+          }
+        </ul>
+        {
+          infos.length > 0 && (
+            <dl class="sa-apercu__infos mt-5">
+              {infos.map((info) => (
+                <div class={`sa-apercu__info sa-apercu__info--${info.ton}`}>
+                  <span class="sa-apercu__info-icone" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      set:html={info.icone}
+                    />
+                  </span>
+                  <div class="min-w-0">
+                    <dt class="sa-apercu__info-label font-sans text-xs uppercase tracking-[0.12em]">
+                      {info.label}
+                    </dt>
+                    <dd class="font-sans text-sm text-warm-black/80 leading-snug mt-0.5">
+                      {info.fort && (
+                        <strong class="block text-base font-semibold text-warm-black">
+                          {info.fort}
+                        </strong>
+                      )}
+                      {info.reste}
+                    </dd>
+                  </div>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+      </div>
+
+      <div>
+        <h3 class="font-serif text-xl text-warm-black mb-3">Jour par jour</h3>
+        <ol class="sa-apercu__jours list-none p-0">
+          {
+            circuit.etapes.map((etape) => (
+              <li>
+                <p class="font-sans text-xs uppercase tracking-[0.12em] text-terracotta">
+                  {etape.jours}
+                </p>
+                <p class="font-sans text-base text-warm-black leading-snug">
+                  {etape.lieu}
+                </p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <footer class="sa-apercu__footer">
+    <div class="flex items-start gap-2.5">
+      <svg
+        class="w-6 h-6 shrink-0 text-sauge-dark mt-0.5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"
+        ></path>
+        <path d="m8.75 12 2.25 2.25 4.25-4.5"></path>
+      </svg>
+      <p class="font-sans text-sm text-warm-black leading-snug">
+        Les conseils d’une passionnée, les garanties d’une agence de voyage
+        <span class="block text-warm-gray text-xs mt-0.5"
+          >Devis gratuit et sans engagement</span
+        >
+      </p>
+    </div>
+    <a
+      href={circuitHref(circuit)}
+      class="sa-apercu__cta inline-flex items-center justify-center gap-2 font-sans text-sm font-semibold text-white bg-terracotta hover:bg-terracotta-dark px-5 py-3 rounded-full transition-colors"
+      data-cta="apercu-voir-circuit"
+    >
+      Voir le circuit
+      <svg
+        class="w-4 h-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 12h14M12 5l7 7-7 7"></path>
+      </svg>
+    </a>
+  </footer>
+</dialog>
+
+<style>
+  .sa-apercu {
+    width: min(60rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 1rem;
+    background: var(--color-creme);
+    box-shadow: 0 24px 60px rgba(44, 40, 37, 0.35);
+    overflow: hidden;
+  }
+
+  .sa-apercu[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sa-apercu::backdrop {
+    background: rgba(44, 40, 37, 0.6);
+    backdrop-filter: blur(2px);
+  }
+
+  .sa-apercu__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0.75rem 0.875rem 1.25rem;
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--color-warm-black) 10%, transparent);
+  }
+
+  .sa-apercu__close {
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    color: var(--color-warm-black);
+    transition: background-color 0.2s;
+  }
+
+  .sa-apercu__close:hover {
+    background: var(--color-creme-dark);
+  }
+
+  .sa-apercu__close:focus-visible,
+  .sa-apercu__cta:focus-visible {
+    outline: 3px solid var(--color-terracotta);
+    outline-offset: 2px;
+  }
+
+  .sa-apercu__body {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .sa-apercu__body {
+      padding: 1.5rem;
+    }
+  }
+
+  .sa-apercu__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .sa-apercu__grid {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+  }
+
+  .sa-apercu__infos {
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  .sa-apercu__info {
+    --ton: var(--color-terracotta);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+    padding: 0.875rem 1rem;
+    border-radius: 0.875rem;
+    background: color-mix(in srgb, var(--ton) 9%, #fff);
+    border-left: 3px solid var(--ton);
+  }
+
+  .sa-apercu__info--sauge {
+    --ton: var(--color-sauge-dark);
+  }
+
+  .sa-apercu__info--ambre {
+    --ton: var(--color-ambre);
+  }
+
+  .sa-apercu__info-icone {
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: var(--ton);
+    color: #fff;
+  }
+
+  .sa-apercu__info-icone svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .sa-apercu__info-label {
+    color: color-mix(in srgb, var(--ton) 75%, var(--color-warm-black));
+  }
+
+  /* Frise du jour par jour */
+  .sa-apercu__jours li {
+    position: relative;
+    padding: 0 0 0.9rem 1.5rem;
+  }
+
+  .sa-apercu__jours li::before {
+    content: '';
+    position: absolute;
+    left: 0.2rem;
+    top: 0.3rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 9999px;
+    background: var(--color-terracotta);
+  }
+
+  .sa-apercu__jours li::after {
+    content: '';
+    position: absolute;
+    left: calc(0.5rem - 1px);
+    top: 1.1rem;
+    bottom: 0;
+    width: 2px;
+    background: color-mix(in srgb, var(--color-terracotta) 25%, transparent);
+  }
+
+  .sa-apercu__jours li:last-child {
+    padding-bottom: 0;
+  }
+
+  .sa-apercu__jours li:last-child::after {
+    display: none;
+  }
+
+  .sa-apercu__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding: 0.875rem 1.25rem;
+    padding-bottom: max(0.875rem, env(safe-area-inset-bottom));
+    background: #fff;
+    border-top: 1px solid
+      color-mix(in srgb, var(--color-warm-black) 10%, transparent);
+  }
+
+  @media (min-width: 640px) {
+    .sa-apercu__footer {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  /* Sur mobile : plein écran */
+  @media (max-width: 639px) {
+    .sa-apercu {
+      width: 100vw;
+      max-width: 100vw;
+      height: 100dvh;
+      max-height: 100dvh;
+      border-radius: 0;
+    }
+  }
+
+  :global(html:has(.sa-apercu[open])) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sa-apercu[open] {
+      animation: apercu-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+
+  @keyframes apercu-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  // Un seul écouteur pour toutes les fenêtres d'aperçu de la page.
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+
+    const opener = target.closest<HTMLElement>('[data-apercu-open]');
+    if (opener) {
+      const dialog = document.getElementById(
+        opener.dataset.apercuOpen ?? ''
+      ) as HTMLDialogElement | null;
+      if (dialog && !dialog.open) {
+        dialog.showModal();
+        dialog.querySelector('.sa-apercu__body')?.scrollTo(0, 0);
+      }
+      return;
+    }
+
+    if (target.closest('[data-apercu-close]')) {
+      target.closest<HTMLDialogElement>('dialog')?.close();
+      return;
+    }
+
+    // Clic sur le fond (en dehors de la fenêtre) : on ferme.
+    if (target instanceof HTMLDialogElement && target.matches('.sa-apercu')) {
+      target.close();
+    }
+  });
+</script>

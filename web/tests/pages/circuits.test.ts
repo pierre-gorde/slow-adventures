@@ -358,3 +358,33 @@ describe('navigation', () => {
     expect(topBar).not.toContain('Toutes les destinations');
   });
 });
+
+describe('Aperçu rapide (page /circuits)', () => {
+  const listing = read('../../src/pages/circuits/index.astro');
+  const card = read('../../src/components/CircuitListCard.astro');
+  const apercu = read('../../src/components/CircuitApercu.astro');
+
+  it('uses the light card with a quick-view button on the listing', () => {
+    expect(listing).toContain('<CircuitListCard circuit={circuit} />');
+    expect(card).toContain('Aperçu rapide');
+    expect(card).toContain('data-apercu-open={apercuId}');
+    expect(card).toContain('<CircuitApercu circuit={circuit} id={apercuId} />');
+  });
+
+  it('shows map, tags, day by day and the reassurance line in the quick view', () => {
+    expect(apercu).toContain('circuit.carte');
+    expect(apercu).toContain('circuit.tags.map');
+    expect(apercu).toContain('Jour par jour');
+    expect(apercu).toContain(
+      'Les conseils d’une passionnée, les garanties d’une agence de voyage'
+    );
+    expect(apercu).toContain('showModal()');
+  });
+
+  it('gives every circuit a signature and 3 or 4 highlights', () => {
+    const count = (re: RegExp) => (circuitsData.match(re) ?? []).length;
+    const nb = count(/^ {4}slug: '/gm);
+    expect(count(/^ {4}signature: /gm)).toBe(nb);
+    expect(count(/^ {4}tempsForts: \[/gm)).toBe(nb);
+  });
+});

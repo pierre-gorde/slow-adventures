@@ -54,6 +54,8 @@ import flUniversal from '../assets/images/circuits/floride/03-orlando-universal.
 import flKennedy from '../assets/images/circuits/floride/04-kennedy-space-center.webp';
 import flAlligator from '../assets/images/circuits/floride/05-everglades-alligator.webp';
 import flMangroves from '../assets/images/circuits/floride/06-mangroves.webp';
+import flKeyWestPlage from '../assets/images/circuits/floride/07-key-west-plage.webp';
+import flKeyWestCoucher from '../assets/images/circuits/floride/08-key-west-coucher-soleil.webp';
 
 /** Partie d'une journée détaillée (« Matin », « Le soir »…). */
 export interface CircuitEtapeBloc {
@@ -994,7 +996,7 @@ export const circuits: Circuit[] = [
     accroche:
       'Miami Beach, les alligators des Everglades, puis la route posée sur la mer jusqu’à Key West… La Floride côté nature, à ton rythme.',
     pourquoi:
-      'La Floride autrement qu’en courant d’un parc à l’autre. On commence par l’Art déco et l’énergie latine de Miami, on monte vers Orlando pour trois nuits sans faire et défaire les valises, avec une journée au Kennedy Space Center. Puis on redescend vers les Everglades, leurs mangroves et leurs alligators, avant de filer sur l’Overseas Highway, cette route posée sur la mer qui saute d’île en île jusqu’à Key West. Deux semaines au soleil, en plein hiver, avec une vraie journée sans voiture dans les Keys et une dernière nuit à Miami pour repartir l’esprit tranquille.',
+      'La Floride autrement qu’en courant d’un parc à l’autre. On commence par l’ambiance et l’énergie latine de Miami, on remonte vers Orlando pour trois nuits où nous attend le fameux parc d’attractions Universal Studios, avec une journée au Kennedy Space Center. Puis on redescend vers les Everglades, leurs mangroves et leurs alligators, avant de filer sur l’Overseas Highway, cette route posée sur la mer qui saute d’île en île jusqu’à Key West. Deux semaines au soleil, avec une vraie journée sans voiture dans les Keys, une dernière nuit à Miami pour repartir l’esprit tranquille, et des souvenirs plein la tête.',
     enBref: [
       { label: 'Durée', valeur: '2 semaines, en boucle depuis Miami' },
       {
@@ -1005,7 +1007,7 @@ export const circuits: Circuit[] = [
       {
         label: 'Ambiance',
         valeur:
-          'Road trip entre océan, mangroves et îles tropicales, de Miami au bout des Keys',
+          'Road trip entre océan, mangroves et îles tropicales, de Miami au bout des Keys, multiculturalité au rendez-vous',
       },
       {
         label: 'Idéal pour',
@@ -1091,7 +1093,7 @@ export const circuits: Circuit[] = [
       {
         label: 'Péages',
         valeur:
-          'Beaucoup d’autoroutes sont à péage, sans guichet : demande le badge de télépéage à la location du véhicule.',
+          'Beaucoup d’autoroutes sont à péage, sans guichet : demande le badge de télépéage à la location du véhicule si possible.',
       },
       {
         label: 'Soleil',
@@ -1111,7 +1113,7 @@ export const circuits: Circuit[] = [
       },
       {
         label: 'Véhicule',
-        texte: 'SUV, cabriolet, van aménagé ou camping-car',
+        texte: 'SUV',
       },
     ],
     formulaire: {
@@ -1121,7 +1123,7 @@ export const circuits: Circuit[] = [
         'Hôtels supérieurs',
         'Un mélange',
       ],
-      vehicules: ['SUV', 'Cabriolet', 'Van aménagé', 'Camping-car'],
+      vehicules: ['SUV'],
       extra: 'Ajouter une nuit à Key West pour les Dry Tortugas',
     },
     hero: flPosteSauveteur,
@@ -1135,9 +1137,11 @@ export const circuits: Circuit[] = [
       flMiamiBeach,
       flPosteSauveteur,
       flUniversal,
-      flKennedy,
       flAlligator,
+      flKennedy,
       flMangroves,
+      flKeyWestPlage,
+      flKeyWestCoucher,
     ],
     carte: flCarte,
     carteAlt:

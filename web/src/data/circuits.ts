@@ -1041,17 +1041,17 @@ export const circuits: Circuit[] = [
       },
       {
         jours: 'Jour 6',
-        lieu: 'Homestead',
+        lieu: 'Homestead ou Miami',
         route: 'environ 3 h 45 de route',
         texte:
-          'Aux portes des Everglades. On pose les valises et on part pour une première balade en fin d’après-midi, quand la lumière devient dorée et que les oiseaux reviennent.',
+          'Une nuit à Homestead, aux portes des Everglades, ou à Miami. On pose les valises et on part pour une première balade dans les Everglades en fin d’après-midi, quand la lumière devient dorée et que les oiseaux reviennent.',
       },
       {
         jours: 'Jours 7 et 8',
         lieu: 'Everglades et Islamorada',
         route: 'environ 1 h de route',
         texte:
-          'Le matin, l’Anhinga Trail à la fraîche pour voir alligators, tortues et hérons de tout près, puis cap sur les Keys. Le lendemain, une vraie journée sans voiture : paddle dans les mangroves, snorkeling sur le récif de John Pennekamp et coucher de soleil les pieds dans l’eau.',
+          'Le matin, excursion direction les Everglades, à la fraîche, pour voir alligators, tortues et hérons de tout près, puis cap sur les Keys. Le lendemain, une vraie journée sans voiture : paddle dans les mangroves, snorkeling sur le récif de John Pennekamp et coucher de soleil les pieds dans l’eau.',
       },
       {
         jours: 'Jours 9 et 10',

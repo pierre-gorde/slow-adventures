@@ -150,12 +150,14 @@ const { hebergements, vehicules, extra } = circuit.formulaire;
       </div>
 
       <div class="sa-field">
-        <label for="sa-budget">Une fourchette budgétaire&nbsp;?</label>
+        <label for="sa-budget"
+          >Fourchette budgétaire / personne, tout inclus</label
+        >
         <input
           id="sa-budget"
           name="budget-par-personne"
           type="text"
-          placeholder="Ex. 3 000 à 4 000 € par personne, vols compris"
+          placeholder="Ex. 3 000 à 4 000 €"
           pattern={'.*\\S.*'}
           aria-describedby="sa-budget-aide"
           required

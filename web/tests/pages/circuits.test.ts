@@ -322,7 +322,7 @@ describe('CircuitForm ↔ Netlify Forms declaration', () => {
   });
 
   it('asks for a required budget range, declared for Netlify', () => {
-    expect(form).toContain('Une fourchette budgétaire&nbsp;?');
+    expect(form).toContain('Fourchette budgétaire / personne, tout inclus');
     expect(form).toMatch(/name="budget-par-personne"[\s\S]*?required/);
     expect(netlifyForms).toContain('name="budget-par-personne"');
   });

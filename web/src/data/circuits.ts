@@ -54,8 +54,6 @@ import flUniversal from '../assets/images/circuits/floride/03-orlando-universal.
 import flKennedy from '../assets/images/circuits/floride/04-kennedy-space-center.webp';
 import flAlligator from '../assets/images/circuits/floride/05-everglades-alligator.webp';
 import flMangroves from '../assets/images/circuits/floride/06-mangroves.webp';
-import flKeyWestPlage from '../assets/images/circuits/floride/07-key-west-plage.webp';
-import flKeyWestCoucher from '../assets/images/circuits/floride/08-key-west-coucher-soleil.webp';
 
 /** Partie d'une journée détaillée (« Matin », « Le soir »…). */
 export interface CircuitEtapeBloc {
@@ -1140,8 +1138,6 @@ export const circuits: Circuit[] = [
       flAlligator,
       flKennedy,
       flMangroves,
-      flKeyWestPlage,
-      flKeyWestCoucher,
     ],
     carte: flCarte,
     carteAlt:

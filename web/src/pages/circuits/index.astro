@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CircuitCard from '../../components/CircuitCard.astro';
+import CircuitListCard from '../../components/CircuitListCard.astro';
 import CTAButton from '../../components/CTAButton.astro';
 import CalendlyModal from '../../components/CalendlyModal.astro';
 import SectionReveal from '../../components/SectionReveal.astro';
@@ -97,7 +97,7 @@ const collectionLd = {
         {
           circuitsVisibles.map((circuit) => (
             <li class="circuit-list__item">
-              <CircuitCard circuit={circuit} headingLevel="h2" />
+              <CircuitListCard circuit={circuit} />
             </li>
           ))
         }
@@ -260,6 +260,9 @@ const collectionLd = {
     }
     .circuit-list__item:nth-child(2) {
       animation-delay: 0.12s;
+    }
+    .circuit-list__item:nth-child(3) {
+      animation-delay: 0.24s;
     }
   }
 

@@ -37,9 +37,11 @@ const avecPhoto = fond === 'photo' && imageSrc;
 /** Variante « promesses » : reprises de la page « Ma philosophie ». */
 const promesses = [
   {
-    titre: 'Prendre le temps',
+    titre: 'Être en immersion',
     texte: 'Des itinéraires pensés pour s’imprégner, pas 10 villes en 5 jours.',
-    icone: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    // Boussole
+    icone:
+      '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
   },
   {
     titre: 'Vivre les lieux',
@@ -49,10 +51,11 @@ const promesses = [
       '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
   },
   {
-    titre: 'Partir l’esprit libre',
-    texte: 'Un accompagnement humain, pas une plateforme impersonnelle.',
-    icone:
-      '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+    titre: 'Vivre chaque trajet',
+    texte:
+      'Le trajet fait partie du voyage\u00a0: des routes panoramiques, des pauses, jamais de course contre la montre.',
+    // Route
+    icone: '<path d="M8 3 4 21M16 3l4 18"/><path d="M12 4v2M12 10v3M12 17v3"/>',
   },
 ];
 const arrow = '<path d="M5 12h14M12 5l7 7-7 7"></path>';

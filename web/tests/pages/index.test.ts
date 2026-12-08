@@ -437,9 +437,9 @@ describe('section slow travel', () => {
     expect(page).toContain('fond="promesses"');
     expect(page).toContain('fadeTo="creme"');
     for (const titre of [
-      'Prendre le temps',
+      'Être en immersion',
       'Vivre les lieux',
-      'Partir l’esprit libre',
+      'Vivre chaque trajet',
     ]) {
       expect(concept).toContain(titre);
     }

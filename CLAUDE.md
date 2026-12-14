@@ -2,7 +2,7 @@
 
 ## Métier
 
-Site vitrine de Slow Adventures (slowadventures.fr), activité de slow travel portée par Elena. Le site vend des circuits en Amérique du Nord (parcs nationaux US, Rocheuses canadiennes) via une demande de devis ; réservations, paiement et assistance sont gérés par une agence de voyage partenaire. Public : particuliers, trafic surtout mobile venant d'Instagram.
+Site vitrine de Slow Adventures (slowadventures.fr), activité de slow travel portée par Elena. Le site vend des circuits préconçus aux États-Unis (parcs nationaux, grande traversée de l'Ouest, New York, Floride) via une demande de devis ; le circuit Rocheuses canadiennes existe dans le code mais est masqué (`masque: true`) ; réservations, paiement et assistance sont gérés par une agence de voyage partenaire. Public : particuliers, trafic surtout mobile venant d'Instagram.
 Le site comprend aussi des pages destinations (SEO), une page philosophie, une inscription newsletter Brevo, un rapport analytics hebdo envoyé par email et des pages privées de brief client (`/projet/*`).
 
 ## Stack
@@ -32,6 +32,8 @@ npm run report:dry-run  # rapport avec vraies données GA4, sans envoi (lit .env
 npm run report:weekly   # envoi réel du rapport (lit .env)
 ```
 
+Aperçu local : `npm run dev`, puis http://localhost:4321. Le formulaire Netlify Forms et l'email de confirmation ne fonctionnent qu'une fois en ligne (deploy preview ou prod).
+
 Pas de base de données ni de migrations. Les scripts `report:*` demandent Node >= 22.9 en local.
 
 ## Architecture
@@ -50,7 +52,8 @@ Pas de base de données ni de migrations. Les scripts `report:*` demandent Node 
 - `web/src/content/destinations/` : fiches Markdown, schéma zod dans `src/content/config.ts` ; `draft: true` = page non générée.
 - `web/src/lib/` : `gsap.ts` (point d'import unique GSAP), `analytics.ts` (events GA4), `brevo.ts` (client de `/api/subscribe`).
 - `web/src/styles/global.css` : tokens `@theme` (couleurs, fonts, radius) et classes custom `sa-*`.
-- `web/public/` : vidéos, favicons, `__forms.html` (déclaration Netlify Forms).
+- `web/public/` : vidéos, favicons, guides PDF (`guides/`, noindex), `__forms.html` (déclaration Netlify Forms).
+- `web/netlify/functions/submission-created.mts` : fonction Netlify déclenchée à chaque demande validée du formulaire ; envoie au voyageur l'email de confirmation (template transactionnel Brevo n° 8).
 - `web/tests/` : tests Vitest, arborescence miroir de `src/` et `scripts/`.
 - `web/scripts/weekly-report/` : rapport GA4 hebdo par email (README dédié).
 - `docs/` : documentation projet (brainstorming, product brief, PRD, architecture, UX, stories).
@@ -70,9 +73,9 @@ Pas de base de données ni de migrations. Les scripts `report:*` demandent Node 
 - `.github/workflows/deploy.yml` : push sur `main` (paths `web/**` ou le workflow), Node 20, `npm ci`, lint, test, build, puis `netlify-cli deploy --prod`. Secrets GitHub : `NETLIFY_AUTH_TOKEN`, `NETLIFY_SITE_ID`.
 - `.github/workflows/weekly-report.yml` : cron lundi 7h17 UTC + lancement manuel (input `dry_run`, aperçu HTML en artefact), Node 24. Secrets GitHub : `GA4_PROPERTY_ID`, `GA4_SERVICE_ACCOUNT_JSON`, `BREVO_API_KEY`, `REPORT_EMAIL_FROM`, `REPORT_EMAIL_TO`, `REPORT_EMAIL_CC`.
 - `web/netlify.toml` : headers de sécurité (dont la CSP) et cache.
-- Formulaire de demande de circuit : Netlify Forms (`demande-circuit`), aucun backend.
+- Formulaire de demande de circuit : Netlify Forms (`demande-circuit`), plus la fonction `submission-created` pour l'email de confirmation.
 - Variables d'env (`web/.env.example`, à copier en `web/.env`, git-ignoré) : `BREVO_API_KEY`, `PUBLIC_CALENDLY_URL`, `PUBLIC_GA4_MEASUREMENT_ID`, `SITE_URL`, `GA4_PROPERTY_ID`, `GA4_SERVICE_ACCOUNT_JSON`, `REPORT_EMAIL_FROM`, `REPORT_EMAIL_TO`, `REPORT_EMAIL_CC` (optionnel).
-- `BREVO_API_KEY` est lue au runtime par `/api/subscribe` (fonction Netlify) ; `deploy.yml` ne la transmet pas, elle vient donc de la config du site Netlify.
+- `BREVO_API_KEY` est lue au runtime par `/api/subscribe` et par `submission-created` (fonctions Netlify) ; `deploy.yml` ne la transmet pas, elle vient donc de la config du site Netlify.
 
 ## Conventions du repo
 
@@ -101,3 +104,9 @@ Pas de base de données ni de migrations. Les scripts `report:*` demandent Node 
 - L'ID de la liste Brevo est en dur dans `src/pages/api/subscribe.ts` (`BREVO_LIST_ID`).
 - Rapport hebdo : semaine Lun-Dim en heure de Paris, la propriété GA4 doit être en `Europe/Paris` ; les données du dimanche peuvent être incomplètes le lundi matin.
 - Node : 20 dans `deploy.yml`, 24 dans `weekly-report.yml`, aucune version épinglée en local (ni `.nvmrc` ni `engines`).
+
+## Modifier le site
+1. Avant de toucher au code : dis-moi en 2-3 lignes ce que tu as compris et ce que tu vas changer. Attends mon « go ». Exception : je dis « direct ».
+2. Fais uniquement ce qui a été validé. Si le plan doit changer, arrête-toi et redemande.
+3. Avant de conclure : lance le site en local et montre-moi le résultat sur ordinateur et sur mobile (captures d'écran).
+4. Pas de commit, de push ni de mise en ligne sans ma demande explicite.

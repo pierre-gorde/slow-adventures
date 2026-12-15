@@ -24,4 +24,22 @@ const destinations = defineCollection({
     }),
 });
 
-export const collections = { destinations };
+// Blog « Carnet de route » : un fichier Markdown par article.
+// `draft: true` = visible en local et en prévisualisation de PR, jamais en ligne.
+const carnet = defineCollection({
+  type: 'content',
+  schema: ({ image }) =>
+    z.object({
+      draft: z.boolean().default(false),
+      title: z.string(),
+      metaDescription: z.string().max(160),
+      date: z.coerce.date(),
+      cover: image(),
+      coverAlt: z.string(),
+      pilier: z.enum(['ouest', 'new-york', 'preparer']),
+      // Slug d'un circuit de src/data/circuits.ts ; absent = « Tous les circuits ».
+      circuit: z.string().optional(),
+    }),
+});
+
+export const collections = { destinations, carnet };

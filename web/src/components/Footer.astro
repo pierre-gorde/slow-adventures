@@ -1,5 +1,8 @@
 ---
 import { CALENDLY_URL } from '../data/contact';
+import { articlesVisibles, CARNET_URL } from '../data/carnet';
+
+const afficherCarnet = (await articlesVisibles()).length > 0;
 
 const currentYear = new Date().getFullYear();
 ---
@@ -12,6 +15,16 @@ const currentYear = new Date().getFullYear();
       aria-label="Liens du pied de page"
       class="flex flex-col items-center gap-4 lg:flex-row lg:gap-6"
     >
+      {
+        afficherCarnet && (
+          <a
+            href={CARNET_URL}
+            class="text-white/60 text-sm hover:underline transition-colors hover:text-white min-h-11 inline-flex items-center whitespace-nowrap"
+          >
+            Carnet de route
+          </a>
+        )
+      }
       <a
         href="/mentions-legales"
         class="text-white/60 text-sm hover:underline transition-colors hover:text-white min-h-11 inline-flex items-center whitespace-nowrap"

@@ -1,0 +1,174 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTAButton from '../../components/CTAButton.astro';
+import {
+  articlesVisibles,
+  articleHref,
+  tempsDeLecture,
+  formatDate,
+} from '../../data/carnet';
+import { CIRCUITS_URL } from '../../data/contact';
+
+const articles = await articlesVisibles();
+
+const collectionLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Carnet de route — Slow Adventures',
+  description:
+    'Mes conseils vécus pour préparer ton voyage aux États-Unis : road trips, parcs nationaux, New York.',
+  url: Astro.url.toString(),
+  author: { '@type': 'Person', name: 'Elena' },
+  blogPost: articles.map((a) => ({
+    '@type': 'BlogPosting',
+    headline: a.data.title,
+    datePublished: a.data.date.toISOString(),
+    url: new URL(articleHref(a), Astro.site).toString(),
+  })),
+};
+---
+
+<BaseLayout
+  title="Carnet de route : mes conseils pour voyager aux USA — Slow Adventures"
+  description="Road trips, parcs nationaux, New York : mes conseils vécus et mes souvenirs de terrain pour préparer ton voyage aux États-Unis."
+  extraLd={collectionLd}
+  noindex={articles.length === 0}
+  darkNav
+>
+  <main id="main" class="bg-creme">
+    <header class="carnet-hero px-6 text-center">
+      <p
+        class="font-sans text-terracotta text-xs uppercase tracking-[0.25em] mb-4"
+      >
+        Le blog de Slow Adventures
+      </p>
+      <h1
+        class="font-serif text-4xl md:text-5xl lg:text-6xl text-warm-black leading-tight mb-4"
+      >
+        Carnet de route
+      </h1>
+      <p
+        class="font-sans text-warm-black/75 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed"
+      >
+        Mes souvenirs de terrain et mes conseils pour préparer ton voyage aux
+        États-Unis.
+      </p>
+    </header>
+
+    <section aria-label="Articles du carnet de route">
+      {
+        articles.length === 0 ? (
+          <p class="font-sans text-center text-warm-gray pb-16">
+            Le premier article arrive très vite.
+          </p>
+        ) : (
+          <ul class="max-w-6xl mx-auto px-4 md:px-8 pb-14 md:pb-20 flex flex-wrap justify-center gap-6 list-none">
+            {articles.map((a) => (
+              <li class="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)]">
+                <a
+                  href={articleHref(a)}
+                  data-cta="carte-article"
+                  class="carnet-card group relative block aspect-[3/4] overflow-hidden rounded-3xl bg-warm-black shadow-sm motion-safe:transition-shadow hover:shadow-xl"
+                >
+                  <Image
+                    src={a.data.cover}
+                    alt={a.data.coverAlt}
+                    widths={[480, 800]}
+                    sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 92vw"
+                    loading="lazy"
+                    decoding="async"
+                    class="absolute inset-0 w-full h-full object-cover object-[50%_40%] motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-[1.03]"
+                  />
+                  <span class="carnet-card__ombre" aria-hidden="true" />
+                  <span class="absolute top-5 left-5 z-10 font-sans text-xs uppercase tracking-[0.2em] text-white">
+                    Carnet de route
+                  </span>
+                  {a.data.draft && (
+                    <span class="absolute top-4 right-4 z-10 font-sans text-xs px-3 py-1 rounded-full bg-terracotta text-white">
+                      Brouillon
+                    </span>
+                  )}
+                  <div class="absolute inset-x-0 bottom-0 z-10 p-6">
+                    <h2 class="font-serif text-2xl leading-tight text-white mb-2.5">
+                      {a.data.title}
+                    </h2>
+                    <span class="block font-sans text-sm text-white/80">
+                      {formatDate(a.data.date)} · {tempsDeLecture(a.body)} min
+                      de lecture
+                    </span>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </section>
+
+    <section
+      class="carnet-cta-band sa-section-padding text-center"
+      aria-labelledby="carnet-cta-heading"
+    >
+      <div class="max-w-2xl mx-auto">
+        <h2
+          id="carnet-cta-heading"
+          class="font-serif text-3xl md:text-4xl text-white mb-5"
+        >
+          Envie de partir à ton tour&nbsp;?
+        </h2>
+        <p class="font-sans text-white/85 text-lg mb-10 leading-relaxed">
+          Découvre les circuits que j’ai imaginés aux États-Unis.
+        </p>
+        <CTAButton
+          href={CIRCUITS_URL}
+          calendly={false}
+          variant="outline"
+          text="Découvre les circuits"
+          subtext="Devis gratuit, sans engagement"
+        />
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .carnet-hero {
+    padding: 7.5rem 1.5rem 2.5rem;
+  }
+
+  /* Bandeau terracotta, comme sur Ma philosophie et Tous les circuits */
+  .carnet-cta-band {
+    background: linear-gradient(
+      135deg,
+      var(--color-terracotta) 0%,
+      var(--color-ambre) 60%,
+      color-mix(in srgb, var(--color-ambre) 70%, var(--color-sauge)) 100%
+    );
+  }
+
+  @media (min-width: 768px) {
+    .carnet-hero {
+      padding: 9rem 3rem 3.5rem;
+    }
+  }
+
+  /* Ombre pour lire le titre sur la photo */
+  .carnet-card__ombre {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.25),
+      rgba(0, 0, 0, 0) 30%,
+      rgba(0, 0, 0, 0.55) 60%,
+      rgba(0, 0, 0, 0.88)
+    );
+  }
+
+  .carnet-card:focus-visible {
+    outline: 3px solid var(--color-terracotta);
+    outline-offset: 3px;
+  }
+</style>

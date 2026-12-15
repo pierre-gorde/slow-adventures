@@ -18,6 +18,8 @@ interface Props {
   heroPreloadImage?: string;
   extraLd?: JsonLdSchema;
   darkNav?: boolean;
+  /** true : la page n'est pas indexée par Google. */
+  noindex?: boolean;
 }
 
 const {
@@ -27,6 +29,7 @@ const {
   heroPreloadImage,
   extraLd,
   darkNav = false,
+  noindex = false,
 } = Astro.props;
 const siteUrl = Astro.site ?? new URL('https://slowadventures.fr');
 const ogImageUrl = new URL(ogImage, siteUrl);
@@ -97,6 +100,7 @@ const jsonLd = {
     <link rel="canonical" href={canonicalUrl.toString()} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     {
       heroPreloadImage && (
         <link

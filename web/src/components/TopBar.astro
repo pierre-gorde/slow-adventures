@@ -1,6 +1,7 @@
 ---
 import { circuitsVisibles, circuitHref } from '../data/circuits';
 import { CIRCUITS_URL } from '../data/contact';
+import { articlesVisibles, CARNET_URL } from '../data/carnet';
 
 interface Props {
   dark?: boolean;
@@ -10,6 +11,7 @@ const { dark = false } = Astro.props;
 
 const currentPath = Astro.url.pathname;
 const isHome = currentPath === '/' || currentPath === '';
+const afficherCarnet = (await articlesVisibles()).length > 0;
 ---
 
 <nav
@@ -113,6 +115,21 @@ const isHome = currentPath === '/' || currentPath === '';
         </div>
       </div>
 
+      {/* Carnet de route : affiché dès qu'un article est publié */}
+      {
+        afficherCarnet && (
+          <a
+            href={CARNET_URL}
+            class:list={[
+              'topbar__link font-sans text-sm transition-colors',
+              currentPath.startsWith(CARNET_URL) && 'topbar__link--active',
+            ]}
+          >
+            Carnet de route
+          </a>
+        )
+      }
+
       <a
         href={CIRCUITS_URL}
         class="topbar__cta font-sans text-xs uppercase tracking-widest px-4 py-2 rounded-full border transition-colors"
@@ -191,6 +208,22 @@ const isHome = currentPath === '/' || currentPath === '';
           ))
         }
       </div>
+
+      {/* Carnet de route : affiché dès qu'un article est publié */}
+      {
+        afficherCarnet && (
+          <a
+            href={CARNET_URL}
+            class={`topbar__menu-link font-sans text-base py-3 px-3 rounded-lg transition-colors ${
+              currentPath.startsWith(CARNET_URL)
+                ? 'topbar__menu-link--active'
+                : ''
+            }`}
+          >
+            Carnet de route
+          </a>
+        )
+      }
 
       <!-- CTA -->
       <div class="mt-auto pt-3 border-t border-warm-black/10">

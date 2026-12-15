@@ -1,0 +1,319 @@
+---
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CircuitListCard from '../../components/CircuitListCard.astro';
+import GuideOffer from '../../components/GuideOffer.astro';
+import {
+  articlesVisibles,
+  articleHref,
+  piliers,
+  tempsDeLecture,
+  formatDate,
+  CARNET_URL,
+  type Article,
+} from '../../data/carnet';
+import { circuitsVisibles, circuitHref } from '../../data/circuits';
+import { CIRCUITS_URL } from '../../data/contact';
+
+export async function getStaticPaths() {
+  const articles = await articlesVisibles();
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+const { data } = article;
+const { Content } = await article.render();
+
+const circuit = data.circuit
+  ? circuitsVisibles.find((c) => c.slug === data.circuit)
+  : undefined;
+const minutes = tempsDeLecture(article.body);
+const ogImage = await getImage({ src: data.cover, width: 1200, format: 'jpg' });
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: data.title,
+  description: data.metaDescription,
+  datePublished: data.date.toISOString(),
+  image: new URL(ogImage.src, Astro.site).toString(),
+  author: { '@type': 'Person', name: 'Elena' },
+  publisher: { '@type': 'Organization', name: 'Slow Adventures' },
+  mainEntityOfPage: new URL(articleHref(article), Astro.site).toString(),
+  inLanguage: 'fr-FR',
+};
+---
+
+<BaseLayout
+  title={`${data.title} — Slow Adventures`}
+  darkNav
+  description={data.metaDescription}
+  ogImage={ogImage.src}
+  extraLd={articleLd}
+>
+  <main id="main" class="bg-creme">
+    <header class="article-hero px-5 md:px-8">
+      <div
+        class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center"
+      >
+        <div class="text-center md:text-left order-2 md:order-1">
+          <a
+            href={CARNET_URL}
+            class="inline-block font-sans text-terracotta hover:text-terracotta-dark text-xs uppercase tracking-[0.25em] mb-4"
+          >
+            Carnet de route · {piliers[data.pilier]}
+          </a>
+          <h1
+            class="font-serif text-3xl md:text-5xl text-warm-black leading-tight mb-5"
+          >
+            {data.title}
+          </h1>
+          <p class="font-sans text-warm-gray text-sm md:text-base">
+            Par Elena · {formatDate(data.date)} · {minutes} min de lecture
+          </p>
+        </div>
+        <div class="order-1 md:order-2">
+          <Image
+            src={data.cover}
+            alt={data.coverAlt}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 768px) 45vw, 92vw"
+            loading="eager"
+            decoding="async"
+            class="article-hero__img w-full rounded-3xl shadow-lg"
+          />
+        </div>
+      </div>
+    </header>
+
+    {
+      data.draft && (
+        <p class="max-w-2xl mx-auto mt-6 px-4 py-3 rounded-xl bg-terracotta/10 text-terracotta font-sans text-sm text-center">
+          Brouillon : cet article n’est visible qu’en local, pas sur le site en
+          ligne.
+        </p>
+      )
+    }
+
+    <article class="sa-article">
+      <Content />
+    </article>
+
+    {
+      circuit ? (
+        <section
+          class="carnet-cta-band sa-section-padding"
+          aria-labelledby="article-circuit-titre"
+        >
+          <div class="max-w-md mx-auto text-center">
+            <h2
+              id="article-circuit-titre"
+              class="font-serif text-3xl md:text-4xl text-white leading-tight mb-8"
+            >
+              Envie de vivre ce road trip&nbsp;?
+            </h2>
+            <div class="text-left mb-8">
+              <CircuitListCard circuit={circuit} headingLevel="h3" />
+            </div>
+            <a
+              href={`${circuitHref(circuit)}#je-veux-ce-voyage`}
+              data-cta="carnet-devis"
+              class="inline-block font-sans font-semibold text-terracotta bg-white hover:bg-creme px-10 py-4 rounded-full text-lg transition-colors"
+            >
+              Je veux ce voyage
+            </a>
+            <p class="font-sans text-white/85 leading-relaxed mt-4">
+              Devis gratuit et sans engagement.
+            </p>
+          </div>
+        </section>
+      ) : (
+        <div class="text-center pb-12">
+          <a
+            href={CIRCUITS_URL}
+            data-cta="carnet-tous-les-circuits"
+            class="inline-block font-sans font-semibold text-white bg-terracotta hover:bg-terracotta-dark px-8 py-3.5 rounded-full transition-colors"
+          >
+            Découvre les circuits
+          </a>
+        </div>
+      )
+    }
+
+    {
+      circuit?.guide && (
+        <GuideOffer
+          guide={circuit.guide}
+          placement={`carnet-${article.slug}`}
+        />
+      )
+    }
+
+    <div class="text-center py-8">
+      <a
+        href={CARNET_URL}
+        class="inline-flex items-center gap-2 font-sans text-warm-black/60 hover:text-terracotta transition-colors text-sm"
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M19 12H5M5 12l7 7M5 12l7-7"></path>
+        </svg>
+        Tous les articles du carnet de route
+      </a>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .article-hero {
+    padding-top: 6.5rem;
+    padding-bottom: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .article-hero {
+      padding-top: 8.5rem;
+      padding-bottom: 2rem;
+    }
+  }
+
+  .article-hero__img {
+    aspect-ratio: 4 / 5;
+    max-height: 70vh;
+    object-fit: cover;
+    object-position: 50% 35%;
+  }
+
+  @media (max-width: 767px) {
+    .article-hero__img {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  /* Bandeau terracotta, comme sur Ma philosophie et Tous les circuits */
+  .carnet-cta-band {
+    background: linear-gradient(
+      135deg,
+      var(--color-terracotta) 0%,
+      var(--color-ambre) 60%,
+      color-mix(in srgb, var(--color-ambre) 70%, var(--color-sauge)) 100%
+    );
+  }
+
+  /* Parties de l'article : fonds crème et blanc en alternance */
+  .sa-article :global(.sa-article-section:nth-child(even)) {
+    background: white;
+  }
+
+  .sa-article :global(.sa-article-section__inner) {
+    max-width: 56rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .sa-article :global(.sa-article-section__inner) {
+      padding: 4.5rem 2rem;
+    }
+  }
+
+  /* Le texte reste en colonne étroite, les photos prennent plus de place */
+  .sa-article :global(.sa-article-section__inner > :not(.sa-photos)) {
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .sa-article :global(p) {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: color-mix(in srgb, var(--color-warm-black) 88%, transparent);
+    margin-bottom: 1.4rem;
+  }
+
+  .sa-article :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .sa-article :global(h2) {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    line-height: 1.2;
+    color: var(--color-terracotta);
+    margin-bottom: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .sa-article :global(h2) {
+      font-size: 2.25rem;
+    }
+  }
+
+  .sa-article :global(a) {
+    color: var(--color-terracotta);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .sa-article :global(a:hover) {
+    color: var(--color-terracotta-dark);
+  }
+
+  /* Photos. Téléphone : une par ligne, en entier.
+     Ordinateur : par deux côte à côte, ou une seule recadrée en paysage. */
+  .sa-article :global(.sa-photos) {
+    display: grid;
+    gap: 0.75rem;
+    margin: 2rem auto;
+  }
+
+  .sa-article :global(.sa-photos img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .sa-article :global(.sa-photos) {
+      margin: 2.5rem auto;
+    }
+
+    .sa-article :global(.sa-photos--1) {
+      max-width: 48rem;
+    }
+
+    .sa-article :global(.sa-photos--1 img) {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: 50% 62%;
+    }
+
+    .sa-article :global(.sa-photos--2) {
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .sa-article :global(.sa-photos--2 img) {
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+  }
+</style>

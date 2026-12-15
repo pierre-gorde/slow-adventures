@@ -4,6 +4,17 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import robotsTxt from 'astro-robots-txt';
 import netlify from '@astrojs/netlify';
+import { readdirSync, readFileSync } from 'node:fs';
+import rehypeCarnetSections from './src/lib/rehype-carnet-sections.mjs';
+
+// Blog « Carnet de route » : la page liste n'entre dans le plan du site
+// qu'à partir du premier article publié (sans `draft: true`).
+const carnetDir = new URL('./src/content/carnet/', import.meta.url);
+const carnetPublie = readdirSync(carnetDir).some(
+  (f) =>
+    f.endsWith('.md') &&
+    !/^draft:\s*true/m.test(readFileSync(new URL(f, carnetDir), 'utf-8'))
+);
 
 export default defineConfig({
   site: process.env.SITE_URL || 'https://slowadventures.fr',
@@ -24,7 +35,9 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) =>
-        !page.includes('/decouvrir') && !page.includes('/projet'),
+        !page.includes('/decouvrir') &&
+        !page.includes('/projet') &&
+        (carnetPublie || !page.includes('/carnet-de-route')),
     }),
     robotsTxt(),
   ],
@@ -34,5 +47,6 @@ export default defineConfig({
       { protocol: 'https', hostname: 'plus.unsplash.com' },
     ],
   },
+  markdown: { rehypePlugins: [rehypeCarnetSections] },
   vite: { plugins: [tailwindcss()] },
 });

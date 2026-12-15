@@ -96,6 +96,8 @@ export interface CircuitFormulaire {
   vehicules: string[];
   /** Option supplémentaire (Oui / Non), propre au circuit. */
   extra?: string;
+  /** Deuxième option supplémentaire (Oui / Non), facultative. */
+  extra2?: string;
 }
 
 export interface Circuit {
@@ -936,6 +938,10 @@ export const circuits: Circuit[] = [
         label: 'Ajoute un jour à Harlem',
         texte: 'brownstones, histoire musicale, soul food et messe gospel',
       },
+      {
+        label: 'Termine par 3 jours à Boston',
+        texte: 'une ville plus chill, pour finir en douceur avant de rentrer',
+      },
     ],
     formulaire: {
       hebergements: [
@@ -945,6 +951,7 @@ export const circuits: Circuit[] = [
       ],
       vehicules: [],
       extra: 'Ajouter un jour à Harlem',
+      extra2: 'Ajouter 3 jours à Boston',
     },
     hero: nycSkyline,
     heroAlt:

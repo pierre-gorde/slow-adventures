@@ -34,7 +34,13 @@ const now = new Date();
 const firstYear =
   now.getMonth() >= 9 ? now.getFullYear() + 1 : now.getFullYear();
 const annees = [firstYear, firstYear + 1, firstYear + 2];
-const { hebergements, vehicules, extra } = circuit.formulaire;
+const { hebergements, vehicules, extra, extra2 } = circuit.formulaire;
+// Options Oui / Non : la 1re garde les noms de champs historiques,
+// la 2e prend le suffixe -2 (déclarés aussi dans public/__forms.html).
+const extras = [
+  extra && { label: extra, suffixe: '', id: 'sa-extra-label' },
+  extra2 && { label: extra2, suffixe: '-2', id: 'sa-extra2-label' },
+].filter((e) => !!e);
 ---
 
 <section
@@ -219,28 +225,37 @@ const { hebergements, vehicules, extra } = circuit.formulaire;
       }
 
       {
-        extra && (
+        extras.map(({ label, suffixe, id }) => (
           <div class="sa-field">
-            <span class="sa-choices__label" id="sa-extra-label">
-              {extra}
+            <span class="sa-choices__label" id={id}>
+              {label}
             </span>
-            <input type="hidden" name="option-supplementaire" value={extra} />
-            <div
-              class="sa-choices"
-              role="radiogroup"
-              aria-labelledby="sa-extra-label"
-            >
+            <input
+              type="hidden"
+              name={`option-supplementaire${suffixe}`}
+              value={label}
+            />
+            <div class="sa-choices" role="radiogroup" aria-labelledby={id}>
               <label class="sa-choice">
-                <input type="radio" name="option-choisie" value="Oui" />
+                <input
+                  type="radio"
+                  name={`option-choisie${suffixe}`}
+                  value="Oui"
+                />
                 <span>Oui</span>
               </label>
               <label class="sa-choice">
-                <input type="radio" name="option-choisie" value="Non" checked />
+                <input
+                  type="radio"
+                  name={`option-choisie${suffixe}`}
+                  value="Non"
+                  checked
+                />
                 <span>Non</span>
               </label>
             </div>
           </div>
-        )
+        ))
       }
     </fieldset>
 

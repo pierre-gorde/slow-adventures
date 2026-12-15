@@ -1,5 +1,5 @@
 ---
-draft: true
+draft: false
 title: 'Voiture ou van pour un road trip aux USA ? Mon expérience'
 metaDescription: 'Voiture, van ou tente de toit ? Je te raconte mes 15 jours dans l’Ouest américain en Jeep avec tente de toit, et à qui je la conseille.'
 date: 2026-12-15

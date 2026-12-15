@@ -11,13 +11,17 @@ export const piliers: Record<Article['data']['pilier'], string> = {
 };
 
 /**
- * Articles visibles, du plus récent au plus ancien.
- * Les brouillons n'apparaissent qu'en local (npm run dev).
+ * Les brouillons s'affichent en local (npm run dev) et dans les
+ * prévisualisations Netlify des PR (CONTEXT=deploy-preview), jamais en prod.
  */
+const afficherBrouillons =
+  import.meta.env.DEV || process.env.CONTEXT === 'deploy-preview';
+
+/** Articles visibles, du plus récent au plus ancien. */
 export async function articlesVisibles(): Promise<Article[]> {
   const articles = await getCollection(
     'carnet',
-    ({ data }) => import.meta.env.DEV || !data.draft
+    ({ data }) => afficherBrouillons || !data.draft
   );
   return articles.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }

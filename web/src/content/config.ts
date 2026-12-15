@@ -25,7 +25,7 @@ const destinations = defineCollection({
 });
 
 // Blog « Carnet de route » : un fichier Markdown par article.
-// `draft: true` = visible seulement en local (npm run dev), jamais en ligne.
+// `draft: true` = visible en local et en prévisualisation de PR, jamais en ligne.
 const carnet = defineCollection({
   type: 'content',
   schema: ({ image }) =>

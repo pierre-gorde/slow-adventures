@@ -27,6 +27,11 @@ Le souvenir qui m’a le plus marquée, c’est à Zion. On avait réservé le Z
 
 ![Les falaises rouges de Zion au coucher du soleil, vues du camp](../../assets/carnet/voiture-ou-van/coucher-soleil-zion.jpg)
 
+<div class="sa-musique" data-spotify-track="1qRA5BS78u3gME0loMl9AA">
+<p class="sa-musique__phrase">Un morceau de la bande-son idéale pour ce road trip</p>
+<button type="button" class="sa-musique__play" data-cta="carnet-musique" aria-label="Écouter For What It’s Worth de Buffalo Springfield"><span class="sa-musique__icone" aria-hidden="true">▶</span><span class="sa-musique__titre"><strong>For What It’s Worth</strong><span>Buffalo Springfield</span></span></button>
+</div>
+
 ## Les étoiles à Joshua Tree
 
 Une tente de toit, c’est idéal pour regarder les étoiles. À Joshua Tree, on a vu le soleil se coucher sur les montagnes, puis le ciel s’est rempli d’étoiles. C’était fou de vivre ça.

@@ -179,6 +179,26 @@ const articleLd = {
   </main>
 </BaseLayout>
 
+<script>
+  // Musique dans un article : le lecteur Spotify ne se charge qu'au clic,
+  // rien ne part tout seul.
+  document.querySelectorAll<HTMLElement>('.sa-musique').forEach((bloc) => {
+    const piste = bloc.dataset.spotifyTrack;
+    const bouton = bloc.querySelector<HTMLButtonElement>('.sa-musique__play');
+    if (!piste || !bouton) return;
+    bouton.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://open.spotify.com/embed/track/${piste}?utm_source=generator`;
+      iframe.title = bouton.getAttribute('aria-label') ?? 'Lecteur Spotify';
+      iframe.className = 'sa-musique__lecteur';
+      iframe.height = '152';
+      iframe.allow =
+        'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+      bouton.replaceWith(iframe);
+    });
+  });
+</script>
+
 <style>
   .article-hero {
     padding-top: 6.5rem;
@@ -314,5 +334,77 @@ const articleLd = {
       aspect-ratio: 3 / 4;
       object-fit: cover;
     }
+  }
+  /* Encadré musique (bouton play, lecteur Spotify chargé au clic) */
+  .sa-article :global(.sa-musique) {
+    max-width: 28rem;
+    margin: 2rem auto 0;
+    text-align: center;
+  }
+
+  .sa-article :global(.sa-musique__phrase) {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.2rem;
+    line-height: 1.4;
+    color: var(--color-warm-gray);
+    margin-bottom: 0.9rem;
+  }
+
+  .sa-article :global(.sa-musique__play) {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 0.9rem 1.25rem;
+    border-radius: 9999px;
+    background: white;
+    border: 1px solid
+      color-mix(in srgb, var(--color-terracotta) 25%, transparent);
+    box-shadow: 0 6px 20px rgb(44 40 37 / 0.08);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+
+  .sa-article :global(.sa-musique__play:hover),
+  .sa-article :global(.sa-musique__play:focus-visible) {
+    border-color: var(--color-terracotta);
+    box-shadow: 0 8px 24px rgb(166 83 48 / 0.18);
+  }
+
+  .sa-article :global(.sa-musique__icone) {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    background: var(--color-terracotta);
+    color: white;
+    font-size: 1.1rem;
+    padding-left: 0.2rem;
+  }
+
+  .sa-article :global(.sa-musique__titre) {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-sans);
+    color: var(--color-warm-black);
+    line-height: 1.35;
+  }
+
+  .sa-article :global(.sa-musique__titre span) {
+    font-size: 0.9rem;
+    color: var(--color-warm-gray);
+  }
+
+  .sa-article :global(.sa-musique__lecteur) {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
   }
 </style>

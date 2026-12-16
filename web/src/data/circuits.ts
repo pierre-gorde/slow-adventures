@@ -1020,7 +1020,7 @@ export const circuits: Circuit[] = [
       lien: 'Voir New York Essentials',
       cible: 'new-york-essentials',
     },
-    signature: 'New York à hauteur d’enfant',
+    signature: 'Idéal avec des enfants',
     tempsForts: [
       'Musée d’histoire naturelle',
       'Central Park',

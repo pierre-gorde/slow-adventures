@@ -137,6 +137,22 @@ const tripLd = {
     <!-- GALERIE -->
     <DestinationGallery images={circuit.gallery} country={circuit.nom} />
 
+    <!-- AUTRE VERSION DU VOYAGE -->
+    {
+      circuit.variante && (
+        <p class="circuit-variante bg-creme font-sans text-center text-warm-black/80 px-6 pt-10 m-0">
+          {circuit.variante.question}{' '}
+          <a
+            href={`/circuits/${circuit.variante.cible}/`}
+            data-cta={`variante-${circuit.variante.cible}`}
+            class="text-terracotta font-semibold underline underline-offset-4 hover:text-terracotta-dark"
+          >
+            {circuit.variante.lien}&nbsp;→
+          </a>
+        </p>
+      )
+    }
+
     <!-- POURQUOI CE CIRCUIT -->
     <section
       class="bg-creme sa-section-padding"
@@ -380,6 +396,32 @@ const tripLd = {
       )
     }
 
+    <!-- ÉTÉ -->
+    {
+      circuit.ete && (
+        <section
+          class="bg-creme pb-16 md:pb-20 px-6"
+          aria-labelledby="heading-ete"
+        >
+          <div class="circuit-petit-plus max-w-3xl mx-auto">
+            <h3
+              id="heading-ete"
+              class="font-serif text-xl text-warm-black mb-3"
+            >
+              {circuit.ete.titre}
+            </h3>
+            <ul class="circuit-bloc__liste list-none p-0 m-0 space-y-2">
+              {circuit.ete.items.map((item) => (
+                <li class="font-sans text-warm-black/85 leading-relaxed">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )
+    }
+
     <!-- OPTIONS -->
     <section
       class="bg-white sa-section-padding"
@@ -443,6 +485,13 @@ const tripLd = {
         <p class="font-sans text-lg text-warm-black/85 leading-relaxed">
           {circuitPrix}
         </p>
+        {
+          circuit.prixNote && (
+            <p class="font-sans text-lg text-warm-black/85 leading-relaxed mt-4">
+              {circuit.prixNote}
+            </p>
+          )
+        }
         <div class="text-center mt-14">
           <a
             href="#je-veux-ce-voyage"

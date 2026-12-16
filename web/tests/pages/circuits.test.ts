@@ -232,6 +232,38 @@ describe('hidden circuits', () => {
   });
 });
 
+describe('New York en famille', () => {
+  const page = read('../../src/pages/circuits/[slug].astro');
+  const nyf = circuitsData.slice(
+    circuitsData.indexOf("slug: 'new-york-en-famille'"),
+    circuitsData.indexOf("slug: 'floride-everglades-keys'")
+  );
+
+  it('is a 6-day city trip with its own map and the 5 family photos', () => {
+    expect(nyf).toContain("nom: 'New York en famille'");
+    expect(nyf).toContain("duree: '6 jours'");
+    expect(nyf).toContain('carte: nyfCarte');
+    const files = circuitsData.match(
+      /circuits\/new-york-famille\/\d{2}-[a-z0-9-]+\.webp/g
+    );
+    expect(new Set(files).size).toBe(5);
+    expect(nyf).not.toMatch(/masque: true/);
+  });
+
+  it('links to New York Essentials, and Essentials links back', () => {
+    expect(nyf).toContain("cible: 'new-york-essentials'");
+    expect(circuitsData).toContain("cible: 'new-york-en-famille'");
+    expect(page).toContain('circuit.variante.cible');
+  });
+
+  it('has a summer box and a family note under the price', () => {
+    expect(nyf).toContain('Partir en juillet-août avec des enfants');
+    expect(nyf).toContain('l’âge des enfants');
+    expect(page).toContain('circuit.ete.items');
+    expect(page).toContain('circuit.prixNote');
+  });
+});
+
 describe('La grande traversée de l’Ouest', () => {
   const gt = circuitsData.slice(
     circuitsData.indexOf("slug: 'grande-traversee-ouest'"),

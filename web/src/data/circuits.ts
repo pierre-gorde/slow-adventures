@@ -47,6 +47,13 @@ import nycCentralParkElena from '../assets/images/circuits/new-york/08-central-p
 import nycTopOfTheRock from '../assets/images/circuits/new-york/09-top-of-the-rock-nuit.webp';
 import nycDumbo from '../assets/images/circuits/new-york/10-dumbo-manhattan-bridge.webp';
 
+import nyfCarte from '../assets/images/circuits/carte-new-york-en-famille.webp';
+import nyfEmpireState from '../assets/images/circuits/new-york-famille/01-empire-state-building.webp';
+import nyfLittleIsland from '../assets/images/circuits/new-york-famille/02-little-island.webp';
+import nyfBrooklynBridge from '../assets/images/circuits/new-york-famille/03-brooklyn-bridge.webp';
+import nyfTaxi from '../assets/images/circuits/new-york-famille/04-taxi-midtown.webp';
+import nyfCentralPark from '../assets/images/circuits/new-york-famille/05-central-park-neige.webp';
+
 import flCarte from '../assets/images/circuits/carte-floride-everglades-keys.webp';
 import flMiamiBeach from '../assets/images/circuits/floride/01-miami-beach-south-pointe.webp';
 import flPosteSauveteur from '../assets/images/circuits/floride/02-miami-beach-poste-sauveteur.webp';
@@ -138,7 +145,48 @@ export interface Circuit {
   conseils?: CircuitInfo[];
   /** Guide gratuit proposé dans l'encart de la fiche (voir src/data/guides.ts). */
   guide?: GuideId;
+  /** Lien vers une autre version du même voyage (ex. la version famille). */
+  variante?: { question: string; lien: string; cible: string };
+  /** Encadré « Partir en juillet-août », sous « Bon à savoir ». */
+  ete?: { titre: string; items: string[] };
+  /** Phrase ajoutée sous « Combien ça coûte ? », propre au circuit. */
+  prixNote?: string;
 }
+
+/** Parades de New York, communes aux deux circuits New York. */
+const evenementsNewYork: CircuitEvenements = {
+  titre: 'Selon la saison : les parades à ne pas manquer',
+  intro:
+    'Tomber sur une parade, c’est la cerise sur le gâteau. Si tes dates coïncident, on l’intègre au programme.',
+  lignes: [
+    {
+      nom: 'Village Halloween Parade',
+      quand: '31 octobre, en soirée',
+      ou: '6th Avenue, Greenwich Village',
+    },
+    {
+      nom: 'Macy’s Thanksgiving Day Parade',
+      quand: '4e jeudi de novembre, le matin',
+      ou: 'De Central Park West à Herald Square',
+    },
+    {
+      nom: 'Sapin du Rockefeller Center',
+      quand: 'De fin novembre à mi-janvier environ',
+      ou: 'Rockefeller Center',
+    },
+    {
+      nom: 'St. Patrick’s Day Parade',
+      quand: 'Autour du 17 mars',
+      ou: '5th Avenue',
+    },
+    {
+      nom: 'NYC Pride March',
+      quand: 'Dernier dimanche de juin',
+      ou: 'Lower Manhattan',
+    },
+  ],
+  note: 'Les dates exactes changent chaque année : je les vérifie avec toi au moment de ta demande.',
+};
 
 /** Section « Ce qui est inclus », commune à tous les circuits. */
 const circuitInclusCommun: string[] = [
@@ -673,6 +721,11 @@ export const circuits: Circuit[] = [
   {
     slug: 'new-york-essentials',
     guide: 'new-york',
+    variante: {
+      question: 'Tu pars avec des enfants ?',
+      lien: 'Voir New York en famille',
+      cible: 'new-york-en-famille',
+    },
     nom: 'New York Essentials',
     duree: '6 jours',
     trajet: 'City trip à New York',
@@ -871,39 +924,7 @@ export const circuits: Circuit[] = [
       texte:
         'Si tu peux rester une journée de plus, file à Harlem : ses rues de brownstones, son histoire musicale et ses adresses soul food. Et si tu as la chance d’y être un dimanche, assiste à une messe gospel sur place.',
     },
-    evenements: {
-      titre: 'Selon la saison : les parades à ne pas manquer',
-      intro:
-        'Tomber sur une parade, c’est la cerise sur le gâteau. Si tes dates coïncident, on l’intègre au programme.',
-      lignes: [
-        {
-          nom: 'Village Halloween Parade',
-          quand: '31 octobre, en soirée',
-          ou: '6th Avenue, Greenwich Village',
-        },
-        {
-          nom: 'Macy’s Thanksgiving Day Parade',
-          quand: '4e jeudi de novembre, le matin',
-          ou: 'De Central Park West à Herald Square',
-        },
-        {
-          nom: 'Sapin du Rockefeller Center',
-          quand: 'De fin novembre à mi-janvier environ',
-          ou: 'Rockefeller Center',
-        },
-        {
-          nom: 'St. Patrick’s Day Parade',
-          quand: 'Autour du 17 mars',
-          ou: '5th Avenue',
-        },
-        {
-          nom: 'NYC Pride March',
-          quand: 'Dernier dimanche de juin',
-          ou: 'Lower Manhattan',
-        },
-      ],
-      note: 'Les dates exactes changent chaque année : je les vérifie avec toi au moment de ta demande.',
-    },
+    evenements: evenementsNewYork,
     conseils: [
       {
         label: 'Métro',
@@ -919,6 +940,16 @@ export const circuits: Circuit[] = [
         valeur: 'L’ESTA est obligatoire.',
       },
     ],
+    ete: {
+      titre: 'Partir en juillet-août',
+      items: [
+        'Il fait chaud et humide. Garde les heures chaudes pour l’intérieur : le MoMA du jour 3 se place très bien en début d’après-midi.',
+        'Le pont de Brooklyn au lever du soleil et le ferry au coucher du soleil, c’est encore mieux l’été : tu évites la chaleur.',
+        'Kayak gratuit face à la skyline à Brooklyn Bridge Park, certains soirs de semaine et le week-end (créneaux de 20 minutes, à réserver environ 2 semaines avant).',
+        'Pas de match NBA en été (la saison va d’octobre à avril). À la place, je te conseille un match de baseball des Yankees ou des Mets.',
+        'L’été, il y a des films et des concerts gratuits en plein air dans les parcs. La programmation change chaque année, donc à vérifier selon tes dates.',
+      ],
+    },
     // Liste commune, sans la location de véhicule (pas de voiture à New York).
     inclus: circuitInclusCommun.filter(
       (item) => item !== 'La location du véhicule'
@@ -978,6 +1009,270 @@ export const circuits: Circuit[] = [
     metaTitle: 'New York Essentials — City trip de 6 jours | Slow Adventures',
     metaDescription:
       'Six jours à New York imaginés par Elena : Brooklyn Bridge au lever du soleil, friperies, ferry au coucher du soleil, jazz club et match NBA.',
+  },
+  {
+    slug: 'new-york-en-famille',
+    nom: 'New York en famille',
+    duree: '6 jours',
+    trajet: 'City trip à New York',
+    variante: {
+      question: 'Tu voyages sans enfants ?',
+      lien: 'Voir New York Essentials',
+      cible: 'new-york-essentials',
+    },
+    signature: 'New York à hauteur d’enfant',
+    tempsForts: [
+      'Musée d’histoire naturelle',
+      'Central Park',
+      'Le Roi Lion à Broadway',
+      'Empire State Building',
+    ],
+    tags: [
+      'En famille',
+      'Incontournables',
+      'Parcs et aires de jeux',
+      'Pauses l’après-midi',
+      'Rythme doux',
+    ],
+    accroche:
+      'Dinosaures au Musée d’histoire naturelle, ferry devant la Statue de la Liberté, Le Roi Lion à Broadway et New York vue d’en haut.',
+    pourquoi:
+      'New York avec des enfants, c’est possible sans courir partout. J’ai repris mon itinéraire New York Essentials et je l’ai adapté aux familles : une grosse activité le matin, une vraie pause après le déjeuner, et une fin de journée plus légère.',
+    enBref: [
+      { label: 'Durée', valeur: '6 jours' },
+      {
+        label: 'Rythme',
+        valeur:
+          'Doux : une activité principale par jour, une pause l’après-midi',
+      },
+      {
+        label: 'Ambiance',
+        valeur:
+          'Dinosaures, bateaux, parcs, gratte-ciel et lumières de Times Square',
+      },
+      {
+        label: 'Idéal pour',
+        valeur: 'Les familles avec des enfants à partir de 6 ans environ',
+      },
+      {
+        label: 'Où dormir',
+        valeur:
+          'Midtown, ou Long Island City / Jersey City pour plus de place à 4 : les chambres y sont souvent plus grandes, avec deux grands lits, et c’est à quelques minutes de Manhattan en métro ou en train PATH',
+      },
+      {
+        label: 'Quand partir',
+        valeur: 'Au printemps et à l’automne. En été, lis l’encadré plus bas',
+      },
+    ],
+    etapes: [
+      {
+        jours: 'Jour 1',
+        lieu: 'Arrivée et première vue sur la skyline',
+        texte:
+          'Installation à l’hôtel, puis balade au bord de l’eau face à Manhattan : Gantry Plaza à Long Island City ou les quais de l’Hudson à Jersey City. Dîner tôt et couché tôt pour digérer le décalage horaire.',
+      },
+      {
+        jours: 'Jour 2',
+        lieu: 'Dinosaures et Central Park',
+        texte: 'Une journée entre squelettes géants et aires de jeux.',
+        blocs: [
+          {
+            titre: 'Matin',
+            texte:
+              'Le Musée d’histoire naturelle dès l’ouverture, avant la foule : squelettes de dinosaures, baleine géante, salles sur l’espace.',
+          },
+          {
+            titre: 'Midi',
+            texte: 'Pique-nique dans Central Park, juste en face.',
+          },
+          {
+            titre: 'Après-midi',
+            texte: 'Pause.',
+          },
+          {
+            titre: 'Fin de journée',
+            texte: 'Retour au parc pour les aires de jeux et le carrousel.',
+          },
+        ],
+      },
+      {
+        jours: 'Jour 3',
+        lieu: 'La Statue de la Liberté et Times Square',
+        texte: 'Un bateau le matin, les lumières de Broadway le soir.',
+        blocs: [
+          {
+            titre: 'Matin',
+            texte:
+              'Le ferry de Staten Island : gratuit, et il passe devant la Statue de la Liberté. Retour par Battery Park.',
+          },
+          {
+            titre: 'Après-midi',
+            texte: 'Pause.',
+          },
+          {
+            titre: 'Le soir',
+            texte:
+              'Times Square à la tombée de la nuit, puis Le Roi Lion à Broadway.',
+          },
+        ],
+        conseil:
+          'Le Roi Lion, c’est le spectacle que je conseille avec des enfants : il est très visuel et on suit l’histoire même sans parler anglais.',
+      },
+      {
+        jours: 'Jour 4',
+        lieu: 'Brooklyn',
+        texte:
+          'Le pont le plus célèbre de New York, puis un grand parc au bord de l’eau.',
+        blocs: [
+          {
+            titre: 'Matin',
+            items: [
+              'Traversée du pont de Brooklyn à pied',
+              'DUMBO et sa vue sur le Manhattan Bridge',
+              'Brooklyn Bridge Park : aires de jeux au bord de l’eau (ouvertes jusqu’au coucher du soleil, donc à faire avant la pause en hiver), carrousel, glace',
+              'L’été, certains jours, on peut aussi faire du kayak gratuitement face à la skyline',
+            ],
+          },
+          {
+            titre: 'Après-midi',
+            texte: 'Pause.',
+          },
+          {
+            titre: 'Fin de journée',
+            texte: 'Retour en NYC Ferry.',
+          },
+        ],
+      },
+      {
+        jours: 'Jour 5',
+        lieu: 'Little Island et Empire State Building',
+        texte: 'Un parc sur pilotis le matin, New York vue d’en haut le soir.',
+        blocs: [
+          {
+            titre: 'Matin',
+            items: [
+              'Un bout de la High Line',
+              'Little Island, le parc sur pilotis au-dessus de l’Hudson',
+              'Déjeuner à Chelsea Market, où chacun trouve ce qu’il veut manger',
+            ],
+          },
+          {
+            titre: 'Après-midi libre, quelques idées',
+            items: [
+              'East Village : une balade courte jusqu’à Tompkins Square Park et son aire de jeux, avec un goûter en route',
+              'Greenwich Village : Washington Square Park, ses musiciens de rue et son aire de jeux',
+              'Ou tout simplement du repos à l’hôtel',
+            ],
+          },
+          {
+            titre: 'Fin de journée',
+            texte:
+              'Montée à l’Empire State Building pour voir New York d’en haut. Au coucher du soleil si les enfants tiennent le coup, un peu plus tôt sinon.',
+          },
+        ],
+      },
+      {
+        jours: 'Jour 6',
+        lieu: 'Départ',
+        texte: 'Check-out et route vers l’aéroport.',
+      },
+    ],
+    petitPlus: {
+      titre: 'Bonus : une journée à Coney Island',
+      texte:
+        'L’été, la plage, la promenade en bois et les manèges, au bout de la ligne de métro. Hors saison, une bonne partie des attractions est fermée : je te conseille plutôt l’aquarium de New York, juste à côté.',
+    },
+    evenements: evenementsNewYork,
+    conseils: [
+      {
+        label: 'Métro',
+        valeur:
+          'Paie directement en sans contact (carte bancaire ou téléphone) avec le système OMNY. Les enfants de moins de 112 cm voyagent gratuitement avec un adulte qui paie son trajet.',
+      },
+      {
+        label: 'Empire State Building',
+        valeur:
+          'Mieux vaut réserver un créneau à l’avance, surtout pour le coucher du soleil.',
+      },
+      {
+        label: 'Pourboire',
+        valeur: 'Environ 18 à 20 % au restaurant, c’est la norme là-bas.',
+      },
+      {
+        label: 'Formalités',
+        valeur:
+          'L’ESTA est obligatoire pour chaque voyageur, enfants et bébés compris, avec son propre passeport.',
+      },
+    ],
+    ete: {
+      titre: 'Partir en juillet-août avec des enfants',
+      items: [
+        'Il fait chaud et humide. On sort le matin et en fin de journée, et on garde les heures chaudes pour l’intérieur.',
+        'Beaucoup d’aires de jeux ont des jeux d’eau l’été, comme le Water Lab à Brooklyn Bridge Park : prévois un maillot dans le sac.',
+        'Kayak gratuit à Brooklyn Bridge Park certains soirs de semaine et le week-end, en kayak double, un parent avec un enfant. Les créneaux sont courts (20 minutes) et se réservent environ 2 semaines avant. Si tu loges à Long Island City, il y a aussi des sessions gratuites certains week-ends à Hallets Cove, tout près.',
+        'Gourde et casquette obligatoires, surtout sur le ferry et la High Line.',
+      ],
+    },
+    // Liste commune, sans la location de véhicule (pas de voiture à New York).
+    inclus: circuitInclusCommun.filter(
+      (item) => item !== 'La location du véhicule'
+    ),
+    prixNote:
+      'Le devis tient compte de la composition de ta famille et de l’âge des enfants.',
+    options: [
+      {
+        label: 'Hôtel',
+        texte:
+          'à Midtown, du simple et bien placé au haut de gamme, selon ton budget. On peut aussi voir pour Long Island City (Queens) ou Jersey City',
+      },
+      {
+        label: 'Top of the Rock',
+        texte:
+          'à la place de l’Empire State Building, avec la vue sur l’Empire State et sur Central Park',
+      },
+      {
+        label: 'Débarque sur Liberty Island',
+        texte:
+          'avec le ferry officiel, à la place du ferry gratuit de Staten Island',
+      },
+      {
+        label: 'Ajoute une journée à Coney Island',
+        texte: 'ou à l’aquarium de New York hors saison',
+      },
+      {
+        label: 'Rallonge ton voyage',
+        texte: 'de quelques jours',
+      },
+    ],
+    formulaire: {
+      hebergements: [
+        'Hôtel simple et bien placé',
+        'Hôtel de charme',
+        'Hôtel haut de gamme',
+      ],
+      vehicules: [],
+      extra: 'Ajouter une journée à Coney Island (ou à l’aquarium)',
+    },
+    hero: nyfEmpireState,
+    heroAlt:
+      'L’Empire State Building et les toits de Manhattan au coucher du soleil, vus depuis l’Hudson',
+    heroPosition: 'center 40%',
+    carte: nyfCarte,
+    carteAlt:
+      'Carte du circuit New York en famille : Musée d’histoire naturelle, Central Park, Times Square, Empire State Building, High Line, Little Island, Statue de la Liberté, Brooklyn Bridge, Brooklyn Bridge Park',
+    slide: nyfEmpireState,
+    slideAlt:
+      'L’Empire State Building et les toits de Manhattan au coucher du soleil, vus depuis l’Hudson',
+    gallery: [
+      nyfEmpireState,
+      nyfLittleIsland,
+      nyfBrooklynBridge,
+      nyfTaxi,
+      nyfCentralPark,
+    ],
+    metaTitle: 'New York en famille — City trip de 6 jours | Slow Adventures',
+    metaDescription:
+      'Six jours à New York avec des enfants, imaginés par Elena : Musée d’histoire naturelle, Central Park, ferry devant la Statue de la Liberté, Le Roi Lion et l’Empire State Building, avec une pause chaque après-midi.',
   },
   {
     slug: 'floride-everglades-keys',

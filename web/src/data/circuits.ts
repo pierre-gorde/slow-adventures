@@ -213,13 +213,13 @@ export const circuits: Circuit[] = [
     accroche:
       'Grand Canyon, Zion, Bryce, Death Valley… L’Ouest américain dans ce qu’il a de plus spectaculaire, à ton rythme.',
     pourquoi:
-      'L’Ouest américain dans ce qu’il a de plus spectaculaire, en une boucle pensée pour en profiter vraiment. On part des palmiers de Los Angeles pour traverser les déserts de Californie, on rejoint les roches rouges de l’Arizona et le vertige du Grand Canyon, puis les canyons sculptés de l’Utah. Deux jours entre les néons de Las Vegas et les roches rouges du Nevada, une dernière nuit au cœur de la Vallée de la Mort, et retour au Pacifique. Deux semaines de paysages qui semblent venir d’une autre planète, sans jamais avoir l’impression de courir.',
+      'L’Ouest américain dans ce qu’il a de plus spectaculaire, en une boucle pensée pour en profiter vraiment. On part des palmiers de Los Angeles pour traverser les déserts de Californie, on rejoint les roches rouges de l’Arizona, le vertige du Grand Canyon et les buttes de Monument Valley, puis les canyons sculptés de l’Utah. Deux jours entre les néons de Las Vegas et les roches rouges du Nevada, une dernière nuit au cœur de la Vallée de la Mort, et retour au Pacifique. Deux semaines de paysages qui semblent venir d’une autre planète, sans jamais avoir l’impression de courir.',
     enBref: [
       { label: 'Durée', valeur: '2 semaines, en boucle depuis Los Angeles' },
       {
         label: 'Rythme',
         valeur:
-          'Équilibré\u00a0: une à deux nuits par étape, jamais plus de 4\u00a0h\u00a030 de route dans la journée',
+          'Équilibré\u00a0: une à deux nuits par étape, jamais plus de 5\u00a0h de route dans la journée',
       },
       {
         label: 'Ambiance',
@@ -264,16 +264,23 @@ export const circuits: Circuit[] = [
           'Des randonnées au milieu des roches rouges, une petite ville à l’énergie unique et des couchers de soleil incandescents.',
       },
       {
-        jours: 'Jours 6 et 7',
+        jours: 'Jour 6',
         lieu: 'Grand Canyon',
         route: 'environ 2 h de route',
         texte:
-          'Deux jours sur la rive sud pour vivre le canyon à différentes heures, du lever du soleil aux sentiers qui plongent dans la roche.',
+          'Une journée sur la rive sud pour vivre le canyon du coucher au lever du soleil, et marcher sur les sentiers qui plongent dans la roche.',
+      },
+      {
+        jours: 'Jour 7',
+        lieu: 'Monument Valley',
+        route: 'environ 3 h de route',
+        texte:
+          'Les buttes rouges des westerns, sur la terre de la nation navajo : la piste qui serpente entre les géants de pierre, puis le coucher du soleil sur la vallée.',
       },
       {
         jours: 'Jours 8 et 9',
         lieu: 'Page',
-        route: 'environ 2 h 30 de route',
+        route: 'environ 2 h de route',
         texte:
           'Antelope Canyon et ses jeux de lumière, Horseshoe Bend et les eaux bleues du lac Powell.',
       },
@@ -371,7 +378,7 @@ export const circuits: Circuit[] = [
     gallery: [wc1, wc2, wc3, wc4, wc5, wc6, wc7],
     carte: parcsCarte,
     carteAlt:
-      'Carte du circuit Les parcs nationaux US : Los Angeles, Joshua Tree, Sedona, Grand Canyon, Page, Bryce Canyon, Zion, Las Vegas, Death Valley, retour à Los Angeles',
+      'Carte du circuit Les parcs nationaux US : Los Angeles, Joshua Tree, Sedona, Grand Canyon, Monument Valley, Page, Bryce Canyon, Zion, Las Vegas, Death Valley, retour à Los Angeles',
     metaTitle:
       'Les parcs nationaux US — Circuit de 2 semaines | Slow Adventures',
     metaDescription:

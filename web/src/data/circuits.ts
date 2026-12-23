@@ -32,7 +32,6 @@ import gtArches from '../assets/images/circuits/grande-traversee/01-arches-delic
 import gtBison from '../assets/images/circuits/grande-traversee/02-yellowstone-bison.webp';
 import gtPrismatic from '../assets/images/circuits/grande-traversee/03-yellowstone-grand-prismatic.webp';
 import gtFalls from '../assets/images/circuits/grande-traversee/04-yellowstone-lower-falls.webp';
-import gtBonneville from '../assets/images/circuits/grande-traversee/05-bonneville-salt-flats.webp';
 import gtSanFrancisco from '../assets/images/circuits/grande-traversee/06-san-francisco-cable-car.webp';
 
 import nycCoucherSoleil from '../assets/images/circuits/new-york/01-coucher-soleil-hudson.webp';
@@ -524,9 +523,9 @@ export const circuits: Circuit[] = [
     guide: 'ouest',
     nom: 'La grande traversée de l’Ouest',
     duree: '3 semaines',
-    trajet: 'Glacier → San Francisco',
-    signature: 'Montagnes, geysers et faune sauvage, du nord au sud de l’Ouest',
-    tempsForts: ['Yellowstone', 'Grand Teton', 'Arches', 'Yosemite'],
+    trajet: 'Salt Lake City → San\u00a0Francisco',
+    signature: 'Montagnes, geysers, canyons et séquoias géants, d’est en ouest',
+    tempsForts: ['Grand Teton', 'Yellowstone', 'Arches', 'Yosemite'],
     tags: [
       'Grands espaces',
       'Road trip',
@@ -535,11 +534,14 @@ export const circuits: Circuit[] = [
       'Rythme équilibré',
     ],
     accroche:
-      'Des portes des Rocheuses à la baie de San Francisco, à travers le Montana et le Wyoming, là où l’on croise plus de bisons que de voitures.',
+      'Du Wyoming, là où l’on croise plus de bisons que de voitures, à la baie de San Francisco, à travers les canyons de l’Utah et les déserts du Nevada.',
     pourquoi:
-      'Trois semaines pour traverser l’Ouest américain du nord au sud, loin des itinéraires classiques. On commence par les sommets de Glacier, puis viennent les grands parcs du Wyoming\u00a0: Yellowstone et ses vallées peuplées de bisons, et les montagnes de Grand Teton. Cap ensuite sur l’Utah, entre Salt Lake City et les arches de pierre rouge de Moab, avant de filer à travers le désert blanc de Bonneville jusqu’au lac Tahoe, à Mono Lake et dans les falaises de Yosemite. Les séquoias géants, puis San Francisco pour finir en beauté. Un road trip pour ceux qui rêvent de grands espaces, de faune sauvage et de routes infinies.',
+      'Trois semaines pour traverser l’Ouest américain, de Salt Lake City à San Francisco, loin des itinéraires classiques. On commence par les grands parcs du Wyoming\u00a0: les montagnes de Grand Teton, puis Yellowstone, ses geysers et ses vallées peuplées de bisons. Cap ensuite sur l’Utah et les roches rouges de Moab, entre Canyonlands et Arches, avant de filer à travers le désert du Nevada et le parc de Great Basin, jusqu’à Mono Lake et aux falaises de Yosemite. Les séquoias géants, puis San Francisco pour finir en beauté. Un road trip pour ceux qui rêvent de grands espaces, de faune sauvage et de routes infinies.',
     enBref: [
-      { label: 'Durée', valeur: '3 semaines, de Glacier à San Francisco' },
+      {
+        label: 'Durée',
+        valeur: '3 semaines, de Salt Lake City à San Francisco',
+      },
       {
         label: 'Rythme',
         valeur:
@@ -548,7 +550,7 @@ export const circuits: Circuit[] = [
       {
         label: 'Ambiance',
         valeur:
-          'Road trip nature, des montagnes du Montana à la baie de San Francisco, entre parcs mythiques, faune sauvage et déserts',
+          'Road trip nature, des montagnes du Wyoming à la baie de San Francisco, entre parcs mythiques, faune sauvage et déserts',
       },
       {
         label: 'Idéal pour',
@@ -563,89 +565,75 @@ export const circuits: Circuit[] = [
       {
         label: 'Quand partir',
         valeur:
-          'De juin à septembre\u00a0: c’est la période où le Tioga Pass, l’entrée de Yosemite côté Mono Lake, et la grande route de Glacier sont ouverts',
+          'De juin à septembre\u00a0: c’est la période où le Tioga Pass, l’entrée de Yosemite côté Mono Lake, est ouvert',
       },
     ],
     etapes: [
       {
         jours: 'Jour 1',
-        lieu: 'Kalispell ou Bozeman',
-        texte:
-          'Arrivée à Kalispell ou Bozeman, selon les disponibilités de location, prise du véhicule et première nuit sur place.',
+        lieu: 'Salt Lake City',
+        texte: 'Arrivée, prise du véhicule et première nuit sur place.',
       },
       {
-        jours: 'Jours 2 et 3',
-        lieu: 'Glacier',
-        route:
-          'environ 45\u00a0min de route depuis Kalispell, 5\u00a0h\u00a015 depuis Bozeman',
-        texte:
-          'Des sommets découpés, des lacs glaciaires et l’un des plus beaux coins de l’Ouest pour observer les ours.',
-      },
-      {
-        jours: 'Jours 4 à 6',
-        lieu: 'Yellowstone',
-        route: 'environ 5\u00a0h\u00a030 de route',
-        texte:
-          'On entre par le nord pour commencer par Lamar Valley et ses troupeaux de bisons, puis Hayden Valley, l’autre grand spot pour les observer.',
-      },
-      {
-        jours: 'Jours 7 à 9',
+        jours: 'Jours 2 à 4',
         lieu: 'Grand Teton',
+        route: 'environ 5\u00a0h de route',
+        texte:
+          'Les élans d’Oxbow Bend au lever du soleil, Jenny Lake, avec Hidden Falls et Inspiration Point, et les granges de Mormon Row. Puis l’ambiance western de Jackson.',
+      },
+      {
+        jours: 'Jours 5 à 7',
+        lieu: 'Yellowstone',
         route: 'environ 2\u00a0h\u00a030 de route',
         texte:
-          'Les bisons à Antelope Flats Road et Mormon Row, les ours à Oxbow Bend, Pilgrim Creek et sur la route de Signal Mountain. Jenny Lake, avec Inspiration Point et Hidden Falls, puis l’ambiance western de Jackson Hole.',
+          'Old Faithful, Grand Prismatic vu d’en haut et le Grand Canyon de Yellowstone depuis Artist Point. Et pour la faune, Lamar Valley à l’aube et Hayden Valley en fin de journée\u00a0: des bisons, des ours et peut-être des loups.',
       },
       {
-        jours: 'Jours 10 et 11',
-        lieu: 'Salt Lake City',
-        route: 'environ 5\u00a0h de route',
-        texte: 'Deux jours en ville pour souffler après les grands parcs.',
-      },
-      {
-        jours: 'Jour 12',
-        lieu: 'Arches',
-        route: 'environ 3\u00a0h\u00a030 de route',
-        texte:
-          'Direction Arches et ses arches de pierre rouge, puis nuit à Moab.',
-      },
-      {
-        jours: 'Jour 13',
+        jours: 'Jour 8',
         lieu: 'Retour à Salt Lake City',
-        route: 'environ 3\u00a0h\u00a030 de route',
+        route: 'environ 5\u00a0h\u00a030 de route',
+        texte: 'Une nuit en ville pour souffler après les grands parcs.',
+      },
+      {
+        jours: 'Jours 9 à 11',
+        lieu: 'Moab, Canyonlands et Arches',
+        route: 'environ 3\u00a0h\u00a045 de route',
         texte:
-          'Une journée à ton rythme\u00a0: repos et balade à Salt Lake City, ou détour par Antelope Island et ses bisons.',
-        conseil:
-          'Si tu en as l’énergie, retourne à Arches au lever du soleil avant de reprendre la route\u00a0: c’est magique.',
+          'Dead Horse Point au coucher du soleil, une journée à Canyonlands qui commence par Mesa Arch au lever du soleil, puis une journée à Arches, jusqu’au coucher du soleil sur Delicate Arch.',
+      },
+      {
+        jours: 'Jours 12 et 13',
+        lieu: 'Ely et Great Basin',
+        route:
+          'environ 6\u00a0h de route, une heure gagnée avec le fuseau horaire',
+        texte:
+          'Le Nevada loin des foules\u00a0: la route panoramique de Wheeler Peak, les grottes de Lehman, à réserver, et un ciel étoilé exceptionnel.',
       },
       {
         jours: 'Jour 14',
-        lieu: 'Bonneville Salt Flats et Winnemucca',
-        route: 'environ 5\u00a0h de route',
+        lieu: 'Lee Vining et Mono Lake',
+        route: 'environ 5\u00a0h\u00a030 de route',
         texte:
-          'Une vraie journée de route\u00a0: l’immensité blanche des Bonneville Salt Flats, puis la traversée du Nevada jusqu’à Winnemucca, où l’on passe la nuit.',
+          'Les étranges colonnes de calcaire de South Tufa, au bord de Mono Lake, puis une pause dans les sources chaudes de Travertine Hot Springs.',
+        conseil:
+          'Fais le plein à Ely, puis à Tonopah\u00a0: les stations sont rares sur cette route.',
       },
       {
-        jours: 'Jour 15',
-        lieu: 'Lake Tahoe et Mono Lake',
-        route: 'environ 5\u00a0h de route',
-        texte:
-          'Le bleu du lac Tahoe, une pause dans les sources chaudes de Travertine Hot Springs, puis Lee Vining, au bord de Mono Lake, pour la nuit.',
-      },
-      {
-        jours: 'Jours 16 et 17',
+        jours: 'Jours 15 et 16',
         lieu: 'Yosemite',
+        route: 'environ 2\u00a0h de route',
         texte:
-          'On entre par le Tioga Pass, l’une des plus belles routes de montagne de Californie. Deux jours entre falaises de granit, cascades et randonnées.',
+          'On entre par le Tioga Pass, l’une des plus belles routes de montagne de Californie. Deux jours entre falaises de granit, cascades et randonnées, avec le coucher du soleil à Glacier Point.',
       },
       {
-        jours: 'Jours 18 et 19',
+        jours: 'Jours 17 et 18',
         lieu: 'Sequoia',
-        route: 'environ 3\u00a0h\u00a030 de route',
+        route: 'environ 4\u00a0h de route',
         texte:
-          'Les séquoias géants, et les ours, surtout du côté de Crescent Meadow.',
+          'Les séquoias géants, dont le General Sherman, la vue depuis Moro Rock, et les ours, surtout du côté de Crescent Meadow.',
       },
       {
-        jours: 'Jours 20 à 22',
+        jours: 'Jours 19 à 21',
         lieu: 'San Francisco',
         route: 'environ 4\u00a0h\u00a030 de route',
         texte:
@@ -653,9 +641,9 @@ export const circuits: Circuit[] = [
       },
     ],
     petitPlus: {
-      titre: 'Le petit plus\u00a0: une nuit au bord du lac Tahoe',
+      titre: 'Le petit plus\u00a0: une nuit de plus à Yellowstone',
       texte:
-        'Ajoute une nuit à Lake Tahoe pour couper la route du jour 15\u00a0: le temps de vraiment profiter du lac, puis Travertine Hot Springs et Mono Lake le lendemain.',
+        'Ajoute une nuit à Yellowstone\u00a0: plus de temps pour les geysers et la faune, et une route plus douce vers Salt Lake City.',
     },
     conseils: [
       {
@@ -665,12 +653,12 @@ export const circuits: Circuit[] = [
       {
         label: 'Faune',
         valeur:
-          'Garde tes distances\u00a0: au moins 25 mètres avec les bisons et 100 mètres avec les ours. Pour randonner à Glacier, Yellowstone et Grand Teton, un spray anti-ours est vivement conseillé.',
+          'Garde tes distances\u00a0: au moins 25 mètres avec les bisons et 100 mètres avec les ours. Pour randonner à Grand Teton et Yellowstone, un spray anti-ours est vivement conseillé.',
       },
       {
         label: 'Météo',
         valeur:
-          'Même en été, les matinées et les soirées sont fraîches à Glacier, Yellowstone et Grand Teton\u00a0: prévois une polaire.',
+          'Même en été, les matinées et les soirées sont fraîches à Grand Teton et Yellowstone\u00a0: prévois une polaire.',
       },
       {
         label: 'Réseau',
@@ -701,7 +689,7 @@ export const circuits: Circuit[] = [
         'Un mélange',
       ],
       vehicules: ['SUV', 'Van aménagé', 'Tente de toit', 'Camping-car'],
-      extra: 'Ajouter une nuit à Lake Tahoe',
+      extra: 'Ajouter une nuit à Yellowstone',
     },
     hero: gtArches,
     heroAlt:
@@ -710,21 +698,14 @@ export const circuits: Circuit[] = [
     slide: gtBison,
     slideAlt:
       'Un bison dans les prairies dorées de Yellowstone, au bord de la rivière',
-    gallery: [
-      gtBison,
-      gtPrismatic,
-      gtFalls,
-      gtArches,
-      gtBonneville,
-      gtSanFrancisco,
-    ],
+    gallery: [gtBison, gtPrismatic, gtFalls, gtArches, gtSanFrancisco],
     carte: gtCarte,
     carteAlt:
-      'Carte du circuit La grande traversée de l’Ouest : Glacier, Yellowstone, Grand Teton, Salt Lake City, Arches, Bonneville Salt Flats, Winnemucca, Lake Tahoe, Mono Lake, Yosemite, Sequoia, San Francisco',
+      'Carte du circuit La grande traversée de l’Ouest : Salt Lake City, Grand Teton, Yellowstone, retour à Salt Lake City, Moab, Ely, Lee Vining, Yosemite, Sequoia, San Francisco',
     metaTitle:
       'La grande traversée de l’Ouest — Road trip de 3 semaines | Slow Adventures',
     metaDescription:
-      'Trois semaines de Glacier à San Francisco, imaginées par Elena\u00a0: Yellowstone, Grand Teton, Arches, Yosemite et les séquoias géants.',
+      'Trois semaines de Salt Lake City à San Francisco, imaginées par Elena\u00a0: Grand Teton, Yellowstone, Arches, Yosemite et les séquoias géants.',
   },
   {
     slug: 'new-york-essentials',

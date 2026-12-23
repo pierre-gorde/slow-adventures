@@ -270,12 +270,18 @@ describe('La grande traversée de l’Ouest', () => {
     circuitsData.indexOf("slug: 'new-york-essentials'")
   );
 
-  it('is a 3-week road trip from Calgary to San Francisco', () => {
+  it('is a 3-week road trip from Glacier to San Francisco', () => {
     expect(gt).toContain("nom: 'La grande traversée de l’Ouest'");
     expect(gt).toContain("duree: '3 semaines'");
-    expect(gt).toContain("trajet: 'Calgary → San Francisco'");
+    expect(gt).toContain("trajet: 'Glacier → San Francisco'");
     expect(gt).toContain('carte: gtCarte');
     expect(gt).not.toMatch(/masque: true/);
+  });
+
+  it('arrives in Kalispell or Bozeman, never in Calgary', () => {
+    expect(gt).toContain("lieu: 'Kalispell ou Bozeman'");
+    expect(gt).toContain('selon les disponibilités de location');
+    expect(gt).not.toMatch(/Calgary|\bAVE\b/);
   });
 
   it('keeps Arches as a suggestion on day 13 and never says Jeep', () => {

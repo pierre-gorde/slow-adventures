@@ -524,7 +524,7 @@ export const circuits: Circuit[] = [
     guide: 'ouest',
     nom: 'La grande traversée de l’Ouest',
     duree: '3 semaines',
-    trajet: 'Calgary → San Francisco',
+    trajet: 'Glacier → San Francisco',
     signature: 'Montagnes, geysers et faune sauvage, du nord au sud de l’Ouest',
     tempsForts: ['Yellowstone', 'Grand Teton', 'Arches', 'Yosemite'],
     tags: [
@@ -537,9 +537,9 @@ export const circuits: Circuit[] = [
     accroche:
       'Des portes des Rocheuses à la baie de San Francisco, à travers le Montana et le Wyoming, là où l’on croise plus de bisons que de voitures.',
     pourquoi:
-      'Trois semaines pour traverser l’Ouest américain du nord au sud, loin des itinéraires classiques. On part de Calgary pour rejoindre les sommets de Glacier, puis les grands parcs du Wyoming\u00a0: Yellowstone et ses vallées peuplées de bisons, et les montagnes de Grand Teton. Cap ensuite sur l’Utah, entre Salt Lake City et les arches de pierre rouge de Moab, avant de filer à travers le désert blanc de Bonneville jusqu’au lac Tahoe, à Mono Lake et dans les falaises de Yosemite. Les séquoias géants, puis San Francisco pour finir en beauté. Un road trip pour ceux qui rêvent de grands espaces, de faune sauvage et de routes infinies.',
+      'Trois semaines pour traverser l’Ouest américain du nord au sud, loin des itinéraires classiques. On commence par les sommets de Glacier, puis viennent les grands parcs du Wyoming\u00a0: Yellowstone et ses vallées peuplées de bisons, et les montagnes de Grand Teton. Cap ensuite sur l’Utah, entre Salt Lake City et les arches de pierre rouge de Moab, avant de filer à travers le désert blanc de Bonneville jusqu’au lac Tahoe, à Mono Lake et dans les falaises de Yosemite. Les séquoias géants, puis San Francisco pour finir en beauté. Un road trip pour ceux qui rêvent de grands espaces, de faune sauvage et de routes infinies.',
     enBref: [
-      { label: 'Durée', valeur: '3 semaines, de Calgary à San Francisco' },
+      { label: 'Durée', valeur: '3 semaines, de Glacier à San Francisco' },
       {
         label: 'Rythme',
         valeur:
@@ -569,13 +569,15 @@ export const circuits: Circuit[] = [
     etapes: [
       {
         jours: 'Jour 1',
-        lieu: 'Calgary',
-        texte: 'Arrivée, prise du véhicule et première nuit sur place.',
+        lieu: 'Kalispell ou Bozeman',
+        texte:
+          'Arrivée à Kalispell ou Bozeman, selon les disponibilités de location, prise du véhicule et première nuit sur place.',
       },
       {
         jours: 'Jours 2 et 3',
         lieu: 'Glacier',
-        route: 'environ 3\u00a0h\u00a030 de route',
+        route:
+          'environ 45\u00a0min de route depuis Kalispell, 5\u00a0h\u00a015 depuis Bozeman',
         texte:
           'Des sommets découpés, des lacs glaciaires et l’un des plus beaux coins de l’Ouest pour observer les ours.',
       },
@@ -658,8 +660,7 @@ export const circuits: Circuit[] = [
     conseils: [
       {
         label: 'Formalités',
-        valeur:
-          'L’ESTA est obligatoire pour les États-Unis, et une AVE (autorisation de voyage électronique) pour l’arrivée à Calgary.',
+        valeur: 'L’ESTA est obligatoire.',
       },
       {
         label: 'Faune',
@@ -719,11 +720,11 @@ export const circuits: Circuit[] = [
     ],
     carte: gtCarte,
     carteAlt:
-      'Carte du circuit La grande traversée de l’Ouest : Calgary, Glacier, Yellowstone, Grand Teton, Salt Lake City, Arches, Bonneville Salt Flats, Winnemucca, Lake Tahoe, Mono Lake, Yosemite, Sequoia, San Francisco',
+      'Carte du circuit La grande traversée de l’Ouest : Glacier, Yellowstone, Grand Teton, Salt Lake City, Arches, Bonneville Salt Flats, Winnemucca, Lake Tahoe, Mono Lake, Yosemite, Sequoia, San Francisco',
     metaTitle:
       'La grande traversée de l’Ouest — Road trip de 3 semaines | Slow Adventures',
     metaDescription:
-      'Trois semaines de Calgary à San Francisco, imaginées par Elena\u00a0: Glacier, Yellowstone, Grand Teton, Arches, Yosemite et les séquoias géants.',
+      'Trois semaines de Glacier à San Francisco, imaginées par Elena\u00a0: Yellowstone, Grand Teton, Arches, Yosemite et les séquoias géants.',
   },
   {
     slug: 'new-york-essentials',

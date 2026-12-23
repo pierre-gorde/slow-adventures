@@ -270,31 +270,36 @@ describe('La grande traversée de l’Ouest', () => {
     circuitsData.indexOf("slug: 'new-york-essentials'")
   );
 
-  it('is a 3-week road trip from Glacier to San Francisco', () => {
+  it('is a 3-week road trip from Salt Lake City to San Francisco', () => {
     expect(gt).toContain("nom: 'La grande traversée de l’Ouest'");
     expect(gt).toContain("duree: '3 semaines'");
-    expect(gt).toContain("trajet: 'Glacier → San Francisco'");
+    expect(gt).toContain("trajet: 'Salt Lake City → San\\u00a0Francisco'");
     expect(gt).toContain('carte: gtCarte');
     expect(gt).not.toMatch(/masque: true/);
   });
 
-  it('arrives in Kalispell or Bozeman, never in Calgary', () => {
-    expect(gt).toContain("lieu: 'Kalispell ou Bozeman'");
-    expect(gt).toContain('selon les disponibilités de location');
-    expect(gt).not.toMatch(/Calgary|\bAVE\b/);
+  it('covers 21 days in 10 steps, starting and picking up the car in Salt Lake City', () => {
+    const etapes = gt.slice(gt.indexOf('etapes:'), gt.indexOf('petitPlus:'));
+    expect((etapes.match(/jours: '/g) ?? []).length).toBe(10);
+    expect(etapes).toMatch(
+      /jours: 'Jour 1',\s*lieu: 'Salt Lake City',\s*texte: 'Arrivée, prise du véhicule/
+    );
+    expect(etapes).toMatch(/jours: 'Jours 19 à 21',\s*lieu: 'San Francisco'/);
   });
 
-  it('keeps Arches as a suggestion on day 13 and never says Jeep', () => {
-    expect(gt).toMatch(
-      /Retour à Salt Lake City[\s\S]*?conseil:[\s\S]*?Arches au lever du soleil/
+  it('no longer mentions the former route', () => {
+    expect(gt).not.toMatch(
+      /Glacier(?! Point)|Calgary|Kalispell|Bozeman|Montana|Bonneville|Winnemucca|Tahoe/
     );
+  });
+
+  it('never says Jeep', () => {
     expect(gt).not.toMatch(/jeep/i);
   });
 
-  it('offers an extra night at Lake Tahoe as "Le petit plus"', () => {
-    expect(gt).toContain('Le petit plus');
-    expect(gt).toContain('une nuit au bord du lac Tahoe');
-    expect(gt).toContain("extra: 'Ajouter une nuit à Lake Tahoe'");
+  it('offers an extra night at Yellowstone as "Le petit plus"', () => {
+    expect(gt).toContain('une nuit de plus à Yellowstone');
+    expect(gt).toContain("extra: 'Ajouter une nuit à Yellowstone'");
   });
 
   it('says when to go (June to September)', () => {

@@ -6,7 +6,9 @@ date: 2026-12-15
 cover: ../../assets/carnet/voiture-ou-van/jeep-tente-de-toit.jpg
 coverAlt: 'Elena dans la tente de toit de sa Jeep, dans le désert de l’Ouest américain'
 pilier: ouest
-circuit: parcs-nationaux-us
+circuit:
+  - parcs-nationaux-us
+  - grande-traversee-ouest
 ---
 
 Voiture ou van pour ton road trip aux USA ? Moi, je n’ai pris ni l’un ni l’autre : j’ai craqué pour une Jeep avec une tente sur le toit. C’était une vraie première. 15 jours en boucle au départ de Los Angeles, avec Indie Campers, et je les reprendrai pour chaque road trip.

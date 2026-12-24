@@ -1,0 +1,79 @@
+---
+/**
+ * Carte d'un article du blog « Carnet de route » : photo pleine, titre en
+ * blanc sur la photo. Utilisée sur la page liste et dans « À lire aussi ».
+ */
+import { Image } from 'astro:assets';
+import {
+  articleHref,
+  formatDate,
+  tempsDeLecture,
+  type Article,
+} from '../data/carnet';
+
+interface Props {
+  article: Article;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { article, headingLevel = 'h2' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<a
+  href={articleHref(article)}
+  data-cta="carte-article"
+  class="carnet-card group relative block aspect-[3/4] overflow-hidden rounded-3xl bg-warm-black shadow-sm motion-safe:transition-shadow hover:shadow-xl"
+>
+  <Image
+    src={article.data.cover}
+    alt={article.data.coverAlt}
+    widths={[480, 800]}
+    sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 92vw"
+    loading="lazy"
+    decoding="async"
+    class="absolute inset-0 w-full h-full object-cover object-[50%_40%] motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-[1.03]"
+  />
+  <span class="carnet-card__ombre" aria-hidden="true"></span>
+  <span
+    class="absolute top-5 left-5 z-10 font-sans text-xs uppercase tracking-[0.2em] text-white"
+  >
+    Carnet de route
+  </span>
+  {
+    article.data.draft && (
+      <span class="absolute top-4 right-4 z-10 font-sans text-xs px-3 py-1 rounded-full bg-terracotta text-white">
+        Brouillon
+      </span>
+    )
+  }
+  <div class="absolute inset-x-0 bottom-0 z-10 p-6">
+    <Heading class="font-serif text-2xl leading-tight text-white mb-2.5">
+      {article.data.title}
+    </Heading>
+    <span class="block font-sans text-sm text-white/80">
+      {formatDate(article.data.date)} · {tempsDeLecture(article.body)} min de lecture
+    </span>
+  </div>
+</a>
+
+<style>
+  /* Ombre pour lire le titre sur la photo */
+  .carnet-card__ombre {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.45),
+      rgba(0, 0, 0, 0) 30%,
+      rgba(0, 0, 0, 0.55) 60%,
+      rgba(0, 0, 0, 0.88)
+    );
+  }
+
+  .carnet-card:focus-visible {
+    outline: 3px solid var(--color-terracotta);
+    outline-offset: 3px;
+  }
+</style>

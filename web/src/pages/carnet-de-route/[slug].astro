@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CircuitListCard from '../../components/CircuitListCard.astro';
 import GuideOffer from '../../components/GuideOffer.astro';
+import CarnetCard from '../../components/CarnetCard.astro';
 import {
   articlesVisibles,
   articleHref,
@@ -43,6 +44,10 @@ const circuitsLies = slugsCircuits
 // Le premier circuit donne le guide gratuit proposé en bas de page.
 const circuit = circuitsLies[0];
 const minutes = tempsDeLecture(article.body);
+// « À lire aussi » : les autres articles visibles, les plus récents d'abord.
+const aLireAussi = (await articlesVisibles())
+  .filter((a) => a.slug !== article.slug)
+  .slice(0, 3);
 // Les articles sur l'Ouest parlent de road trip ; les autres, d'un voyage.
 const titreCta =
   data.pilier === 'ouest'
@@ -183,6 +188,29 @@ const articleLd = {
           guide={circuit.guide}
           placement={`carnet-${article.slug}`}
         />
+      )
+    }
+
+    {
+      aLireAussi.length > 0 && (
+        <section
+          class="bg-creme pt-14 md:pt-20 px-4 md:px-8"
+          aria-labelledby="a-lire-aussi-titre"
+        >
+          <h2
+            id="a-lire-aussi-titre"
+            class="font-serif text-3xl md:text-4xl text-terracotta text-center mb-8"
+          >
+            À lire aussi
+          </h2>
+          <ul class="max-w-6xl mx-auto flex flex-wrap justify-center gap-6 list-none">
+            {aLireAussi.map((a) => (
+              <li class="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)]">
+                <CarnetCard article={a} headingLevel="h3" />
+              </li>
+            ))}
+          </ul>
+        </section>
       )
     }
 

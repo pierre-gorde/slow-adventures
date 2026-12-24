@@ -1,5 +1,5 @@
 ---
-draft: true
+draft: false
 title: 'Idéalement, combien de jours à New York ?'
 metaDescription: 'Combien de jours prévoir pour un premier voyage à New York ? Je te raconte mes 6 jours, mes coups de cœur et le jour que j’aurais ajouté.'
 date: 2026-12-24

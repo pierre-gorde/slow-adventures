@@ -14,7 +14,7 @@ export const faqItems: FaqItem[] = [
     name: 'Qu’est-ce que Slow Adventures ?',
     acceptedAnswer: {
       '@type': 'Answer',
-      text: 'SlowAdventures propose des circuits aux États-Unis, imaginés par Elena et inspirés des valeurs du slow travel. Pas forcément voyager moins vite, mais autrement. Ici, on ne coche pas des cases. On prend le temps de comprendre un lieu, de rencontrer les habitants, de s’imprégner vraiment. Chaque circuit est pensé comme une expérience immersive : des itinéraires construits avec sens, des hébergements choisis avec soin, et des activités qui ont un impact positif, pour toi comme pour les destinations. L’idée n’est pas de voir plus, mais de voir mieux et de ressentir la destination. Parce qu’au fond, les plus beaux souvenirs ne viennent pas de ce qu’on a vu, mais de ce qu’on a ressenti.',
+      text: 'SlowAdventures propose des circuits aux États-Unis, imaginés par Elena : des voyages immersifs, pensés pour vivre les lieux plutôt que les cocher. Ici, on ne court pas d’un spot à l’autre. Chaque circuit est construit avec sens, avec des hébergements choisis avec soin et du temps pour vraiment profiter. L’idée n’est pas de voir plus, mais de voir mieux et de ressentir la destination. Parce qu’au fond, les plus beaux souvenirs ne viennent pas de ce qu’on a vu, mais de ce qu’on a ressenti.',
     },
   },
   {

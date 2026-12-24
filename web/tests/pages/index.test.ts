@@ -130,7 +130,7 @@ describe('index.astro', () => {
 
     it('links to the philosophy page', () => {
       expect(page).toContain('ctaHref="/philosophie/"');
-      expect(page).toContain('ctaText="C’est quoi le slow travel ?"');
+      expect(page).toContain('ctaText="Ma vision du voyage"');
     });
   });
 

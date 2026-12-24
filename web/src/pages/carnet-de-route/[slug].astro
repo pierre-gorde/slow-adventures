@@ -31,10 +31,23 @@ const { article } = Astro.props;
 const { data } = article;
 const { Content } = await article.render();
 
-const circuit = data.circuit
-  ? circuitsVisibles.find((c) => c.slug === data.circuit)
-  : undefined;
+const slugsCircuits =
+  data.circuit === undefined
+    ? []
+    : Array.isArray(data.circuit)
+      ? data.circuit
+      : [data.circuit];
+const circuitsLies = slugsCircuits
+  .map((slug) => circuitsVisibles.find((c) => c.slug === slug))
+  .filter((c) => c !== undefined);
+// Le premier circuit donne le guide gratuit proposé en bas de page.
+const circuit = circuitsLies[0];
 const minutes = tempsDeLecture(article.body);
+// Les articles sur l'Ouest parlent de road trip ; les autres, d'un voyage.
+const titreCta =
+  data.pilier === 'ouest'
+    ? 'Envie de vivre ce road trip\u00a0?'
+    : 'Envie de vivre ce voyage\u00a0?';
 const ogImage = await getImage({ src: data.cover, width: 1200, format: 'jpg' });
 
 const articleLd = {
@@ -111,23 +124,41 @@ const articleLd = {
           class="carnet-cta-band sa-section-padding"
           aria-labelledby="article-circuit-titre"
         >
-          <div class="max-w-md mx-auto text-center">
+          <div
+            class:list={[
+              'mx-auto text-center',
+              circuitsLies.length > 1 ? 'max-w-4xl' : 'max-w-md',
+            ]}
+          >
             <h2
               id="article-circuit-titre"
               class="font-serif text-3xl md:text-4xl text-white leading-tight mb-8"
             >
-              Envie de vivre ce road trip&nbsp;?
+              {titreCta}
             </h2>
-            <div class="text-left mb-8">
-              <CircuitListCard circuit={circuit} headingLevel="h3" />
-            </div>
-            <a
-              href={`${circuitHref(circuit)}#je-veux-ce-voyage`}
-              data-cta="carnet-devis"
-              class="inline-block font-sans font-semibold text-terracotta bg-white hover:bg-creme px-10 py-4 rounded-full text-lg transition-colors"
+            <div
+              class:list={[
+                'grid gap-10 md:gap-8',
+                circuitsLies.length > 1 && 'md:grid-cols-2',
+              ]}
             >
-              Je veux ce voyage
-            </a>
+              {circuitsLies.map((c) => (
+                <div class="flex flex-col">
+                  <div class="text-left mb-8 flex-1">
+                    <CircuitListCard circuit={c} headingLevel="h3" />
+                  </div>
+                  <div>
+                    <a
+                      href={`${circuitHref(c)}#je-veux-ce-voyage`}
+                      data-cta="carnet-devis"
+                      class="inline-block font-sans font-semibold text-terracotta bg-white hover:bg-creme px-10 py-4 rounded-full text-lg transition-colors"
+                    >
+                      Je veux ce voyage
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
             <p class="font-sans text-white/85 leading-relaxed mt-4">
               Devis gratuit et sans engagement.
             </p>
@@ -293,6 +324,33 @@ const articleLd = {
 
   .sa-article :global(a:hover) {
     color: var(--color-terracotta-dark);
+  }
+
+  /* Listes à puces et numérotées */
+  .sa-article :global(ul),
+  .sa-article :global(ol) {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: color-mix(in srgb, var(--color-warm-black) 88%, transparent);
+    padding-left: 1.5rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .sa-article :global(ul) {
+    list-style: disc;
+  }
+
+  .sa-article :global(ol) {
+    list-style: decimal;
+  }
+
+  .sa-article :global(li) {
+    margin-bottom: 0.4rem;
+  }
+
+  .sa-article :global(li::marker) {
+    color: var(--color-terracotta);
   }
 
   /* Photos. Téléphone : une par ligne, en entier.

@@ -6,7 +6,9 @@ date: 2026-12-24
 cover: ../../assets/carnet/new-york/elena-pont-de-brooklyn.jpg
 coverAlt: 'Elena sur le pont de Brooklyn, en noir et blanc'
 pilier: new-york
-circuit: new-york-essentials
+circuit:
+  - new-york-essentials
+  - new-york-en-famille
 ---
 
 Pour un premier voyage, je te dirais une semaine. J’y suis restée 6 jours, et c’était déjà top. Mais si c’était à refaire, j’ajouterais un jour, pour être bien et ne rien regretter.

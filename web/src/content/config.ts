@@ -37,8 +37,9 @@ const carnet = defineCollection({
       cover: image(),
       coverAlt: z.string(),
       pilier: z.enum(['ouest', 'new-york', 'preparer']),
-      // Slug d'un circuit de src/data/circuits.ts ; absent = « Tous les circuits ».
-      circuit: z.string().optional(),
+      // Slug d'un circuit de src/data/circuits.ts, ou une liste de slugs
+      // (affichés dans cet ordre) ; absent = « Tous les circuits ».
+      circuit: z.union([z.string(), z.array(z.string()).min(1)]).optional(),
     }),
 });
 

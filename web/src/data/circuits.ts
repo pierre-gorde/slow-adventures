@@ -207,7 +207,13 @@ export const circuits: Circuit[] = [
     duree: '2 semaines',
     trajet: 'Boucle Los Angeles → Los Angeles',
     signature: 'Déserts rouges et canyons du Sud-Ouest',
-    tempsForts: ['Grand Canyon', 'Zion', 'Bryce Canyon', 'Death Valley'],
+    tempsForts: [
+      'Monument Valley',
+      'Grand Canyon',
+      'Zion',
+      'Bryce Canyon',
+      'Death Valley',
+    ],
     tags: ['Grands espaces', 'Road trip', 'En famille', 'Rythme équilibré'],
     accroche:
       'Grand Canyon, Zion, Bryce, Death Valley… L’Ouest américain dans ce qu’il a de plus spectaculaire, à ton rythme.',

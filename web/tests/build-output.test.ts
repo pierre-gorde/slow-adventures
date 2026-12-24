@@ -43,7 +43,7 @@ describe('build output validation', () => {
 
     it('renders dynamic title', () => {
       expect(html).toContain(
-        '<title>Slow Adventures — Circuits slow travel aux États-Unis</title>'
+        '<title>Slow Adventures — Circuits immersifs aux États-Unis</title>'
       );
     });
 

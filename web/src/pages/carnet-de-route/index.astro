@@ -1,13 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CTAButton from '../../components/CTAButton.astro';
-import {
-  articlesVisibles,
-  articleHref,
-  tempsDeLecture,
-  formatDate,
-} from '../../data/carnet';
+import CarnetCard from '../../components/CarnetCard.astro';
+import { articlesVisibles, articleHref } from '../../data/carnet';
 import { CIRCUITS_URL } from '../../data/contact';
 
 const articles = await articlesVisibles();
@@ -66,39 +61,7 @@ const collectionLd = {
           <ul class="max-w-6xl mx-auto px-4 md:px-8 pb-14 md:pb-20 flex flex-wrap justify-center gap-6 list-none">
             {articles.map((a) => (
               <li class="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)]">
-                <a
-                  href={articleHref(a)}
-                  data-cta="carte-article"
-                  class="carnet-card group relative block aspect-[3/4] overflow-hidden rounded-3xl bg-warm-black shadow-sm motion-safe:transition-shadow hover:shadow-xl"
-                >
-                  <Image
-                    src={a.data.cover}
-                    alt={a.data.coverAlt}
-                    widths={[480, 800]}
-                    sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 92vw"
-                    loading="lazy"
-                    decoding="async"
-                    class="absolute inset-0 w-full h-full object-cover object-[50%_40%] motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-[1.03]"
-                  />
-                  <span class="carnet-card__ombre" aria-hidden="true" />
-                  <span class="absolute top-5 left-5 z-10 font-sans text-xs uppercase tracking-[0.2em] text-white">
-                    Carnet de route
-                  </span>
-                  {a.data.draft && (
-                    <span class="absolute top-4 right-4 z-10 font-sans text-xs px-3 py-1 rounded-full bg-terracotta text-white">
-                      Brouillon
-                    </span>
-                  )}
-                  <div class="absolute inset-x-0 bottom-0 z-10 p-6">
-                    <h2 class="font-serif text-2xl leading-tight text-white mb-2.5">
-                      {a.data.title}
-                    </h2>
-                    <span class="block font-sans text-sm text-white/80">
-                      {formatDate(a.data.date)} · {tempsDeLecture(a.body)} min
-                      de lecture
-                    </span>
-                  </div>
-                </a>
+                <CarnetCard article={a} />
               </li>
             ))}
           </ul>
@@ -151,24 +114,5 @@ const collectionLd = {
     .carnet-hero {
       padding: 9rem 3rem 3.5rem;
     }
-  }
-
-  /* Ombre pour lire le titre sur la photo */
-  .carnet-card__ombre {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.45),
-      rgba(0, 0, 0, 0) 30%,
-      rgba(0, 0, 0, 0.55) 60%,
-      rgba(0, 0, 0, 0.88)
-    );
-  }
-
-  .carnet-card:focus-visible {
-    outline: 3px solid var(--color-terracotta);
-    outline-offset: 3px;
   }
 </style>

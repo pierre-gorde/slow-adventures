@@ -1,7 +1,8 @@
 ---
 // CookieConsent.astro — Bannière consentement cookies
 // Composant .astro avec script natif (pas de client:load)
-// GA4 loading delegated to src/lib/analytics.ts (Story 5.2)
+// Le chargement de GA4 et Clarity est fait par AnalyticsScripts.astro, après
+// accord ; les événements sont envoyés par src/lib/analytics.ts.
 ---
 
 <div
@@ -109,7 +110,7 @@
       if (stored === null) {
         showBanner();
       }
-      // Existing consent — analytics.ts handles GA4 loading
+      // Choix déjà fait : AnalyticsScripts.astro relit sa_consent
     } catch {
       try {
         localStorage.removeItem('sa_consent');
@@ -122,6 +123,7 @@
     acceptBtn.addEventListener('click', () => {
       try {
         localStorage.setItem('sa_consent', JSON.stringify({ analytics: true }));
+        document.dispatchEvent(new CustomEvent('sa:consent-granted'));
         hideBanner();
       } catch (error) {
         console.error('[slow-adventures]', error);

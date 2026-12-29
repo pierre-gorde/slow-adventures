@@ -1,5 +1,5 @@
 // web/src/lib/analytics.ts — Events custom GA4
-// Le script gtag.js est chargé directement dans BaseLayout.astro <head>
+// gtag.js est chargé par AnalyticsScripts.astro, après accord cookies
 
 // --- Global type declarations ---
 declare global {
@@ -59,6 +59,11 @@ export function trackCalendlyComplete(): void {
   safeGtag('event', 'calendly_complete');
 }
 
+/** Clic vers WhatsApp : on compte l'ouverture, pas l'envoi du message. */
+export function trackWhatsAppClick(): void {
+  safeGtag('event', 'whatsapp_click');
+}
+
 // --- Scroll depth IntersectionObserver ---
 function initScrollTracking(): void {
   if (!('IntersectionObserver' in window)) return;
@@ -92,9 +97,19 @@ function initCTATracking(): void {
   });
 }
 
+// --- WhatsApp click event delegation ---
+function initWhatsAppTracking(): void {
+  document.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a[href*="wa.me/"]')) {
+      trackWhatsAppClick();
+    }
+  });
+}
+
 // --- Auto-initialization ---
 initScrollTracking();
 initCTATracking();
+initWhatsAppTracking();
 trackUTM();
 
 export function trackCircuitRequest(circuit: string): void {

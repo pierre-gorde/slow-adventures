@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CalendlyModal from '../../components/CalendlyModal.astro';
 import CTAButton from '../../components/CTAButton.astro';
 import CarnetCard from '../../components/CarnetCard.astro';
 import { articlesVisibles, articleHref } from '../../data/carnet';
@@ -93,6 +94,7 @@ const collectionLd = {
       </div>
     </section>
   </main>
+  <CalendlyModal />
 </BaseLayout>
 
 <style>

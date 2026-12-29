@@ -50,6 +50,10 @@ describe('BaseLayout.astro', () => {
     it('includes meta description', () => {
       expect(layout).toContain('name="description"');
     });
+
+    it('includes Pinterest domain verification', () => {
+      expect(layout).toContain('name="p:domain_verify"');
+    });
   });
 
   describe('Google Fonts preconnect and stylesheet', () => {

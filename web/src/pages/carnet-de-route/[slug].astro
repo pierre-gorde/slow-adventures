@@ -1,6 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CalendlyModal from '../../components/CalendlyModal.astro';
 import CircuitListCard from '../../components/CircuitListCard.astro';
 import GuideOffer from '../../components/GuideOffer.astro';
 import CarnetCard from '../../components/CarnetCard.astro';
@@ -236,6 +237,7 @@ const articleLd = {
       </a>
     </div>
   </main>
+  <CalendlyModal />
 </BaseLayout>
 
 <script>

@@ -761,7 +761,7 @@ export const circuits: Circuit[] = [
       {
         label: 'Où dormir',
         valeur:
-          'Midtown (autour de Times Square), pour tout faire à pied ou en métro',
+          'Midtown (autour de Times Square), pour tout faire à pied ou en métro. Autre option : Staten Island',
       },
       {
         label: 'Quand partir',
@@ -1052,7 +1052,7 @@ export const circuits: Circuit[] = [
       {
         label: 'Où dormir',
         valeur:
-          'Midtown, ou Long Island City / Jersey City pour plus de place à 4 : les chambres y sont souvent plus grandes, avec deux grands lits, et c’est à quelques minutes de Manhattan en métro ou en train PATH',
+          'Midtown, ou Long Island City / Jersey City pour plus de place à 4 : les chambres y sont souvent plus grandes, avec deux grands lits, et c’est à quelques minutes de Manhattan en métro ou en train PATH. Autre option : Staten Island',
       },
       {
         label: 'Quand partir',

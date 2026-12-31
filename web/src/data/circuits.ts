@@ -953,7 +953,7 @@ export const circuits: Circuit[] = [
       {
         label: 'Hôtel',
         texte:
-          'à Midtown, du simple et bien placé au haut de gamme, selon ton budget',
+          'à Midtown, du simple et bien placé au haut de gamme, selon ton budget, ou à Staten Island : souvent bien moins cher, avec un ferry gratuit 24h/24 vers Manhattan, en 25 min environ, qui passe devant la Statue de la Liberté (prévois aussi le trajet jusqu’au ferry si l’hôtel est plus excentré)',
       },
       {
         label: 'Billets',
@@ -1218,7 +1218,7 @@ export const circuits: Circuit[] = [
       {
         label: 'Hôtel',
         texte:
-          'à Midtown, du simple et bien placé au haut de gamme, selon ton budget. On peut aussi voir pour Long Island City (Queens) ou Jersey City',
+          'à Midtown, du simple et bien placé au haut de gamme, selon ton budget. On peut aussi voir pour Long Island City (Queens), Jersey City ou Staten Island : souvent bien moins cher, avec un ferry gratuit 24h/24 vers Manhattan, en 25 min environ, qui passe devant la Statue de la Liberté (prévois aussi le trajet jusqu’au ferry si l’hôtel est plus excentré)',
       },
       {
         label: 'Top of the Rock',

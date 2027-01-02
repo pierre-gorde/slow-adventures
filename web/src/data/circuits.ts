@@ -655,9 +655,9 @@ export const circuits: Circuit[] = [
       },
     ],
     petitPlus: {
-      titre: 'Le petit plus\u00a0: une nuit de plus à Yellowstone',
+      titre: 'Le petit plus\u00a0: une nuit de plus à Yellowstone ou à Torrey',
       texte:
-        'Ajoute une nuit à Yellowstone\u00a0: plus de temps pour les geysers et la faune, et une route plus douce vers Salt Lake City.',
+        'À Yellowstone, pour avoir plus de temps avec les geysers et la faune, et une route plus douce vers Salt Lake City. Ou à Torrey, pour souffler à Capitol Reef avant la traversée du Nevada. Le voyage passe alors à 22 jours.',
     },
     conseils: [
       {
@@ -704,6 +704,7 @@ export const circuits: Circuit[] = [
       ],
       vehicules: ['SUV', 'Van aménagé', 'Tente de toit', 'Camping-car'],
       extra: 'Ajouter une nuit à Yellowstone',
+      extra2: 'Ajouter une nuit à Torrey (Capitol Reef)',
     },
     hero: gtArches,
     heroAlt:

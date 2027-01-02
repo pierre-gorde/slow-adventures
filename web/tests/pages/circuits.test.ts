@@ -303,9 +303,10 @@ describe('La grande traversée de l’Ouest', () => {
     expect(gt).not.toMatch(/jeep/i);
   });
 
-  it('offers an extra night at Yellowstone as "Le petit plus"', () => {
+  it('offers an extra night at Yellowstone or Torrey as "Le petit plus"', () => {
     expect(gt).toContain('une nuit de plus à Yellowstone');
     expect(gt).toContain("extra: 'Ajouter une nuit à Yellowstone'");
+    expect(gt).toContain("extra2: 'Ajouter une nuit à Torrey (Capitol Reef)'");
   });
 
   it('says when to go (June to September)', () => {

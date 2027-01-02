@@ -542,7 +542,7 @@ export const circuits: Circuit[] = [
     accroche:
       'Du Wyoming, là où l’on croise plus de bisons que de voitures, à la baie de San Francisco, à travers les canyons de l’Utah et les déserts du Nevada.',
     pourquoi:
-      'Trois semaines pour traverser l’Ouest américain, de Salt Lake City à San Francisco, loin des itinéraires classiques. On commence par les grands parcs du Wyoming\u00a0: les montagnes de Grand Teton, puis Yellowstone, ses geysers et ses vallées peuplées de bisons. Cap ensuite sur l’Utah et les roches rouges de Moab, entre Canyonlands et Arches, avant de filer à travers le désert du Nevada et le parc de Great Basin, jusqu’à Mono Lake et aux falaises de Yosemite. Les séquoias géants, puis San Francisco pour finir en beauté. Un road trip pour ceux qui rêvent de grands espaces, de faune sauvage et de routes infinies.',
+      'Trois semaines pour traverser l’Ouest américain, de Salt Lake City à San Francisco, loin des itinéraires classiques. On commence par les grands parcs du Wyoming\u00a0: les montagnes de Grand Teton, puis Yellowstone, ses geysers et ses vallées peuplées de bisons. Cap ensuite sur l’Utah et les roches rouges de Moab, entre Canyonlands et Arches, puis les falaises de Capitol Reef, avant de filer à travers le désert du Nevada et le parc de Great Basin, jusqu’à Mono Lake et aux falaises de Yosemite. Les séquoias géants, puis San Francisco pour finir en beauté. Un road trip pour ceux qui rêvent de grands espaces, de faune sauvage et de routes infinies.',
     enBref: [
       {
         label: 'Durée',
@@ -551,7 +551,7 @@ export const circuits: Circuit[] = [
       {
         label: 'Rythme',
         valeur:
-          'Équilibré\u00a0: deux à trois nuits sur les grandes étapes, avec quelques journées de route plus longues',
+          'Équilibré\u00a0: deux à trois nuits sur la plupart des grandes étapes, avec quelques journées de route plus longues',
       },
       {
         label: 'Ambiance',
@@ -598,22 +598,30 @@ export const circuits: Circuit[] = [
         jours: 'Jour 8',
         lieu: 'Retour à Salt Lake City',
         route: 'environ 5\u00a0h\u00a030 de route',
-        texte: 'Une nuit en ville pour souffler après les grands parcs.',
+        texte:
+          'Une nuit en ville pour souffler après les grands parcs. S’il te reste de l’énergie, file voir l’immensité blanche des Bonneville Salt Flats. Sinon, Antelope Island et repos.',
       },
       {
         jours: 'Jours 9 à 11',
         lieu: 'Moab, Canyonlands et Arches',
         route: 'environ 3\u00a0h\u00a045 de route',
         texte:
-          'Dead Horse Point au coucher du soleil, une journée à Canyonlands qui commence par Mesa Arch au lever du soleil, puis une journée à Arches, jusqu’au coucher du soleil sur Delicate Arch.',
+          'Corona Arch et Dead Horse Point au coucher du soleil, une journée à Canyonlands qui commence par Mesa Arch au lever du soleil, puis une journée à Arches, du lever du soleil à The Windows jusqu’au coucher du soleil sur Delicate Arch.',
       },
       {
-        jours: 'Jours 12 et 13',
+        jours: 'Jour 12',
+        lieu: 'Capitol Reef',
+        route: 'environ 2\u00a0h\u00a045 de route',
+        texte:
+          'La randonnée de Hickman Bridge, la Scenic Drive entre les falaises rouges, puis les vergers et les pétroglyphes de Fruita. Coucher du soleil à Sunset Point et nuit à Torrey.',
+      },
+      {
+        jours: 'Jour 13',
         lieu: 'Ely et Great Basin',
         route:
-          'environ 6\u00a0h de route, une heure gagnée avec le fuseau horaire',
+          'environ 4\u00a0h\u00a045 de route, une heure gagnée avec le fuseau horaire',
         texte:
-          'Le Nevada loin des foules\u00a0: la route panoramique de Wheeler Peak, les grottes de Lehman, à réserver, et un ciel étoilé exceptionnel.',
+          'Si on s’arrête ici, c’est pour la nuit\u00a0: loin des villes, le ciel étoilé est complètement dingue, l’un des plus beaux de l’Ouest. En journée, la route panoramique de Wheeler Peak ou les grottes de Lehman, à réserver.',
       },
       {
         jours: 'Jour 14',
@@ -643,7 +651,7 @@ export const circuits: Circuit[] = [
         lieu: 'San Francisco',
         route: 'environ 4\u00a0h\u00a030 de route',
         texte:
-          'Trois jours pour profiter de la ville et du Golden Gate, restitution du véhicule et vol retour.',
+          'Deux jours pour profiter de la ville et du Golden Gate, restitution du véhicule, puis vol retour le jour 21.',
       },
     ],
     petitPlus: {
@@ -707,7 +715,7 @@ export const circuits: Circuit[] = [
     gallery: [gtBison, gtPrismatic, gtFalls, gtArches, gtSanFrancisco],
     carte: gtCarte,
     carteAlt:
-      'Carte du circuit La grande traversée de l’Ouest : Salt Lake City, Grand Teton, Yellowstone, retour à Salt Lake City, Moab, Ely, Lee Vining, Yosemite, Sequoia, San Francisco',
+      'Carte du circuit La grande traversée de l’Ouest : Salt Lake City, Grand Teton, Yellowstone, retour à Salt Lake City, Moab, Capitol Reef, Ely, Lee Vining, Yosemite, Sequoia, San Francisco',
     metaTitle:
       'La grande traversée de l’Ouest — Road trip de 3 semaines | Slow Adventures',
     metaDescription:

@@ -278,18 +278,24 @@ describe('La grande traversée de l’Ouest', () => {
     expect(gt).not.toMatch(/masque: true/);
   });
 
-  it('covers 21 days in 10 steps, starting and picking up the car in Salt Lake City', () => {
+  it('covers 21 days in 11 steps, starting and picking up the car in Salt Lake City', () => {
     const etapes = gt.slice(gt.indexOf('etapes:'), gt.indexOf('petitPlus:'));
-    expect((etapes.match(/jours: '/g) ?? []).length).toBe(10);
+    expect((etapes.match(/jours: '/g) ?? []).length).toBe(11);
     expect(etapes).toMatch(
       /jours: 'Jour 1',\s*lieu: 'Salt Lake City',\s*texte: 'Arrivée, prise du véhicule/
     );
     expect(etapes).toMatch(/jours: 'Jours 19 à 21',\s*lieu: 'San Francisco'/);
   });
 
+  it('stops at Capitol Reef between Moab and Ely', () => {
+    expect(gt).toMatch(
+      /lieu: 'Moab, Canyonlands et Arches'[\s\S]*?jours: 'Jour 12',\s*lieu: 'Capitol Reef'[\s\S]*?jours: 'Jour 13',\s*lieu: 'Ely et Great Basin'/
+    );
+  });
+
   it('no longer mentions the former route', () => {
     expect(gt).not.toMatch(
-      /Glacier(?! Point)|Calgary|Kalispell|Bozeman|Montana|Bonneville|Winnemucca|Tahoe/
+      /Glacier(?! Point)|Calgary|Kalispell|Bozeman|Montana|Winnemucca|Tahoe/
     );
   });
 
